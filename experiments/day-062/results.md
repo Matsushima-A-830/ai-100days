@@ -113,3 +113,80 @@ python3 grade.py              # 両条件を answer_key.json と比較して採�
 - 論文: https://arxiv.org/abs/2611.34813 (arXivに掲載。本文中にVBVR-Pro-Bench本体・
   評価コードの公開リポジトリへの直接リンクは確認できなかった)
 - 本検証で使用したタスク・コードはすべて自作であり、第三者のコード・データの転載はない。
+
+## ローカル検証(人間のPC、2026-11-29)
+
+### L-1. 手順どおりの再実行
+
+Python 3.14.7で`generate_tasks.py` → `solve_program.py` → `grade.py`を実行した。
+出力は記録済みのものと完全に一致し(`grade.py`の出力と`grade_output.txt`の差分なし)、再生成後も`tasks.md`・`answer_key.json`・`program_answers.json`に差分は出なかった。
+
+```
+$ python3 grade.py | tail -2
+Condition A (direct answer) accuracy: 10/10
+Condition B (program synthesis) accuracy: 10/10
+```
+
+### L-2. 正解(answer_key.json)を別の方法で検算
+
+`solve_program.py`の変換関数は`generate_tasks.py`の変換関数と一字一句同じだった(コメントを除いて`diff`で差分なし)。
+そのため条件Bの10/10は「同じ式で計算すれば同じ答えになる」ことを示すだけで、正解そのものの正しさの裏付けにはならない。
+そこで、回転を複素数の乗算(時計回り90度は`-1j`倍、反時計回りは`1j`倍、180度は`-1`倍)で計算し直す`local/check_answer_key.py`を書き、正解と照合した。
+
+```
+$ python3 local/check_answer_key.py | tail -1
+independent check: 10/10
+```
+
+正解10問はすべて別の方法でも同じになった。
+
+### L-3. 条件Aを新しいセッションで独立に再実行
+
+元の条件Aは、タスク生成スクリプトを書いたのと同じセッションが回答している。
+そこで、`tasks.md`の本文だけを、ツールを全て無効にした新しい`claude -p`(Claude Code 2.1.332、`--tools ""`)に渡して回答させた(`local/run_direct.sh`)。
+実行は空のディレクトリで行い、`answer_key.json`やCLAUDE.mdは見えない状態にした。
+モデルはHaiku 5.5・Sonnet 5.5・Opus 5.5の3種で、各5回実行した。
+採点は`local/grade_direct.py`で行った(出力は`local/runs/grade_direct_output.txt`)。
+
+```
+$ python3 local/grade_direct.py local/runs
+claude-haiku-5-5_run1: 10/10  wrong=[]  cost=$0.0025
+claude-haiku-5-5_run2: 10/10  wrong=[]  cost=$0.0014
+claude-haiku-5-5_run3: 10/10  wrong=[]  cost=$0.0016
+claude-haiku-5-5_run4: 10/10  wrong=[]  cost=$0.0014
+claude-haiku-5-5_run5: 10/10  wrong=[]  cost=$0.0015
+claude-opus-5-5_run1: 9/10  wrong=[1]  cost=$0.0559
+claude-opus-5-5_run2: 10/10  wrong=[]  cost=$0.0443
+claude-opus-5-5_run3: 10/10  wrong=[]  cost=$0.0414
+claude-opus-5-5_run4: 10/10  wrong=[]  cost=$0.0267
+claude-opus-5-5_run5: 10/10  wrong=[]  cost=$0.0635
+claude-sonnet-5-5_run1: 10/10  wrong=[]  cost=$0.0289
+claude-sonnet-5-5_run2: 10/10  wrong=[]  cost=$0.0113
+claude-sonnet-5-5_run3: 10/10  wrong=[]  cost=$0.0138
+claude-sonnet-5-5_run4: 10/10  wrong=[]  cost=$0.0119
+claude-sonnet-5-5_run5: 10/10  wrong=[]  cost=$0.0119
+```
+
+| モデル | 正解数(5回の合計) |
+|---|---|
+| Haiku 5.5 | 50/50 |
+| Sonnet 5.5 | 50/50 |
+| Opus 5.5 | 49/50 |
+| 合計 | 149/150 |
+
+- 15回中14回が10問全問正解だった。最も小さいHaikuでも5回とも全問正解だった。
+- 唯一の誤答はOpusの1回目のTask 1で、正解`(3,2)`の位置に、変換前の座標`(1,2)`がそのまま残っていた(他の3セルは正しく変換されていた)。
+- 合計費用は約$0.32(Haiku $0.0084、Sonnet $0.0778、Opus $0.2319)。
+
+### L-4. 気づいた点
+
+- `tasks.md`と`generate_tasks.py`の見出し・docstringは「8問」のままだが、実際の問題は10問ある。Opusの2回目はこの食い違いを指摘した上で10問に回答した。L-3の実行はこの「8問」表記のままの`tasks.md`を使っている。
+- `direct_answers.md`の回答と`grade.py`に手で写された条件Aの回答は一致していた。
+
+### L-5. まとめ
+
+PRの結果(条件A・Bとも10/10)はローカルでもそのまま再現した。
+正解は別の方法でも正しく、新しいセッションに問題文だけを渡した条件Aでも149/150だった。
+座標で与えた問題は、コードを使わない直接回答でも最小のモデルで解ける難しさであり、「画像からシンボルへの変換を回避した設計だったため差が出なかった」という考察と矛盾しない。
+一方で、直接回答は150問中1問で変換し忘れたセルを残した。
+プログラムは同じ入力に対して毎回同じ答えを返すが、直接回答は同じ問題でも実行ごとに結果がぶれうる。

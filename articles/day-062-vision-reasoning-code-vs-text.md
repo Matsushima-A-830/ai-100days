@@ -116,6 +116,72 @@ Condition B (program synthesis) accuracy: 10/10
 「動かしていないものを動いたと書かない」という原則のもとで言えるのは、以上の事実と、以上の考察のみである。
 論文の主張自体を否定する結果ではなく、むしろ「どの入出力モダリティで比較するかによって、報告される性能差の大きさが変わる」という、別の角度からの示唆を得られたと考えている。
 
+## ローカルPCでの再現と追加検証
+
+ローカルPC(Python 3.14.7)で同じ手順を実行し、記録と完全に同じ出力になることを確認した。
+
+```
+$ python3 generate_tasks.py && python3 solve_program.py > /dev/null && python3 grade.py | tail -2
+wrote tasks.md and answer_key.json, 10 tasks
+Condition A (direct answer) accuracy: 10/10
+Condition B (program synthesis) accuracy: 10/10
+```
+
+ここで2つの弱点に気づいた。
+1つ目は、条件Bの`solve_program.py`の変換関数が、正解を作る`generate_tasks.py`の変換関数と一字一句同じだったことである。
+これでは条件Bの10/10は「同じ式で計算すれば同じ答えになる」ことしか示さず、正解そのものが正しいかの裏付けにならない。
+そこで、回転を複素数の乗算(時計回り90度は`-1j`倍)で計算し直すスクリプトを別に書いて照合した。
+
+```
+$ python3 local/check_answer_key.py | tail -1
+independent check: 10/10
+```
+
+正解は別の方法でも10問すべて同じだった。
+
+2つ目は、条件Aの回答者が、タスク生成スクリプトを書いたのと同じセッションだったことである。
+そこで、`tasks.md`の本文だけを、ツールを全て無効にした新しい`claude -p`に渡して回答させた。
+空のディレクトリで実行し、正解ファイルは見えない状態にした。
+
+```bash
+( cd "$EMPTY" && printf '%s' "$PROMPT" | claude -p --model "$MODEL" --tools "" \
+    --no-session-persistence --output-format json )
+```
+
+Haiku 5.5・Sonnet 5.5・Opus 5.5でそれぞれ5回実行した結果である。
+
+```
+$ python3 local/grade_direct.py local/runs
+claude-haiku-5-5_run1: 10/10  wrong=[]  cost=$0.0025
+claude-haiku-5-5_run2: 10/10  wrong=[]  cost=$0.0014
+claude-haiku-5-5_run3: 10/10  wrong=[]  cost=$0.0016
+claude-haiku-5-5_run4: 10/10  wrong=[]  cost=$0.0014
+claude-haiku-5-5_run5: 10/10  wrong=[]  cost=$0.0015
+claude-opus-5-5_run1: 9/10  wrong=[1]  cost=$0.0559
+claude-opus-5-5_run2: 10/10  wrong=[]  cost=$0.0443
+claude-opus-5-5_run3: 10/10  wrong=[]  cost=$0.0414
+claude-opus-5-5_run4: 10/10  wrong=[]  cost=$0.0267
+claude-opus-5-5_run5: 10/10  wrong=[]  cost=$0.0635
+claude-sonnet-5-5_run1: 10/10  wrong=[]  cost=$0.0289
+claude-sonnet-5-5_run2: 10/10  wrong=[]  cost=$0.0113
+claude-sonnet-5-5_run3: 10/10  wrong=[]  cost=$0.0138
+claude-sonnet-5-5_run4: 10/10  wrong=[]  cost=$0.0119
+claude-sonnet-5-5_run5: 10/10  wrong=[]  cost=$0.0119
+```
+
+| モデル | 正解数(5回の合計) |
+|---|---|
+| Haiku 5.5 | 50/50 |
+| Sonnet 5.5 | 50/50 |
+| Opus 5.5 | 49/50 |
+| 合計 | 149/150 |
+
+最も小さいHaikuでも5回とも全問正解だった。
+座標で与えた問題は、コードを使わない直接回答でも小さなモデルで解ける難しさであり、上で書いた「画像からシンボルへの変換を回避した設計だった」という考察と矛盾しない。
+唯一の誤答はOpusの1回目のTask 1で、4セルのうち1セルだけ、変換前の座標`(1,2)`がそのまま残っていた(正解は`(3,2)`)。
+プログラムは同じ入力に対して毎回同じ答えを返すが、直接回答は同じ問題でも実行ごとに結果がぶれうる。
+150問中1問という小さな差ではあるが、論文が報告する「コードで解く方が確実」という方向とは食い違わない。
+
 ## 出典・ライセンス
 
 - 論文: [Solve Vision with Code](https://arxiv.org/abs/2611.34813)(arXiv:2611.34813)
