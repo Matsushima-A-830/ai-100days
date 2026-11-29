@@ -1,0 +1,79 @@
+1
+00:00:00,000 --> 00:00:04,438
+Day 62: a paper says coding agents beat video generation at
+
+2
+00:00:04,438 --> 00:00:05,716
+visual reasoning.
+
+3
+00:00:05,716 --> 00:00:08,800
+We tried to reproduce that gap ourselves.
+
+4
+00:00:09,250 --> 00:00:11,402
+The paper's benchmark wasn't public,
+
+5
+00:00:11,402 --> 00:00:14,630
+so we built our own ten coordinate-transform tasks and
+
+6
+00:00:14,630 --> 00:00:16,901
+ran the same two conditions ourselves.
+
+7
+00:00:17,351 --> 00:00:20,918
+The generator makes ten shapes with rotate, reflect and
+
+8
+00:00:20,918 --> 00:00:24,875
+translate rules, saving the correct answers to a hidden file.
+
+9
+00:00:25,325 --> 00:00:29,296
+Condition A reads only the problem text and answers in prose,
+
+10
+00:00:29,296 --> 00:00:32,291
+applying the formulas by hand, no code at all.
+
+11
+00:00:32,741 --> 00:00:36,172
+Condition B writes a Python script for the same transforms,
+
+12
+00:00:36,172 --> 00:00:38,731
+runs it, and takes the output as its answer.
+
+13
+00:00:39,181 --> 00:00:41,869
+Only then do we open the hidden answers and
+
+14
+00:00:41,869 --> 00:00:44,058
+grade both conditions against them.
+
+15
+00:00:44,508 --> 00:00:47,013
+Both conditions scored ten out of ten.
+
+16
+00:00:47,013 --> 00:00:50,837
+No gap appeared, because we fed in coordinates as symbols,
+
+17
+00:00:50,837 --> 00:00:54,792
+skipping the hard part: turning an image into symbols in the
+
+18
+00:00:54,792 --> 00:00:55,583
+first place.
+
+19
+00:00:56,033 --> 00:00:59,923
+Full writeup and code on Zenn.
+
+20
+00:00:59,923 --> 00:01:06,796
+Source: arxiv dot org slash abs slash 2611 dot 34813.

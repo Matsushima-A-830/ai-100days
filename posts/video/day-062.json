@@ -1,0 +1,64 @@
+{
+  "day": 62,
+  "project": "Code vs Text",
+  "slug": "vision-reasoning-code-vs-text",
+  "tagline": "Reproducing a paper's video-gen vs coding-agent gap on 10 self-made tasks",
+  "source_url": "arxiv.org/abs/2611.34813",
+  "license": "arXiv preprint",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 62: a paper says coding agents beat video generation at visual reasoning. We tried to reproduce that gap ourselves."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "Paper: program synthesis beats video generation on visual reasoning",
+        "We built 10 coordinate-transform tasks instead",
+        "Compared answering directly vs. writing and running code"
+      ],
+      "narration": "The paper's benchmark wasn't public, so we built our own ten coordinate-transform tasks and ran the same two conditions ourselves."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {"id": "gen", "label": "Task generator", "sub": "10 shapes + rotate/reflect/translate rules", "pos": [0, 0], "span": 2},
+        {"id": "a", "label": "Condition A", "sub": "direct text answer, no code", "pos": [0, 1]},
+        {"id": "b", "label": "Condition B", "sub": "Python program, executed", "pos": [1, 1]},
+        {"id": "key", "label": "Ground truth", "sub": "answer_key.json, kept hidden", "pos": [0, 2], "span": 2},
+        {"id": "grade", "label": "Grader", "sub": "grade.py", "pos": [0, 3], "span": 2}
+      ],
+      "edges": [
+        {"from": "gen", "to": "a", "label": "problem text"},
+        {"from": "gen", "to": "b", "label": "problem text"},
+        {"from": "a", "to": "grade", "label": "10 answers"},
+        {"from": "b", "to": "grade", "label": "10 answers"},
+        {"from": "key", "to": "grade", "label": "compare"}
+      ],
+      "steps": [
+        {"focus": ["gen", "a", "b"], "narration": "The generator makes ten shapes with rotate, reflect and translate rules, saving the correct answers to a hidden file."},
+        {"focus": ["a"], "narration": "Condition A reads only the problem text and answers in prose, applying the formulas by hand, no code at all."},
+        {"focus": ["b"], "narration": "Condition B writes a Python script for the same transforms, runs it, and takes the output as its answer."},
+        {"focus": ["key", "grade"], "narration": "Only then do we open the hidden answers and grade both conditions against them."}
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "10 = 10",
+      "caption": "Condition A scored 10/10, same as condition B. Even three-step composed transforms. The paper's gap did not show up here.",
+      "lines": [
+        "condition A (text only):     10/10",
+        "condition B (code, run):     10/10",
+        "paper: video-gen 0.670 vs agent 0.89-0.92"
+      ],
+      "narration": "Both conditions scored ten out of ten. No gap appeared, because we fed in coordinates as symbols, skipping the hard part: turning an image into symbols in the first place."
+    },
+    {
+      "type": "outro",
+      "narration": "Full writeup and code on Zenn. Source: arxiv dot org slash abs slash 2611 dot 34813."
+    }
+  ]
+}
