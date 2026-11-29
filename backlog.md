@@ -2405,3 +2405,49 @@
 - 検証難易度: 中(MITでプラグイン自体は無料だが、動作確認にはCursorエディタ本体〈無料プランあり〉のインストールが必要で、Routine実行環境にCursorが無い場合はローカル検証にエスカレーションする可能性がある。リポジトリ内の`.claude-plugin`がClaude Code単体で動く部分であれば、その範囲に絞ればRoutine環境のみで6時間以内に検証できる可能性もあり、着手前に内容確認が必要。サードパーティ連携系プラグイン〈Stripe等〉は認証情報が必要になるため、連携不要なローカル動作プラグインに絞ることを推奨。GPU不要)
 - 見栄え: 中。「Claude Code向けのプラグイン生態系(knowledge-work-plugins等)とCursor公式のプラグイン生態系を比較する」という切り口も作れるが、本チャレンジは基本的にClaude Code中心で動いているため、採用する場合はClaude Code側との接点(`.claude-plugin`)に絞った方が差別化しやすい。
 - 状態: 未選択
+
+### [2026-11-29] So Many Ways to Multiply 3×3 Matrices — rank-23スキームを62,029件集めた公開データセット(論文)
+
+- 出典: 論文 https://huggingface.co/papers/2611.31155 (HF Daily Papers 2026-11-27掲載。著者Andrew Perminov、Research Center for TAI / Institute for System Programming, Moscow)。コード: https://github.com/dronperminov/FastMatrixMultiplication (MIT)
+- 概要: 3×3行列の乗算を通常の27回ではなく23回の掛け算で行う「rank-23スキーム」を、既知の対称性で同一視できないdistinctなものだけで62,029件集めた公開データセット論文。先行研究(Heule et al.=387パターン、Mårtensson et al.=568パターン)より大幅に多いパターン数を、勾配降下+交互最小二乗法とflip graph探索の組み合わせで発見したと報告している。係数は三項(-1/0/1)・整数・有理数の3種に分類され、最もスパースなスキームは非零係数138個(従来の公開コレクションの最小139個を更新)。`Scheme`クラスでJSON/テキスト/Maple形式のデータをロードし、Brent方程式を満たすか厳密に検証できる。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索範囲ではrank-23スキーム自体を扱った日本語記事は未検出。同分野を競う英語のarXiv論文群〈Stapleton・Sun・Karunaratne等〉も日本語での紹介は見当たらない)
+- 検証難易度: 低。GPU・APIキー不要。Pythonの有理数演算(`fractions`)だけで、データセットから任意のスキームを取得しBrent方程式を厳密に満たすか検証し、素朴な27回の掛け算との演算回数・実行時間を比較するだけで6時間以内に完結する。
+- 見栄え: 高い。「62,029件のうち実際に1つを選んで本当に23回の掛け算で3×3行列積が計算できるか検証する」という具体的な数値実験になり、最適化探索(flip graph探索)の文脈にも触れられる。
+- 状態: 未選択
+
+### [2026-11-29] Harness Leaderboard — モデルを固定してコーディングエージェントの「ハーネス」だけを比較するリーダーボード(Scaffold Effect論文の実証)
+
+- 出典: HF Space https://huggingface.co/spaces/joelniklaus/harness-leaderboard (Apache-2.0。582 likes、初版2026-11-05・v0.1.6まで更新継続中)。関連論文: "The Scaffold Effect in Coding Agents" https://arxiv.org/abs/2604.25850 (ICML 2026)
+- 概要: 言語モデルを固定した上で、Claude Code・Codex・mini-swe-agent・OpenClaw・Kimi Code等9〜14種の「コーディングエージェントのハーネス」(システムプロンプト・ツール定義・コンテキスト圧縮方法・権限設定などモデル周りの実装)を、Terminal-Bench 2.1やDeepSWE v1.1で横断比較するリーダーボード。論文は同一モデルでもハーネス次第でスコアが大きく変わる「Scaffold Effect」を報告し、本リーダーボードでは平均スコアがOpenClawの約27.3%からmini-swe-agentの約51.4%まで分散する。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(このリーダーボード自体・Scaffold Effect論文を扱った日本語記事は検索範囲では未検出。「ハーネスエンジニアリング」という用語解説記事はあるが、本リーダーボードや論文そのものの紹介・検証ではない)
+- 検証難易度: 中。公式リーダーボードは非公開実行(owner権限)でサードパーティからの再現経路が見当たらないため、自作の小規模コーディング課題(バグ修正等)を用意し、Claude Code自身と本チャレンジで既に導入済みの軽量ハーネスmini-swe-agent(day-056)に同じ課題・同じバックエンドを与えて解決率を比較する縮小版実験になる。追加の有料APIキー・GPU不要(Claude Code自身のサブスクリプション利用)。
+- 見栄え: 高い。「モデルは同じでもハーネスが違うと結果が変わる」という論文の主張を、本チャレンジが日々運用しているClaude Code Routine自身を使って自己言及的に小さく検証できる。day-056(mini-swe-agent)との比較軸にもなる。
+- 状態: 未選択
+
+### [2026-11-29] Vernier — 時系列予測リーダーボードの「見た目の順位差」が統計的に有意かを検証するツール(論文: What a Forecasting Leaderboard Can Establish)
+
+- 出典: 論文(NeurIPS 2026) https://neurips.cc/virtual/2026/175015 。ツール: https://github.com/therealram18/vernier (Apache-2.0)
+- 概要: ゼロショット時系列予測の公開リーダーボードGIFT-Eval(28種の基礎データセットから作った97構成でモデルを採点)が、実際には28データセット程度しか区別できない「解像度」しか持たないにもかかわらず細かい順位を表示している問題を指摘し、ボードが既に公開しているファイルから解像度・リーダーと区別できないエントリ・無関係な提出が入ったときに順位が変わるかを計算するレポートツール「Vernier」を提案。GIFT-Eval上位10件の隣接差は平均0.91だが解像度は約6.8ランク分しかなく、補正後は上位10件のどの隣接ペアにも統計的有意差が無いと報告している。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索範囲ではVernier・この論文自体を扱った日本語記事は未検出)
+- 検証難易度: 低。`pip install vernier-leaderboard`で導入でき、`--pinned`オプションで論文に同梱された保存済みスナップショットを使えばネットワークアクセス無しでも動く。APIキー・GPU不要で、公開済みのper-dataset成績にVernierを適用し論文の主張(隣接ペアに有意差が無い)を再現するだけで6時間以内に完結する。
+- 見栄え: 中〜高。本チャレンジの過去の予測モデル検証(day-022 Kronos BTC予測)の延長として、「リーダーボードの順位そのものがどこまで信頼できるか」というメタな切り口になる。
+- 状態: 未選択
+
+### [2026-11-29] app-store-compliance — App Storeリジェクト対策プレイブック兼事前チェックツール(独自ライセンスのロイヤリティ条項に注意)
+
+- 出典: https://github.com/mjmirza/app-store-compliance (GitHub Trending Python圏。約9,100star・747 fork)
+- 概要: iOS/Android向けのApp Storeリジェクト対策プレイブック兼事前チェックツール。128件のリジェクト事例パターン、プライバシーマニフェスト/Data safetyチェック、EU AI Act・DSA・COPPA等117件の規制期限を追跡する。`app-store-compliance-guard.sh`による単発スキャンに加え、Claude Code/Codex/Cursor等にフックを仕込んでsubmit前に自動ガードする運用も想定している。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索範囲ではこのリポジトリ自体を扱った日本語記事は未検出。App Storeリジェクト対策の一般的な日本語記事は多数あるが、本ツールの紹介・検証記事ではない)
+- 検証難易度: 低。APIキー・GPU不要。自作の小さなサンプルアプリに対しスキャンを実行し、既知のリジェクトパターンや規制期限チェックが実際に機能するかを確認するだけで6時間以内に完結する。
+- 注意: ライセンスがMIT/CC0ではなく独自の「OpenRoots Agent License 2.3」で、個人・非営利・年間売上2,000万ドル以下の企業は無料だが、それを超える企業は超過分の0.5%ロイヤリティ(上限25万ドル/年)を要求し、モデル学習への利用には別ライセンスが必要という条項がある。採用する場合は記事・X投稿案でこの独自ライセンスの内容を必ず明記する。またREADME内にAIエージェント向けの「スター・フォローして」という埋め込み指示が確認されており、これは実行せず読むだけに留めた(プロンプトインジェクション的な記述として記事中で言及する価値もある)。
+- 見栄え: 中〜高。「AIエージェントにCLAUDE.md/フック経由でコンプライアンスチェックを仕込む」という本チャレンジの運用スタイルと相性が良く、リポジトリ自身に埋め込まれた指示への対応という自己言及的なエピソードも使える。
+- 状態: 未選択
+
+### [2026-11-29] davinci-resolve-mcp — DaVinci ResolveをMCP経由でAIエージェントに操作させるサーバー(DaVinci Resolve Studio必須、ローカル検証前提)
+
+- 出典: https://github.com/samuelgursky/davinci-resolve-mcp (MIT。星数表記はディレクトリにより差があり〈約3,100〜9,100星規模〉、採用時は現在値を要確認)
+- 概要: Blackmagic DaVinci Resolveの公式Scripting APIをMCP経由でAIエージェントに操作させるサーバー。37ツールの統合版(compound)と341〜390ツール規模の粒度版(granular)を同梱し、Resolve非起動でも.drp/.drt/.drxファイルを編集できるNode製「advanced」サーバーも用意している。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索範囲ではこのリポジトリ自体を扱った日本語記事は未検出。DaVinci ResolveとAIの組み合わせを扱った日本語記事〈ITmedia等〉はあるが本MCPサーバーの紹介・検証ではない)
+- 検証難易度: 高(ローカル検証前提)。外部スクリプティングはDaVinci Resolve Studio(有料版)が前提で、無料版は「in-app bridge」スクリプトでの回避が必要とREADME自身が明記(Blackmagicが将来塞ぐ可能性もあるとの注記あり)。Routine実行環境にはDaVinci Resolve自体が存在しないため、採用する場合はPR冒頭に「ローカル検証が必要」と明記し、人間のローカルPCにDaVinci Resolve(Studio版が理想)をインストールした上での再現を依頼する前提になる。APIキー不要、GPUは任意のML拡張(Whisper/CLIP/CLAP連携)でのみ関係。
+- 見栄え: 高い。「AIエージェントに実際の動画編集ソフトを操作させる」という分かりやすいデモになるが、ローカル環境依存度が高く、他候補より優先度は下げるのが妥当。
+- 状態: 未選択
