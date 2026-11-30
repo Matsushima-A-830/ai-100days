@@ -1,0 +1,62 @@
+{
+  "day": 63,
+  "project": "Vernier",
+  "slug": "vernier",
+  "tagline": "A NeurIPS 2026 tool that tests what a forecasting leaderboard's own scores can prove",
+  "source_url": "github.com/therealram18/vernier",
+  "license": "Apache-2.0",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 63: Vernier, a tool from a NeurIPS 2026 paper, tested on five public time-series forecasting leaderboards."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "Reads a leaderboard's own published per-unit scores",
+        "Computes how many ranks the data can actually separate",
+        "Reports which top entries are not statistically distinct"
+      ],
+      "narration": "Vernier takes a leaderboard's own published scores and works out how many ranks they can really separate, then reports which top entries aren't statistically distinct."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {"id": "data", "label": "Per-unit scores", "sub": "GIFT-Eval scoreboard files", "pos": [0, 0], "span": 2},
+        {"id": "rank", "label": "Rank rule", "sub": "mean-rank on MASE", "pos": [0, 1]},
+        {"id": "test", "label": "Resampling test", "sub": "CR2 t-test, wild bootstrap", "pos": [1, 1]},
+        {"id": "holm", "label": "Holm correction", "sub": "9 neighbour pairs", "pos": [0, 2]},
+        {"id": "report", "label": "Resolution report", "sub": "leading tier", "pos": [1, 2]}
+      ],
+      "edges": [
+        {"from": "data", "to": "rank", "label": "per source"},
+        {"from": "rank", "to": "test", "label": "neighbour gaps"},
+        {"from": "test", "to": "holm", "label": "9 p-values"},
+        {"from": "holm", "to": "report", "label": "survivors"}
+      ],
+      "steps": [
+        {"focus": ["data", "rank"], "narration": "We pointed it at GIFT-Eval's own files and it turned ninety-seven per-dataset scores into a mean rank for each entry."},
+        {"focus": ["rank", "test"], "narration": "For each neighbouring pair in the top ten, a resampling test asks whether the gap between them beats the noise across sources."},
+        {"focus": ["test", "holm", "report"], "narration": "Holm correction then adjusts for testing nine pairs at once, and the survivors become the final resolution report."}
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "0 of 9",
+      "caption": "Top-ten neighbour pairs that stayed significant after Holm correction, on four separate leaderboards.",
+      "lines": [
+        "GIFT-Eval   res 6.80  gap 0.91  Holm 0/9",
+        "fev-bench   res 7.51  gap 2.08  Holm 0/9",
+        "BOOM        res 0.20  gap 0.31  Holm 9/9"
+      ],
+      "narration": "GIFT-Eval, fev-bench, Chronos Benchmark Two and TIME all scored zero of nine. Only BOOM, built from sixty-seven hundred scores, separated all nine pairs."
+    },
+    {
+      "type": "outro",
+      "narration": "Full results and the Zenn write-up are linked below, from the paper's own pinned snapshots, Apache 2.0 licensed."
+    }
+  ]
+}

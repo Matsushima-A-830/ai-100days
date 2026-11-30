@@ -1,0 +1,88 @@
+=== fev-bench ===
+fev-bench, the paper's snapshot of 2026-11-11 (commit 9cf943c3 of https://github.com/autogluon/fev)
+win-rate on SQL: 40 entries listed with all 100 units from 39 sources
+Values are the win rate in percentage points; a higher value is better
+place  entry                                  mean  gap to next         95% interval          p, cr2         p, wild
+    1  TimeRSI-1.5                         88.9744       2.6410   -2.3211 to 7.6031           0.2637          0.2644
+    2  ci-proto                            86.3333       0.1026   -5.2217 to 5.4268           0.9653          0.9703
+    3  timeh2o-v1                          86.2308       2.7179   -1.4694 to 6.9053           0.1732          0.1321
+    4  Timestral-209M                      83.5128       1.1795   -4.8354 to 7.1944           0.6573          0.6481
+    5  PDM-Nano                            82.3333       0.3077   -5.0510 to 5.6663           0.9007          0.8930
+    6  TimeRSI                             82.0256       2.0769   -3.8929 to 8.0467           0.4582          0.4533
+    7  t0-gamma                            79.9487       2.6154   -5.3189 to 10.5496          0.4639          0.4526
+    8  Simons-297M                         77.3333       3.1282   -2.3013 to 8.5577           0.2192          0.1960
+    9  timesfm-3                           74.2051       0.4359   -5.1755 to 6.0473           0.8627          0.8580
+   10  ChakraTS                            73.7692
+Resolution, the gap a 5% test detects 8 times in 10 (median over neighbours): 7.5133
+Median gap between neighbours: 2.0769, so the resolution is 3.62 times the gap
+Separated at 5%, and after Holm:  neighbouring pairs  all pairs           leading tier
+  CR2 t-test                      0 of 9, 0           22 of 45, 7         3
+  wild cluster bootstrap          0 of 9, 0           24 of 45, 13        3
+Leading tier: the leader and the entries not separated from it among the first 40 places
+
+=== chronos-bench-ii ===
+Chronos Benchmark II, the paper's snapshot of 2026-11-11 (commit 9cf943c3 of https://github.com/autogluon/fev)
+mean-rank on MASE, ties average: 21 entries listed with all 27 units from 19 sources
+Values are rank places; a lower value is better
+place  entry                                  mean  gap to next         95% interval          p, cr2         p, wild
+    1  tirex                                5.1852       0.0370   -1.2329 to 1.3070           0.9498          0.9135
+    2  timecopilot                          5.2222       2.4815   -0.2604 to 5.2233           0.0715          0.0551
+    3  timesfm-2.0                          7.7037       0.0741   -3.6012 to 3.7493           0.9652          0.9477
+    4  moirai_large                         7.7778       0.2963   -2.2821 to 2.8747           0.8088          0.8305
+    5  chronos_bolt_base                    8.0741       1.5556   -1.4661 to 4.5773           0.2880          0.2980
+    6  moirai_base                          9.6296       0.1852   -4.8678 to 5.2381           0.9351          0.9435
+    7  auto_ets                             9.8148       0.1111   -3.3714 to 3.5936           0.9434          0.9573
+    8  auto_theta                           9.9259       0.2593   -3.6291 to 4.1476           0.8844          0.8632
+    9  chronos_large                       10.1852       0.2222   -1.3274 to 1.7719           0.7513          0.7161
+   10  chronos_base                        10.4074
+Resolution, the gap a 5% test detects 8 times in 10 (median over neighbours): 4.2441
+Median gap between neighbours: 0.2222, so the resolution is 19.1 times the gap
+Separated at 5%, and after Holm:  neighbouring pairs  all pairs           leading tier
+  CR2 t-test                      0 of 9, 0           12 of 45, 6         5
+  wild cluster bootstrap          0 of 9, 0           13 of 45, 3         3
+Leading tier: the leader and the entries not separated from it among the first 40 places
+
+=== time ===
+TIME, the paper's snapshot of 2026-10-31 (commit 3bf103cb of https://huggingface.co/datasets/Real-TSF/TIME-Output)
+geometric-mean on MASE: 43 entries listed with all 98 units from 39 sources
+Values are the log of error over the error of seasonal_naive; a lower value is better
+place  entry                                  mean  gap to next         95% interval          p, cr2         p, wild  p, signed-rank
+    1  TimeRSI-1.5                         -0.4870       0.0168   -0.0091 to 0.0428           0.1503          0.0301          0.2892
+    2  PDM-Nano                            -0.4701       0.0021   -0.0153 to 0.0195           0.7646          0.7661          0.6940
+    3  Timestral-209M                      -0.4680       0.0024   -0.0033 to 0.0082           0.3262          0.3069          0.5206
+    4  Timestral-123M                      -0.4656       0.0036   -0.0329 to 0.0401           0.8012          0.9132          0.0459
+    5  TimeRSI                             -0.4620       0.0013   -0.0268 to 0.0293           0.9090          0.9381          0.3290
+    6  PDM-Pico                            -0.4608       0.0098   -0.0072 to 0.0268           0.1923          0.1212          0.0750
+    7  t0_gamma                            -0.4510       0.0018   -0.0158 to 0.0194           0.8009          0.7924          0.7985
+    8  Timestral-28M                       -0.4492       0.0002   -0.0189 to 0.0193           0.9802          0.9797          0.4680
+    9  QiYao-M                             -0.4490       0.0011   -0.0144 to 0.0166           0.8687          0.8751          0.3154
+   10  ChakraTS                            -0.4479
+Resolution, the gap a 5% test detects 8 times in 10 (median over neighbours): 0.0238
+Median gap between neighbours: 0.0021, so the resolution is 11.4 times the gap
+Separated at 5%, and after Holm:  neighbouring pairs  all pairs           leading tier
+  CR2 t-test                      0 of 9, 0           11 of 45, 0         7
+  wild cluster bootstrap          1 of 9, 0           18 of 45, 7         2
+  signed-rank on source means     1 of 9, 0           22 of 45, 4         4
+
+=== boom ===
+BOOM, the paper's snapshot of 2026-11-11 (commit 1d3e1c97 of https://github.com/DataDog/toto)
+mean-rank on CRPS, ties first: 23 entries listed with all 6750 units from 2554 sources
+Values are rank places; a lower value is better
+place  entry                                  mean  gap to next         95% interval          p, cr2         p, wild
+    1  toto_2.0_2.5b                        3.8757       0.0880    0.0122 to 0.1638           0.0229          0.0225
+    2  toto_2.0_1b                          3.9637       0.2944    0.2213 to 0.3675           0.0000          0.0000
+    3  toto_2.0_313m                        4.2581       1.2668    1.1771 to 1.3566           0.0000          0.0000
+    4  toto_2.0_22m                         5.5249       1.4139    1.2770 to 1.5509           0.0000          0.0000
+    5  toto                                 6.9388       0.2344    0.0926 to 0.3762           0.0012          0.0012
+    6  toto_2.0_4m                          7.1732       0.2169    0.0602 to 0.3735           0.0067          0.0067
+    7  chronos_2                            7.3901       0.3117    0.1647 to 0.4587           0.0000          0.0001
+    8  timesfm_2_5_200m                     7.7018       2.6932    2.5246 to 2.8618           0.0000          0.0000
+    9  moirai_1.1_base                     10.3950       0.3483    0.2315 to 0.4651           0.0000          0.0000
+   10  moirai_1.1_large                    10.7433
+Resolution, the gap a 5% test detects 8 times in 10 (median over neighbours): 0.1958
+Median gap between neighbours: 0.3117, so the resolution is 0.628 times the gap
+Separated at 5%, and after Holm:  neighbouring pairs  all pairs           leading tier
+  CR2 t-test                      9 of 9, 9           45 of 45, 45        1
+  wild cluster bootstrap          9 of 9, 9           45 of 45, 45        1
+Leading tier: the leader and the entries not separated from it among the first 40 places
+

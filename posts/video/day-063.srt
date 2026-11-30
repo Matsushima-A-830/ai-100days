@@ -1,0 +1,75 @@
+1
+00:00:00,000 --> 00:00:04,564
+Day 63: Vernier, a tool from a NeurIPS 2026 paper,
+
+2
+00:00:04,564 --> 00:00:09,950
+tested on five public time-series forecasting leaderboards.
+
+3
+00:00:10,400 --> 00:00:13,812
+Vernier takes a leaderboard's own published scores and
+
+4
+00:00:13,812 --> 00:00:16,971
+works out how many ranks they can really separate,
+
+5
+00:00:16,971 --> 00:00:20,826
+then reports which top entries aren't statistically distinct.
+
+6
+00:00:21,276 --> 00:00:24,049
+We pointed it at GIFT-Eval's own files and
+
+7
+00:00:24,049 --> 00:00:28,142
+it turned ninety-seven per-dataset scores into a mean rank for
+
+8
+00:00:28,142 --> 00:00:28,868
+each entry.
+
+9
+00:00:29,318 --> 00:00:31,709
+For each neighbouring pair in the top ten,
+
+10
+00:00:31,709 --> 00:00:35,182
+a resampling test asks whether the gap between them beats the
+
+11
+00:00:35,182 --> 00:00:36,377
+noise across sources.
+
+12
+00:00:36,827 --> 00:00:40,514
+Holm correction then adjusts for testing nine pairs at once,
+
+13
+00:00:40,514 --> 00:00:43,770
+and the survivors become the final resolution report.
+
+14
+00:00:44,220 --> 00:00:47,774
+GIFT-Eval, fev-bench, Chronos Benchmark Two and
+
+15
+00:00:47,774 --> 00:00:49,967
+TIME all scored zero of nine.
+
+16
+00:00:49,967 --> 00:00:53,673
+Only BOOM, built from sixty-seven hundred scores,
+
+17
+00:00:53,673 --> 00:00:55,563
+separated all nine pairs.
+
+18
+00:00:56,013 --> 00:00:59,565
+Full results and the Zenn write-up are linked below,
+
+19
+00:00:59,565 --> 00:01:03,594
+from the paper's own pinned snapshots, Apache 2.0 licensed.
