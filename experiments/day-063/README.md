@@ -49,3 +49,16 @@ python3 -m venv .venv
   ボードは、実際に細かい順位を区別できる解像度を持つ。
 - この対比(「リーダーボードは信頼できない」ではなく「スコアの元データの量に
   依存する」)が本検証の見せ場。
+
+## ローカル再現(人間のPC、2026-11-30)
+
+上記のコマンドをすべて実行し、`gift-eval-report.txt`・`gift-eval-replay.txt`と完全に一致する出力を得た。
+`other-boards-report.txt`は各ボード末尾の行が欠けていたため、ローカルの完全な出力で差し替えた。
+追加で、BOOMのソースの数え方を変えたレポートを `local/boom-sources-report.txt` に保存した。
+
+```bash
+.venv/bin/vernier report --board boom --pinned --sources domain-type
+.venv/bin/vernier report --board boom --pinned --sources domain
+```
+
+詳細と、PRの記述の訂正(「平均0.91」は中央値、BOOMの9/9は独立ソースの前提つき)は `results.md` の「ローカル検証」節を参照。

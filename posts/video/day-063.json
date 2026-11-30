@@ -52,7 +52,7 @@
         "fev-bench   res 7.51  gap 2.08  Holm 0/9",
         "BOOM        res 0.20  gap 0.31  Holm 9/9"
       ],
-      "narration": "GIFT-Eval, fev-bench, Chronos Benchmark Two and TIME all scored zero of nine. Only BOOM, built from sixty-seven hundred scores, separated all nine pairs."
+      "narration": "GIFT-Eval, fev-bench, Chronos Benchmark Two and TIME all scored zero of nine. Only BOOM separated all nine pairs, and only when each of its 2,554 series counts as an independent source."
     },
     {
       "type": "outro",

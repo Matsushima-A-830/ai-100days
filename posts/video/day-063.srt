@@ -1,75 +1,79 @@
 1
-00:00:00,000 --> 00:00:04,564
+00:00:00,000 --> 00:00:04,639
 Day 63: Vernier, a tool from a NeurIPS 2026 paper,
 
 2
-00:00:04,564 --> 00:00:09,950
+00:00:04,639 --> 00:00:10,112
 tested on five public time-series forecasting leaderboards.
 
 3
-00:00:10,400 --> 00:00:13,812
+00:00:10,562 --> 00:00:13,750
 Vernier takes a leaderboard's own published scores and
 
 4
-00:00:13,812 --> 00:00:16,971
+00:00:13,750 --> 00:00:16,702
 works out how many ranks they can really separate,
 
 5
-00:00:16,971 --> 00:00:20,826
+00:00:16,702 --> 00:00:20,303
 then reports which top entries aren't statistically distinct.
 
 6
-00:00:21,276 --> 00:00:24,049
+00:00:20,753 --> 00:00:23,530
 We pointed it at GIFT-Eval's own files and
 
 7
-00:00:24,049 --> 00:00:28,142
+00:00:23,530 --> 00:00:27,630
 it turned ninety-seven per-dataset scores into a mean rank for
 
 8
-00:00:28,142 --> 00:00:28,868
+00:00:27,630 --> 00:00:28,358
 each entry.
 
 9
-00:00:29,318 --> 00:00:31,709
+00:00:28,808 --> 00:00:31,265
 For each neighbouring pair in the top ten,
 
 10
-00:00:31,709 --> 00:00:35,182
+00:00:31,265 --> 00:00:34,835
 a resampling test asks whether the gap between them beats the
 
 11
-00:00:35,182 --> 00:00:36,377
+00:00:34,835 --> 00:00:36,064
 noise across sources.
 
 12
-00:00:36,827 --> 00:00:40,514
+00:00:36,514 --> 00:00:40,163
 Holm correction then adjusts for testing nine pairs at once,
 
 13
-00:00:40,514 --> 00:00:43,770
+00:00:40,163 --> 00:00:43,387
 and the survivors become the final resolution report.
 
 14
-00:00:44,220 --> 00:00:47,774
+00:00:43,837 --> 00:00:47,841
 GIFT-Eval, fev-bench, Chronos Benchmark Two and
 
 15
-00:00:47,774 --> 00:00:49,967
+00:00:47,841 --> 00:00:50,311
 TIME all scored zero of nine.
 
 16
-00:00:49,967 --> 00:00:53,673
-Only BOOM, built from sixty-seven hundred scores,
+00:00:50,311 --> 00:00:53,292
+Only BOOM separated all nine pairs,
 
 17
-00:00:53,673 --> 00:00:55,563
-separated all nine pairs.
+00:00:53,292 --> 00:00:57,637
+and only when each of its 2,554 series counts as an
 
 18
-00:00:56,013 --> 00:00:59,565
-Full results and the Zenn write-up are linked below,
+00:00:57,637 --> 00:00:59,255
+independent source.
 
 19
-00:00:59,565 --> 00:01:03,594
+00:00:59,705 --> 00:01:03,137
+Full results and the Zenn write-up are linked below,
+
+20
+00:01:03,137 --> 00:01:07,031
 from the paper's own pinned snapshots, Apache 2.0 licensed.

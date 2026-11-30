@@ -120,3 +120,62 @@ Toto-2.0-2.5B↔Migas-1.0, ZooCast-Top1↔Migas-1.0)が同時に入れ替わっ�
 - `vernier replay` により、GIFT-Evalの実際の更新履歴上で、自分のスコアが変わって
   いないのに他エントリの入れ替わりだけで上位10件の順位が変わった事例が
   29組見つかった。
+
+## ローカル検証(人間のPC、2026-11-30)
+
+### L-1. 手順どおりの再実行
+
+Python 3.14.7のvenvに`pip install vernier-leaderboard`で1.0.3を入れ、READMEのコマンドをそのまま実行した。
+
+- `vernier report --board gift-eval --pinned`: 出力は`gift-eval-report.txt`と完全に一致(実行時間 約1秒)。
+- `vernier replay --board gift-eval`: 出力は`gift-eval-replay.txt`と完全に一致(実行時間 約7秒、Hugging Faceへの通信あり)。
+- 他4ボードの`--pinned`レポート: 数値はすべて一致した。ただし、コミットされていた`other-boards-report.txt`は各ボードの末尾(リーディングタイアのエントリ名の行と、TIMEの注意書き)が欠けていたため、ローカルの完全な出力で差し替えた。
+
+### L-2. 「隣接差の平均0.91」は誤読だった
+
+PRでは論文の主張を「上位10件の隣接差は平均0.91ランク」と要約し、手計算の単純平均1.225と一致しないと書いていた。
+論文のアブストラクト(https://arxiv.org/abs/2611.31619 )の該当文は次のとおりで、「平均」とは書かれていない。
+
+> GIFT-Eval resolves 6.8 rank places, and its displayed neighbours sit 0.91 apart.
+
+Vernierのパッケージ同梱README(`pip show`で入るMETADATA)には、論文の表を再現する節があり、列名は「Median gap」、本文にも「The gap is the median gap between neighbouring top-ten entries.」とある。
+
+```
+| GIFT-Eval, mean rank on MASE | `gift-eval` | 6.80 | 0.91 | 1 / 1 / 0 |
+```
+
+したがって0.91は隣接差の中央値で、ツールの出力0.9072と一致する。
+「この1点は再現したと言い切らない」としていた部分は、要約時の誤読による不一致であり、論文の数字は再現している。
+
+### L-3. BOOMの9/9は「2554系列を独立なソースとみなした場合」の結果
+
+アブストラクトにはBOOMについて次の一文がある。
+
+> With each of its 2,554 series as an independent source, BOOM is the one board that resolves its top ten.
+
+つまりBOOMだけが上位10件を区別できることは論文自身が報告しており、その前提として「各系列を独立なソースとみなす」と明記している。
+Vernierの`--sources`オプションでソースのまとめ方を変えて再実行した(`local/boom-sources-report.txt`)。
+
+| BOOMのソースの数え方 | ソース数 | 解像度 | 解像度÷隣接差 | 有意な隣接ペア(5%、CR2 / wild) | Holm補正後(CR2 / wild) |
+|---|---|---|---|---|---|
+| 系列ごと(既定) | 2554 | 0.1958 | 0.628 | 9 / 9 | 9 / 9 |
+| ドメイン×種類 | 36 | 0.4205 | 1.35 | 6 / 6 | 3 / 4 |
+| ドメイン | 23 | 0.6354 | 2.04 | 5 / 6 | 1 / 4 |
+
+同じ6750件のスコアでも、ソースを23ドメインにまとめると比率は1を超え、Holm補正後に残る隣接ペアは9組から1〜4組に減った。
+PRの「per-unitスコアの件数が解像度を決める」という説明は不正確で、効いているのは「互いに独立とみなせるソースがいくつあるか」であり、その数え方の前提によって結果が変わる。
+それでもドメインでまとめた場合に1〜4組が残るので、他の4ボード(0組)より細かく区別できることは変わらない。
+
+### L-4. ボードをまたいだ解像度の比較
+
+表2の「解像度」列は、ボードごとに単位が違う(GIFT-Eval・Chronos Benchmark II・BOOMは順位、fev-benchは勝率のパーセントポイント、TIMEはseasonal_naiveとの誤差比の対数)。
+そのためTIMEの0.0238とGIFT-Evalの6.80を直接比べることはできない。
+ボードをまたいで比べられるのは「解像度÷隣接差」(GIFT-Eval 7.5、fev-bench 3.62、Chronos Benchmark II 19.1、TIME 11.4、BOOM 0.628)で、シェアカードのチャートはこちらを使っている。
+
+TIMEについてVernierは、幾何平均のルールではCR2検定とwild bootstrapが有意差を出しすぎるので、signed-rankの行を読むよう注意書きを出す。
+signed-rankでもHolm補正後の有意な隣接ペアは0組で、結論は変わらない。
+
+### L-5. 論文の書誌
+
+論文はNeurIPS 2026の本会議ではなく、FMTS Workshopの口頭発表(パッケージのバッジ表記)。
+arXiv版は https://arxiv.org/abs/2611.31619 、NeurIPSのページ https://neurips.cc/virtual/2026/175015 も表示されることを確認した。

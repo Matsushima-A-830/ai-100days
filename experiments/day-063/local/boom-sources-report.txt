@@ -1,0 +1,48 @@
+=== boom --sources domain-type ===
+BOOM, the paper's snapshot of 2026-11-11 (commit 1d3e1c97 of https://github.com/DataDog/toto)
+mean-rank on CRPS, ties first: 23 entries listed with all 6750 units from 36 sources
+Values are rank places; a lower value is better
+place  entry                                  mean  gap to next         95% interval          p, cr2         p, wild
+    1  toto_2.0_2.5b                        3.8757       0.0880    0.0173 to 0.1587           0.0282          0.0120
+    2  toto_2.0_1b                          3.9637       0.2944    0.1454 to 0.4434           0.0085          0.0001
+    3  toto_2.0_313m                        4.2581       1.2668    1.0746 to 1.4590           0.0004          0.0000
+    4  toto_2.0_22m                         5.5249       1.4139    1.0851 to 1.7427           0.0017          0.0000
+    5  toto                                 6.9388       0.2344   -0.4045 to 0.8733           0.2878          0.2624
+    6  toto_2.0_4m                          7.1732       0.2169   -0.6824 to 1.1162           0.4493          0.3729
+    7  chronos_2                            7.3901       0.3117   -0.3779 to 1.0013           0.2158          0.1035
+    8  timesfm_2_5_200m                     7.7018       2.6932    2.0661 to 3.3203           0.0019          0.0000
+    9  moirai_1.1_base                     10.3950       0.3483    0.1275 to 0.5691           0.0175          0.0174
+   10  moirai_1.1_large                    10.7433
+Resolution, the gap a 5% test detects 8 times in 10 (median over neighbours): 0.4205
+Median gap between neighbours: 0.3117, so the resolution is 1.35 times the gap
+Separated at 5%, and after Holm:  neighbouring pairs  all pairs           leading tier
+  CR2 t-test                      6 of 9, 3           42 of 45, 36        1
+  wild cluster bootstrap          6 of 9, 4           42 of 45, 40        1
+Leading tier: the leader and the entries not separated from it among the first 40 places
+  CR2 t-test: toto_2.0_2.5b
+  wild cluster bootstrap: the same entries
+
+=== boom --sources domain ===
+BOOM, the paper's snapshot of 2026-11-11 (commit 1d3e1c97 of https://github.com/DataDog/toto)
+mean-rank on CRPS, ties first: 23 entries listed with all 6750 units from 23 sources
+Values are rank places; a lower value is better
+place  entry                                  mean  gap to next         95% interval          p, cr2         p, wild
+    1  toto_2.0_2.5b                        3.8757       0.0880    0.0189 to 0.1571           0.0317          0.0204
+    2  toto_2.0_1b                          3.9637       0.2944    0.1592 to 0.4295           0.0103          0.0014
+    3  toto_2.0_313m                        4.2581       1.2668    0.9741 to 1.5595           0.0023          0.0000
+    4  toto_2.0_22m                         5.5249       1.4139    0.8871 to 1.9408           0.0105          0.0005
+    5  toto                                 6.9388       0.2344   -0.7130 to 1.1817           0.3213          0.3091
+    6  toto_2.0_4m                          7.1732       0.2169   -0.9555 to 1.3893           0.4261          0.3074
+    7  chronos_2                            7.3901       0.3117   -0.4002 to 1.0236           0.1651          0.0389
+    8  timesfm_2_5_200m                     7.7018       2.6932    1.7498 to 3.6366           0.0103          0.0000
+    9  moirai_1.1_base                     10.3950       0.3483   -0.0697 to 0.7663           0.0659          0.0932
+   10  moirai_1.1_large                    10.7433
+Resolution, the gap a 5% test detects 8 times in 10 (median over neighbours): 0.6354
+Median gap between neighbours: 0.3117, so the resolution is 2.04 times the gap
+Separated at 5%, and after Holm:  neighbouring pairs  all pairs           leading tier
+  CR2 t-test                      5 of 9, 1           40 of 45, 9         1
+  wild cluster bootstrap          6 of 9, 4           42 of 45, 38        1
+Leading tier: the leader and the entries not separated from it among the first 40 places
+  CR2 t-test: toto_2.0_2.5b
+  wild cluster bootstrap: the same entries
+

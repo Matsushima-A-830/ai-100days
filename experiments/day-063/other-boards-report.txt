@@ -19,6 +19,8 @@ Separated at 5%, and after Holm:  neighbouring pairs  all pairs           leadin
   CR2 t-test                      0 of 9, 0           22 of 45, 7         3
   wild cluster bootstrap          0 of 9, 0           24 of 45, 13        3
 Leading tier: the leader and the entries not separated from it among the first 40 places
+  CR2 t-test: TimeRSI-1.5, ci-proto, timeh2o-v1
+  wild cluster bootstrap: the same entries
 
 === chronos-bench-ii ===
 Chronos Benchmark II, the paper's snapshot of 2026-11-11 (commit 9cf943c3 of https://github.com/autogluon/fev)
@@ -41,6 +43,8 @@ Separated at 5%, and after Holm:  neighbouring pairs  all pairs           leadin
   CR2 t-test                      0 of 9, 0           12 of 45, 6         5
   wild cluster bootstrap          0 of 9, 0           13 of 45, 3         3
 Leading tier: the leader and the entries not separated from it among the first 40 places
+  CR2 t-test: tirex, timecopilot, timesfm-2.0, moirai_large, auto_ets
+  wild cluster bootstrap: tirex, timecopilot, moirai_large
 
 === time ===
 TIME, the paper's snapshot of 2026-10-31 (commit 3bf103cb of https://huggingface.co/datasets/Real-TSF/TIME-Output)
@@ -63,6 +67,11 @@ Separated at 5%, and after Holm:  neighbouring pairs  all pairs           leadin
   CR2 t-test                      0 of 9, 0           11 of 45, 0         7
   wild cluster bootstrap          1 of 9, 0           18 of 45, 7         2
   signed-rank on source means     1 of 9, 0           22 of 45, 4         4
+Leading tier: the leader and the entries not separated from it among the first 40 places
+  CR2 t-test: TimeRSI-1.5, PDM-Nano, Timestral-209M, Timestral-123M, PDM-Pico, t0_gamma, Timestral-28M
+  wild cluster bootstrap: TimeRSI-1.5, Timestral-209M
+  signed-rank on source means: TimeRSI-1.5, PDM-Nano, Timestral-209M, Timestral-123M
+On a geometric mean the CR2 test and the wild bootstrap separate too many pairs. Read the signed-rank line: that test holds its level on this rule.
 
 === boom ===
 BOOM, the paper's snapshot of 2026-11-11 (commit 1d3e1c97 of https://github.com/DataDog/toto)
@@ -85,4 +94,6 @@ Separated at 5%, and after Holm:  neighbouring pairs  all pairs           leadin
   CR2 t-test                      9 of 9, 9           45 of 45, 45        1
   wild cluster bootstrap          9 of 9, 9           45 of 45, 45        1
 Leading tier: the leader and the entries not separated from it among the first 40 places
+  CR2 t-test: toto_2.0_2.5b
+  wild cluster bootstrap: the same entries
 
