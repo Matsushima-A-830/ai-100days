@@ -210,7 +210,7 @@
         <span class="term-tag">looped</span>
         <span class="toks">depth=4 params=36752 acc=1.0000 / depth=8 params=36752 acc=0.9055</span>
       </div>
-      <div class="term-foot">depth=4で<b>パラメータ1/3.7</b>・同精度。depth=8まで増やすとloopedはむしろ<b>0.9055に低下</b>した。</div>
+      <div class="term-foot">depth=4で<b>パラメータ1/3.7</b>・同精度(seed 0/1/2で再現)。depth=8のlooped 0.9055はseed 0のみで、seed 1・2では<b>0.9961・0.9973</b>。</div>
     </div>
   </section>
 
@@ -252,8 +252,8 @@
     var data = [
       { x: 1, a: 30.5, b: 30.5 },
       { x: 2, a: 40.8, b: 36.9 },
-      { x: 4, a: 99.9, b: 100.0 },
-      { x: 8, a: 100.0, b: 90.6 }
+      { x: 4, a: 99.95, b: 100.0 },
+      { x: 8, a: 100.0, b: 90.55 }
     ];
     if (!data.length) return;
 
@@ -348,14 +348,16 @@
       if (last[key] === undefined) return;
       var label = document.createElementNS(svgNS, 'text');
       label.setAttribute('x', x(data.length - 1) + 10);
-      label.setAttribute('y', y(last[key]) - 4);
+      // 終点の値が近い(100%と90.55%)ため、deepは点の上、loopedは点の下にラベルを置いて重なりを避ける
+      var dy = key === 'a' ? -16 : 14;
+      label.setAttribute('y', y(last[key]) + dy);
       label.setAttribute('class', 'end-label ' + key);
       label.textContent = last[key] + '%';
       plot.appendChild(label);
 
       var name = document.createElementNS(svgNS, 'text');
       name.setAttribute('x', x(data.length - 1) + 10);
-      name.setAttribute('y', y(last[key]) + 11);
+      name.setAttribute('y', y(last[key]) + dy + 13);
       name.setAttribute('class', 'series-name');
       name.textContent = key === 'a' ? 'deep (別重み)' : 'looped (重み共有)';
       plot.appendChild(name);

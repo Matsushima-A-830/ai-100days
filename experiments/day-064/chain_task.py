@@ -9,8 +9,9 @@ following `next_` exactly `hops` times starting from `s`:
 
 This is a toy reconstruction of the "chain-following" task described in the
 dlouapre Looped Transformers article (https://huggingface.co/spaces/dlouapre/looped-transformers).
-That article's own toy-model training code is not published alongside it, so
-this is our own implementation of the same idea, not a copy of theirs.
+That article ships its own GPU training script (loopexp.py) for a different,
+larger setup (64 nodes, unordered edge sets, curriculum). This file is our own
+simplified implementation of the same idea, not a copy of theirs.
 
 Solving this with a transformer requires `hops` sequential steps of indirect
 addressing (use the current node value as a *lookup key* into the table by

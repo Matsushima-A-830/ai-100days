@@ -8,7 +8,7 @@
   "scenes": [
     {
       "type": "title",
-      "narration": "Day 64: Thinking Machines and Z.ai ship models that run the same layer several times per token. I rebuilt their toy task to test if looping buys depth for free."
+      "narration": "Day 64: Thinking Machines and Z.ai ship models that run the same layer several times per token. I rebuilt a blog post's toy task to test if looping buys depth for free."
     },
     {
       "type": "overview",
@@ -46,17 +46,17 @@
       "type": "finding",
       "heading": "What we found",
       "stat": "1 / 3.7",
-      "caption": "Looping one block 4 times matched a 4-layer model's accuracy, with 3.7x fewer parameters.",
+      "caption": "Looping one block 4 times matched a 4-layer model's accuracy, with 3.7x fewer parameters, on three seeds.",
       "lines": [
         "deep    L=4  params=137168  acc=0.9995",
         "looped  R=4  params=36752   acc=1.0000",
-        "looped  R=8  params=36752   acc=0.9055"
+        "looped  R=4  seed1,2  acc=0.9998/1.0000"
       ],
-      "narration": "On a 4-hop task, a 4-layer model scored 99.95% with 137 thousand parameters. One block looped 4 times scored 100% with only 37 thousand. Looped 8 times, accuracy dropped to 90.55%."
+      "narration": "On a 4-hop task, a 4-layer model scored 99.95% with 137 thousand parameters. One block looped 4 times scored 100% with only 37 thousand, and two more seeds agreed."
     },
     {
       "type": "outro",
-      "narration": "More loops are not always better, but matching layers with loops is a cheap way to add depth. Write-up on Zenn, source on Hugging Face, CC BY 4.0."
+      "narration": "On an 8-hop task, going from 4 to 8 passes lowered accuracy on every seed, so more is not always better. Write-up on Zenn, source on Hugging Face, CC BY 4.0."
     }
   ]
 }

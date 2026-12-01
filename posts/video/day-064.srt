@@ -1,83 +1,83 @@
 1
-00:00:00,000 --> 00:00:02,154
+00:00:00,000 --> 00:00:02,340
 Day 64: Thinking Machines and
 
 2
-00:00:02,154 --> 00:00:06,462
+00:00:02,340 --> 00:00:07,021
 Z.ai ship models that run the same layer several times per
 
 3
-00:00:06,462 --> 00:00:06,907
+00:00:07,021 --> 00:00:07,505
 token.
 
 4
-00:00:06,907 --> 00:00:11,215
-I rebuilt their toy task to test if looping buys depth for
+00:00:07,505 --> 00:00:12,509
+I rebuilt a blog post's toy task to test if looping buys depth
 
 5
-00:00:11,215 --> 00:00:11,587
-free.
+00:00:12,509 --> 00:00:13,235
+for free.
 
 6
-00:00:12,037 --> 00:00:16,381
+00:00:13,685 --> 00:00:17,823
 A looped transformer reuses one block's weights several times,
 
 7
-00:00:16,381 --> 00:00:18,273
+00:00:17,823 --> 00:00:19,625
 feeding its output back in.
 
 8
-00:00:18,273 --> 00:00:22,056
+00:00:19,625 --> 00:00:23,229
 Each pass adds a computation step, but no new weights.
 
 9
-00:00:22,506 --> 00:00:25,196
+00:00:23,679 --> 00:00:26,375
 Each pointer table entry becomes one token,
 
 10
-00:00:25,196 --> 00:00:27,824
+00:00:26,375 --> 00:00:29,008
 plus a query token holding the start node.
 
 11
-00:00:28,274 --> 00:00:31,103
+00:00:29,458 --> 00:00:32,257
 The same block's weights run pass after pass,
 
 12
-00:00:31,103 --> 00:00:34,938
+00:00:32,257 --> 00:00:36,052
 turning one layer of parameters into several layers of depth.
 
 13
-00:00:35,388 --> 00:00:38,999
+00:00:36,502 --> 00:00:40,059
 The final hidden state at the query is read out as the node
 
 14
-00:00:38,999 --> 00:00:40,775
+00:00:40,059 --> 00:00:41,808
 reached after that many hops.
 
 15
-00:00:41,225 --> 00:00:47,188
+00:00:42,258 --> 00:00:47,630
 On a 4-hop task, a 4-layer model scored 99.95% with 137
 
 16
-00:00:47,188 --> 00:00:49,357
+00:00:47,630 --> 00:00:49,583
 thousand parameters.
 
 17
-00:00:49,357 --> 00:00:55,754
-One block looped 4 times scored 100% with only 37 thousand.
+00:00:49,583 --> 00:00:55,346
+One block looped 4 times scored 100% with only 37 thousand,
 
 18
-00:00:55,754 --> 00:01:00,416
-Looped 8 times, accuracy dropped to 90.55%.
+00:00:55,346 --> 00:00:57,885
+and two more seeds agreed.
 
 19
-00:01:00,866 --> 00:01:03,316
-More loops are not always better,
+00:00:58,335 --> 00:01:03,151
+On an 8-hop task, going from 4 to 8 passes lowered accuracy on
 
 20
-00:01:03,316 --> 00:01:07,697
-but matching layers with loops is a cheap way to add depth.
+00:01:03,151 --> 00:01:06,335
+every seed, so more is not always better.
 
 21
-00:01:07,697 --> 00:01:11,559
+00:01:06,335 --> 00:01:10,375
 Write-up on Zenn, source on Hugging Face, CC BY 4.0.

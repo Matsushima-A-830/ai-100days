@@ -35,13 +35,25 @@ looped transformer が、重みを増やして層を増やす deep transformer �
 python3 -m venv .venv && .venv/bin/pip install torch numpy
 cd experiments/day-064
 # 1configだけ試す
-../../../.venv/bin/python train.py --mode looped --depth 4 --hops 4 --steps 3000
+../../.venv/bin/python train.py --mode looped --depth 4 --hops 4 --steps 3000
 # 全config(mode x depth x hops)のスイープ(詳細はresults.mdを参照)
-../../../.venv/bin/python run_all.py
+../../.venv/bin/python run_all.py
 ```
 
 `chain_task.py` 単体では、データ生成とホップ適用が正しいか手計算で検証できる
 (`python chain_task.py` で自己チェック付きのサンプル出力が確認できる)。
+
+## ローカル検証(seedを変えた再学習)
+
+```bash
+cd experiments/day-064
+PYTHONPATH=. ../../.venv/bin/python local/seed_run.py 1 > local/seeds_1.jsonl
+PYTHONPATH=. ../../.venv/bin/python local/seed_run.py 2 > local/seeds_2.jsonl
+```
+
+`local/seed_run.py` は `train.py` の `train_one` を depth=4・8 × hops=4・8 × deep/looped の8通り、指定seedで呼ぶ。
+実行時は `experiments/day-064` をカレントディレクトリにし、`PYTHONPATH=.` を付ける(`train.py` を import するため)。
+結果は [`local/seeds_1_2.jsonl`](./local/seeds_1_2.jsonl) と `results.md` の「ローカル検証」を参照。
 
 ## 結果
 
