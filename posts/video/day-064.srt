@@ -1,0 +1,83 @@
+1
+00:00:00,000 --> 00:00:02,154
+Day 64: Thinking Machines and
+
+2
+00:00:02,154 --> 00:00:06,462
+Z.ai ship models that run the same layer several times per
+
+3
+00:00:06,462 --> 00:00:06,907
+token.
+
+4
+00:00:06,907 --> 00:00:11,215
+I rebuilt their toy task to test if looping buys depth for
+
+5
+00:00:11,215 --> 00:00:11,587
+free.
+
+6
+00:00:12,037 --> 00:00:16,381
+A looped transformer reuses one block's weights several times,
+
+7
+00:00:16,381 --> 00:00:18,273
+feeding its output back in.
+
+8
+00:00:18,273 --> 00:00:22,056
+Each pass adds a computation step, but no new weights.
+
+9
+00:00:22,506 --> 00:00:25,196
+Each pointer table entry becomes one token,
+
+10
+00:00:25,196 --> 00:00:27,824
+plus a query token holding the start node.
+
+11
+00:00:28,274 --> 00:00:31,103
+The same block's weights run pass after pass,
+
+12
+00:00:31,103 --> 00:00:34,938
+turning one layer of parameters into several layers of depth.
+
+13
+00:00:35,388 --> 00:00:38,999
+The final hidden state at the query is read out as the node
+
+14
+00:00:38,999 --> 00:00:40,775
+reached after that many hops.
+
+15
+00:00:41,225 --> 00:00:47,188
+On a 4-hop task, a 4-layer model scored 99.95% with 137
+
+16
+00:00:47,188 --> 00:00:49,357
+thousand parameters.
+
+17
+00:00:49,357 --> 00:00:55,754
+One block looped 4 times scored 100% with only 37 thousand.
+
+18
+00:00:55,754 --> 00:01:00,416
+Looped 8 times, accuracy dropped to 90.55%.
+
+19
+00:01:00,866 --> 00:01:03,316
+More loops are not always better,
+
+20
+00:01:03,316 --> 00:01:07,697
+but matching layers with loops is a cheap way to add depth.
+
+21
+00:01:07,697 --> 00:01:11,559
+Write-up on Zenn, source on Hugging Face, CC BY 4.0.

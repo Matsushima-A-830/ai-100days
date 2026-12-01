@@ -1,23 +1,4 @@
-<!--
-  100日チャレンジ共通シェアカードのテンプレート(実例入り)。
-
-  使い方(実装Routine向け):
-  1. このファイルを posts/cards/day-NNN.html としてコピーする。
-  2. {{...}} のプレースホルダーを、その日の実際のデータ(results.md / today.md /
-     articles/day-NNN-*.md)だけを使って埋める。存在しない数値・出典を作らないこと。
-  3. 下の本体は「パターンA: 数値推移チャート」の実例が最初から動く状態で入っている。
-     その日の結果が数値の推移(マージ数と削減率、試行回数と成功率など)なら、
-     data配列と軸ラベルを実データに差し替えるだけでよい。
-     結果が「Cはクラッシュしたがrustは安全に失敗した」のような二値的・質的な対比なら、
-     このファイル末尾のHTMLコメント内にある「パターンB: Before/After比較」の
-     コードを本体のチャート区画と丸ごと入れ替える。
-  4. ターミナル詳細区画・注意書き区画は該当する内容がある場合のみ残す。無ければ
-     section/div ごと削除する(空のまま残さない)。
-  5. フォント・配色・レイアウトの骨格(eyebrow/heading/stat-row/footer)は
-     100日シリーズの統一感を保つため変更しない。
-  6. 完成したら実際にブラウザで開いて崩れていないか確認してからコミットする。
--->
-<title>{{DAY_TITLE_SHORT}}</title>
+<title>Looped Transformers: 深さをパラメータ抜きで</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -187,29 +168,29 @@
 <div class="card" id="card">
 
   <div class="eyebrow">
-    <span>$ day-{{DAY_NUM_3DIGIT}}</span>
+    <span>$ day-064</span>
     <span class="divider">/</span>
-    <span class="path">--topic {{TOPIC_SLUG}}</span>
+    <span class="path">--topic looped-transformers</span>
     <span class="divider">/</span>
     <span>海外AIネタ100日チャレンジ</span>
   </div>
 
   <div class="heading">
-    <h1>{{HEADLINE_JA_2_LINES_MAX}}</h1>
-    <p>{{ONE_PARAGRAPH_INTRO_実際の出典名を_span_class_src_で強調}}</p>
+    <h1>同じ重みを4回ループしたモデルが、別々の重みを持つ4層モデルと同じ精度に達した</h1>
+    <p>Thinking MachinesのInkling 2 MiniやZ.aiのGLM-5.4が使う「layerを繰り返し通す」looped transformerの仕組みを、<span class="src">David Louapre氏の解説記事</span>を手がかりに16ノードの鎖をたどる自作タスクで検証した。</p>
   </div>
 
   <div class="stat-row">
-    <div class="stat-number">{{HEADLINE_NUMBER_OR_SYMBOL}}</div>
-    <div class="stat-caption">{{WHAT_THE_NUMBER_MEANS_WITH_REAL_UNITS}}</div>
+    <div class="stat-number">1/3.7</div>
+    <div class="stat-caption">depth=4・hops=4で<strong>deep 99.95% ≒ looped 100.0%</strong>。loopedのパラメータ数は<strong>36,752</strong>、deepの<strong>137,168</strong>の1/3.7だった。</div>
   </div>
 
-  <!-- ↓↓↓ パターンA: 数値推移チャート(デフォルトで動く実例。data配列と軸ラベルを実データに差し替える) -->
+  <!-- ↓↓↓ パターンA: 数値推移チャート -->
   <section class="block">
-    <div class="block-label">{{CHART_AXIS_LABEL 例: merge count vs. token reduction}}</div>
+    <div class="block-label">depth / loop数 vs. test accuracy(hops=4)</div>
     <div class="chart-wrap">
       <svg class="chart" viewBox="0 0 580 220" role="img"
-           aria-label="{{CHART_ALT_TEXT 例: マージ数を増やすほど削減率が上がる様子}}">
+           aria-label="depthを1・2・4・8と増やすと、deep(別重み)とlooped(重み共有)の精度がどちらも上がり、depth=4でほぼ同じ精度に達する様子">
         <g id="grid"></g>
         <g id="plot"></g>
       </svg>
@@ -218,37 +199,33 @@
   </section>
   <!-- ↑↑↑ パターンAここまで -->
 
-  <!-- 該当すればターミナル詳細区画をここに(実際のコマンド+実行結果のみ)
   <section class="block">
-    <div class="block-label">{{TERMINAL_BLOCK_LABEL}}</div>
+    <div class="block-label">experiments/day-064/results.jsonl (hops=4, depth=4 / depth=8)</div>
     <div class="terminal">
       <div class="term-row">
-        <span class="term-tag">{{TAG_1}}</span>
-        <span class="toks">{{REAL_COMMAND_OR_OUTPUT_1}}</span>
+        <span class="term-tag">deep</span>
+        <span class="toks">depth=4 params=137168 acc=0.9995 / depth=8 params=271056 acc=1.0000</span>
       </div>
       <div class="term-row">
-        <span class="term-tag">{{TAG_2}}</span>
-        <span class="toks">{{REAL_COMMAND_OR_OUTPUT_2}}</span>
+        <span class="term-tag">looped</span>
+        <span class="toks">depth=4 params=36752 acc=1.0000 / depth=8 params=36752 acc=0.9055</span>
       </div>
-      <div class="term-foot">{{ONE_LINE_TAKEAWAY_WITH_REAL_NUMBERS}}</div>
+      <div class="term-foot">depth=4で<b>パラメータ1/3.7</b>・同精度。depth=8まで増やすとloopedはむしろ<b>0.9055に低下</b>した。</div>
     </div>
   </section>
-  -->
 
-  <!-- 該当すれば注意書き区画をここに(検証の制約・限界を正直に)
   <div class="caveat">
     <span class="mark">⚠</span>
-    <p>{{HONEST_CAVEAT_TEXT_FROM_RESULTS_MD}}</p>
+    <p>カリキュラム学習なし・3000ステップ固定での結果。hops=8でdepth4→8にすると deep/looped とも精度が下がり(0.8728→0.6848 / 0.8015→0.5610)、これが表現力の限界か学習の難しさかは本検証だけでは区別できない。</p>
   </div>
-  -->
 
   <footer>
     <div class="sources">
-      <a href="{{SOURCE_URL_1}}" target="_blank" rel="noopener">→ {{SOURCE_URL_1_DISPLAY}}</a>
-      <a href="{{SOURCE_URL_2}}" target="_blank" rel="noopener">→ {{SOURCE_URL_2_DISPLAY}}</a>
+      <a href="https://huggingface.co/spaces/dlouapre/looped-transformers" target="_blank" rel="noopener">→ huggingface.co/spaces/dlouapre/looped-transformers</a>
+      <a href="https://thinkingmachines.ai/news/inkling-2-mini/" target="_blank" rel="noopener">→ thinkingmachines.ai/news/inkling-2-mini</a>
     </div>
     <div class="progress">
-      <span class="num"><b>{{DAY_NUM_3DIGIT}}</b> / 100 days</span>
+      <span class="num"><b>064</b> / 100 days</span>
       <div class="grid100" id="grid100"></div>
     </div>
   </footer>
@@ -256,11 +233,11 @@
 </div>
 
 <script>
-  // 100日進捗グリッド。{{DAY_NUM_INT}} を実際の日数(例: 3)に置き換える。
+  // 100日進捗グリッド。
   (function () {
     var grid = document.getElementById('grid100');
     var frag = document.createDocumentFragment();
-    var currentDay = {{DAY_NUM_INT}};
+    var currentDay = 64;
     for (var i = 1; i <= 100; i++) {
       var el = document.createElement('i');
       if (i <= currentDay) el.className = 'on';
@@ -273,14 +250,16 @@
   // 系列が1つしかない場合は 'b' 関連の行(path/points/end-label)を削除してよい。
   (function () {
     var data = [
-      // 例: { x: 25, a: 9.40, b: 4.57 }, ... results.md の表をそのまま使う
-      {{CHART_DATA_ARRAY}}
+      { x: 1, a: 30.5, b: 30.5 },
+      { x: 2, a: 40.8, b: 36.9 },
+      { x: 4, a: 99.9, b: 100.0 },
+      { x: 8, a: 100.0, b: 90.6 }
     ];
     if (!data.length) return;
 
     var W = 580, H = 220, padL = 30, padR = 78, padT = 10, padB = 28;
     var plotW = W - padL - padR, plotH = H - padT - padB;
-    var yMax = {{CHART_Y_MAX 例:30}}; // 実データの最大値より少し大きい、きりのいい数
+    var yMax = 100;
 
     function x(i) { return padL + (plotW * i) / (data.length - 1); }
     function y(v) { return padT + plotH - (plotH * v) / yMax; }
@@ -301,7 +280,7 @@
       label.setAttribute('x', padL - 8); label.setAttribute('y', ly + 3);
       label.setAttribute('text-anchor', 'end');
       label.setAttribute('class', 'chart-axis-label');
-      label.textContent = Math.round(v) + '{{CHART_UNIT 例:%}}';
+      label.textContent = Math.round(v) + '%';
       grid.appendChild(label);
     });
 
@@ -354,7 +333,7 @@
           var scale = rect.width / W;
           tooltip.style.left = (cx * scale) + 'px';
           tooltip.style.top = (cy * scale) + 'px';
-          tooltip.textContent = d.x + '  ' + d[key] + '{{CHART_UNIT 例:%}}';
+          tooltip.textContent = d.x + '  ' + d[key] + '%';
           tooltip.classList.add('show');
         });
         hit.addEventListener('pointerleave', function () {
@@ -371,38 +350,15 @@
       label.setAttribute('x', x(data.length - 1) + 10);
       label.setAttribute('y', y(last[key]) - 4);
       label.setAttribute('class', 'end-label ' + key);
-      label.textContent = last[key] + '{{CHART_UNIT 例:%}}';
+      label.textContent = last[key] + '%';
       plot.appendChild(label);
 
       var name = document.createElementNS(svgNS, 'text');
       name.setAttribute('x', x(data.length - 1) + 10);
       name.setAttribute('y', y(last[key]) + 11);
       name.setAttribute('class', 'series-name');
-      name.textContent = key === 'a' ? '{{SERIES_A_NAME}}' : '{{SERIES_B_NAME}}';
+      name.textContent = key === 'a' ? 'deep (別重み)' : 'looped (重み共有)';
       plot.appendChild(name);
     });
   })();
 </script>
-
-<!--
-  ===== パターンB: Before/After・成功/失敗の2枠比較(このコードブロックで上の
-  「パターンA」section全体とその折れ線チャートscriptを置き換える) =====
-
-  二値的・質的な対比の日(例: 脆弱なC版はクラッシュしたが安全なRust版は
-  エラーで正常終了した)に使う。色は必ずアイコン(✗/✓)+ラベルとセットにし、
-  色だけで意味を伝えない。
-
-  <section class="block compare">
-    <div class="block-label">{{COMPARE_LABEL 例: malicious input への挙動}}</div>
-    <div class="compare-grid">
-      <div class="compare-panel bad">
-        <div class="compare-title">✗ {{BEFORE_TITLE 例: C版(境界チェックなし)}}</div>
-        <pre class="compare-output">{{BEFORE_REAL_OUTPUT 例: results.mdの実際のASanログの要約}}</pre>
-      </div>
-      <div class="compare-panel good">
-        <div class="compare-title">✓ {{AFTER_TITLE 例: Rust版}}</div>
-        <pre class="compare-output">{{AFTER_REAL_OUTPUT 例: 実際のエラーメッセージ}}</pre>
-      </div>
-    </div>
-  </section>
--->
