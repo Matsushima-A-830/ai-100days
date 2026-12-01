@@ -1,0 +1,16 @@
+{"mode": "deep", "depth": 4, "hops": 4, "params": 137168, "steps": 3000, "final_train_loss": 0.002087182132527232, "test_acc": 1.0, "test_loss": 0.0021476158872246742, "seconds": 312.3, "seed": 1}
+{"mode": "looped", "depth": 4, "hops": 4, "params": 36752, "steps": 3000, "final_train_loss": 0.005849142093211412, "test_acc": 0.999755859375, "test_loss": 0.008045357652008533, "seconds": 239.3, "seed": 1}
+{"mode": "deep", "depth": 8, "hops": 4, "params": 271056, "steps": 3000, "final_train_loss": 0.001446662237867713, "test_acc": 1.0, "test_loss": 0.0016922170761972666, "seconds": 477.8, "seed": 1}
+{"mode": "looped", "depth": 8, "hops": 4, "params": 36752, "steps": 3000, "final_train_loss": 0.04600369185209274, "test_acc": 0.99609375, "test_loss": 0.05448272079229355, "seconds": 447.9, "seed": 1}
+{"mode": "deep", "depth": 4, "hops": 8, "params": 137168, "steps": 3000, "final_train_loss": 0.42449870705604553, "test_acc": 0.831298828125, "test_loss": 0.44141244888305664, "seconds": 234.8, "seed": 1}
+{"mode": "looped", "depth": 4, "hops": 8, "params": 36752, "steps": 3000, "final_train_loss": 0.900580108165741, "test_acc": 0.680419921875, "test_loss": 0.8447946906089783, "seconds": 233.9, "seed": 1}
+{"mode": "deep", "depth": 8, "hops": 8, "params": 271056, "steps": 3000, "final_train_loss": 0.7078685164451599, "test_acc": 0.690673828125, "test_loss": 0.7504156827926636, "seconds": 475.2, "seed": 1}
+{"mode": "looped", "depth": 8, "hops": 8, "params": 36752, "steps": 3000, "final_train_loss": 0.9210214018821716, "test_acc": 0.6083984375, "test_loss": 0.882051408290863, "seconds": 350.8, "seed": 1}
+{"mode": "deep", "depth": 4, "hops": 4, "params": 137168, "steps": 3000, "final_train_loss": 0.0030560088343918324, "test_acc": 0.999755859375, "test_loss": 0.0041573201306164265, "seconds": 323.0, "seed": 2}
+{"mode": "looped", "depth": 4, "hops": 4, "params": 36752, "steps": 3000, "final_train_loss": 0.004395829979330301, "test_acc": 1.0, "test_loss": 0.004416140727698803, "seconds": 243.4, "seed": 2}
+{"mode": "deep", "depth": 8, "hops": 4, "params": 271056, "steps": 3000, "final_train_loss": 0.009661754593253136, "test_acc": 0.996337890625, "test_loss": 0.016291934996843338, "seconds": 488.6, "seed": 2}
+{"mode": "looped", "depth": 8, "hops": 4, "params": 36752, "steps": 3000, "final_train_loss": 0.047749534249305725, "test_acc": 0.997314453125, "test_loss": 0.038565605878829956, "seconds": 444.4, "seed": 2}
+{"mode": "deep", "depth": 4, "hops": 8, "params": 137168, "steps": 3000, "final_train_loss": 0.1709737479686737, "test_acc": 0.945068359375, "test_loss": 0.16757182776927948, "seconds": 231.5, "seed": 2}
+{"mode": "looped", "depth": 4, "hops": 8, "params": 36752, "steps": 3000, "final_train_loss": 0.40604913234710693, "test_acc": 0.869140625, "test_loss": 0.4241622984409332, "seconds": 227.4, "seed": 2}
+{"mode": "deep", "depth": 8, "hops": 8, "params": 271056, "steps": 3000, "final_train_loss": 0.634303629398346, "test_acc": 0.755126953125, "test_loss": 0.638889491558075, "seconds": 486.5, "seed": 2}
+{"mode": "looped", "depth": 8, "hops": 8, "params": 36752, "steps": 3000, "final_train_loss": 0.8327956795692444, "test_acc": 0.578369140625, "test_loss": 0.9117819666862488, "seconds": 339.3, "seed": 2}

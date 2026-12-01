@@ -1,0 +1,62 @@
+{
+  "day": 64,
+  "project": "Looped Transformers",
+  "slug": "looped-transformers",
+  "tagline": "Running the same transformer layer twice, instead of stacking a new one",
+  "source_url": "hf.co/spaces/dlouapre/looped-transformers",
+  "license": "CC BY 4.0",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 64: Thinking Machines and Z.ai ship models that run the same layer several times per token. I rebuilt a blog post's toy task to test if looping buys depth for free."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "A looped transformer reuses one block's weights several times",
+        "Each pass adds a computation step, not a new parameter",
+        "Tested on a task that needs several sequential pointer hops"
+      ],
+      "narration": "A looped transformer reuses one block's weights several times, feeding its output back in. Each pass adds a computation step, but no new weights."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {"id": "input", "label": "Input tokens", "sub": "16 pointers + query s", "pos": [0, 0]},
+        {"id": "pass1", "label": "Block, pass 1", "sub": "attention + MLP, d=64", "pos": [0, 1]},
+        {"id": "pass2", "label": "Block, pass 2", "sub": "same weights as pass 1", "pos": [0, 2]},
+        {"id": "more", "label": "...pass R", "sub": "looped R times total", "pos": [0, 3]},
+        {"id": "head", "label": "Readout", "sub": "linear -> 16 node classes", "pos": [0, 4]}
+      ],
+      "edges": [
+        {"from": "input", "to": "pass1", "label": "embed"},
+        {"from": "pass1", "to": "pass2", "label": "shared weights"},
+        {"from": "pass2", "to": "more", "label": "shared weights"},
+        {"from": "more", "to": "head", "label": "final hidden"}
+      ],
+      "steps": [
+        {"focus": ["input", "pass1"], "narration": "Each pointer table entry becomes one token, plus a query token holding the start node."},
+        {"focus": ["pass1", "pass2", "more"], "narration": "The same block's weights run pass after pass, turning one layer of parameters into several layers of depth."},
+        {"focus": ["more", "head"], "narration": "The final hidden state at the query is read out as the node reached after that many hops."}
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "1 / 3.7",
+      "caption": "Looping one block 4 times matched a 4-layer model's accuracy, with 3.7x fewer parameters, on three seeds.",
+      "lines": [
+        "deep    L=4  params=137168  acc=0.9995",
+        "looped  R=4  params=36752   acc=1.0000",
+        "looped  R=4  seed1,2  acc=0.9998/1.0000"
+      ],
+      "narration": "On a 4-hop task, a 4-layer model scored 99.95% with 137 thousand parameters. One block looped 4 times scored 100% with only 37 thousand, and two more seeds agreed."
+    },
+    {
+      "type": "outro",
+      "narration": "On an 8-hop task, going from 4 to 8 passes lowered accuracy on every seed, so more is not always better. Write-up on Zenn, source on Hugging Face, CC BY 4.0."
+    }
+  ]
+}
