@@ -1,0 +1,79 @@
+1
+00:00:00,000 --> 00:00:03,527
+Day 65: LoopTitan challenges looped transformers.
+
+2
+00:00:03,527 --> 00:00:07,918
+Is the gain from sharing weights, or just from the optimizer?
+
+3
+00:00:08,368 --> 00:00:12,239
+LoopTitan argues most of the gain credited to reusing expert
+
+4
+00:00:12,239 --> 00:00:15,980
+weights actually comes from shape, optimizer, and compute,
+
+5
+00:00:15,980 --> 00:00:17,528
+not from sharing itself.
+
+6
+00:00:17,978 --> 00:00:21,258
+We trained two models with the same depth and
+
+7
+00:00:21,258 --> 00:00:25,267
+parameter budget: one shares a single block four times,
+
+8
+00:00:25,267 --> 00:00:28,985
+the other stacks four independent, narrower blocks.
+
+9
+00:00:29,435 --> 00:00:33,073
+Under AdamW, the shared-weight model clearly won:
+
+10
+00:00:33,073 --> 00:00:37,306
+seventy-eight percent versus sixty-four percent accuracy.
+
+11
+00:00:37,756 --> 00:00:41,687
+Switching to a simplified Muon-style optimizer erased almost
+
+12
+00:00:41,687 --> 00:00:42,735
+all of that gap.
+
+13
+00:00:42,735 --> 00:00:46,011
+Both reached about ninety-nine point nine percent.
+
+14
+00:00:46,461 --> 00:00:49,103
+At matched depth and parameter budget,
+
+15
+00:00:49,103 --> 00:00:52,442
+AdamW gave weight sharing a fourteen-point edge.
+
+16
+00:00:52,442 --> 00:00:56,475
+A Muon-style optimizer closed that gap to under one point,
+
+17
+00:00:56,475 --> 00:01:00,370
+so the optimizer, not the sharing, explained most of it.
+
+18
+00:01:00,820 --> 00:01:05,631
+Full results and code are on Zenn and GitHub.
+
+19
+00:01:05,631 --> 00:01:08,304
+Source: arXiv 2611.34821.
+
+20
+00:01:08,304 --> 00:01:12,046
+The Muon reference is MIT licensed.
