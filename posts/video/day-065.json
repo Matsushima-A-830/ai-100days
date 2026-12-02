@@ -1,0 +1,75 @@
+{
+  "day": 65,
+  "project": "LoopTitan",
+  "slug": "looptitan",
+  "tagline": "A counter-paper asking whether looped transformers really need shared weights",
+  "source_url": "arxiv.org/abs/2611.34821",
+  "license": "arXiv preprint",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 65: LoopTitan challenges looped transformers. Is the gain from sharing weights, or just from the optimizer?"
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "A paper on mixture-of-experts models that reuse the same weights in a loop",
+        "Argues the gain comes from shape, optimizer, and compute",
+        "Not from weight sharing itself"
+      ],
+      "narration": "LoopTitan argues most of the gain credited to reusing expert weights actually comes from shape, optimizer, and compute, not from sharing itself."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {"id": "task", "label": "Chain task", "sub": "16-node pointer chase, 8 hops", "pos": [0, 0], "span": 2},
+        {"id": "looped", "label": "Looped block", "sub": "1 block x4, shared weights", "pos": [0, 1]},
+        {"id": "control", "label": "Control stack", "sub": "4 narrow blocks, no sharing", "pos": [1, 1]},
+        {"id": "adamw", "label": "AdamW", "sub": "baseline optimizer", "pos": [0, 2]},
+        {"id": "muon", "label": "Muon-lite", "sub": "simplified Muon optimizer", "pos": [1, 2]},
+        {"id": "acc", "label": "Test accuracy", "sub": "same params, same depth", "pos": [0, 3], "span": 2}
+      ],
+      "edges": [
+        {"from": "task", "to": "looped", "label": "apply x4"},
+        {"from": "task", "to": "control", "label": "apply x4"},
+        {"from": "looped", "to": "adamw"},
+        {"from": "control", "to": "adamw"},
+        {"from": "looped", "to": "muon"},
+        {"from": "control", "to": "muon"},
+        {"from": "adamw", "to": "acc"},
+        {"from": "muon", "to": "acc"}
+      ],
+      "steps": [
+        {
+          "focus": ["task", "looped", "control"],
+          "narration": "We trained two models with the same depth and parameter budget: one shares a single block four times, the other stacks four independent, narrower blocks."
+        },
+        {
+          "focus": ["looped", "control", "adamw"],
+          "narration": "Under AdamW, the shared-weight model clearly won: seventy-eight percent versus sixty-four percent accuracy."
+        },
+        {
+          "focus": ["looped", "control", "muon"],
+          "narration": "Switching to a simplified Muon-style optimizer erased almost all of that gap. Both reached about ninety-nine point nine percent."
+        }
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "14 -> 0",
+      "caption": "Same depth, same parameter budget. AdamW favored weight sharing by 14 points; Muon-lite cut that to under one point.",
+      "lines": [
+        "adamw      looped 0.7837  control 0.6431",
+        "muon_lite  looped 0.9992  control 0.9993"
+      ],
+      "narration": "At matched depth and parameter budget, AdamW gave weight sharing a fourteen-point edge. A Muon-style optimizer closed that gap to under one point, so the optimizer, not the sharing, explained most of it."
+    },
+    {
+      "type": "outro",
+      "narration": "Full results and code are on Zenn and GitHub. Source: arXiv 2611.34821. The Muon reference is MIT licensed."
+    }
+  ]
+}
