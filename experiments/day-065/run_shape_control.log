@@ -1,0 +1,4 @@
+=== looped_wide hops=4 seed=0 ===
+  [looped depth=4 hops=4] step 500/3000 loss=2.2596 train_acc=0.266
+  [looped depth=4 hops=4] step 1000/3000 loss=1.9354 train_acc=0.406
+  [looped depth=4 hops=4] step 1500/3000 loss=1.4090 train_acc=0.430

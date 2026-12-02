@@ -34,10 +34,12 @@ HOPS_LIST = [4, 8]
 SEEDS = [0, 1, 2]
 STEPS = 3000
 
-# filled in from shape_search.py's output
-CONTROL_D_MODEL = None
-CONTROL_N_HEADS = None
-CONTROL_D_FF = None
+# from shape_search.py: d_model=37, n_heads=1, d_ff=37 -> 36,239 params
+# (looped target: 36,752 params; diff 513, 1.4% off -- closest found in an
+# integer d_model/d_ff/n_heads search, see shape_search.py's own printed output)
+CONTROL_D_MODEL = 37
+CONTROL_N_HEADS = 1
+CONTROL_D_FF = 37
 
 CONFIGS = [
     dict(shape_name="looped_wide", mode="looped", d_model=64, n_heads=4, d_ff=128),

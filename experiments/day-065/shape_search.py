@@ -21,14 +21,15 @@ TARGET = looped.count_params()
 print(f"target (looped, d_model=64/n_heads=4/d_ff=128, 1 shared block): {TARGET} params")
 
 candidates = []
-for d_model in [8, 12, 16, 20, 24, 28, 32, 36, 40]:
-    for n_heads in [1, 2, 4]:
-        if d_model % n_heads != 0:
-            continue
-        d_ff = 2 * d_model
-        m = build_model(N_NODES, d_model, n_heads, d_ff, "deep", DEPTH)
-        p = m.count_params()
-        candidates.append((abs(p - TARGET), d_model, n_heads, d_ff, p))
+for d_model in range(8, 41):
+    for ratio in [1.0, 1.5, 2.0, 2.5]:
+        d_ff = int(ratio * d_model)
+        for n_heads in [1, 2, 4]:
+            if d_model % n_heads != 0:
+                continue
+            m = build_model(N_NODES, d_model, n_heads, d_ff, "deep", DEPTH)
+            p = m.count_params()
+            candidates.append((abs(p - TARGET), d_model, n_heads, d_ff, p))
 
 candidates.sort()
 print("\nclosest candidates (diff, d_model, n_heads, d_ff, params):")
