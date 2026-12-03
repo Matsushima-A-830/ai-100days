@@ -1,0 +1,13 @@
+q05b-t1	exit=0	tool_calls=0	executed=0	model_calls=1	pytest_after=1 failed in 0.02s
+q05b-t2	exit=0	tool_calls=0	executed=0	model_calls=1	pytest_after=1 failed in 0.02s
+q05b-t3	exit=0	tool_calls=1	executed=0	model_calls=3	pytest_after=1 failed in 0.02s
+q3b-t1	exit=0	tool_calls=2	executed=2	model_calls=3	pytest_after=1 passed in 0.00s
+q3b-t2	exit=0	tool_calls=1	executed=1	model_calls=2	pytest_after=1 failed in 0.02s
+q3b-t3	exit=0	tool_calls=1	executed=1	model_calls=2	pytest_after=1 failed in 0.02s
+q7b-t1	exit=0	tool_calls=4	executed=4	model_calls=5	pytest_after=1 passed in 0.00s
+q7b-t2	exit=0	tool_calls=5	executed=5	model_calls=6	pytest_after=1 failed in 0.02s
+q7b-t3	exit=0	tool_calls=5	executed=5	model_calls=5	pytest_after=1 passed in 0.00s
+q14b-t1	exit=0	tool_calls=4	executed=4	model_calls=5	pytest_after=1 failed in 0.02s
+q14b-t2	exit=0	tool_calls=5	executed=5	model_calls=6	pytest_after=1 passed in 0.00s
+q14b-t3	exit=0	tool_calls=3	executed=3	model_calls=4	pytest_after=1 passed in 0.00s
+q7b-t4(README手順の確認)	exit=0	tool_calls=0	executed=0	model_calls=1	pytest_after=1 failed in 0.02s

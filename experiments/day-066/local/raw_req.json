@@ -1,0 +1,1 @@
+{"messages":[{"role":"user","content":"List files in the current directory using the bash tool."}],"tools":[{"type":"function","function":{"name":"bash","description":"Run a bash command","parameters":{"type":"object","properties":{"command":{"type":"string"}},"required":["command"]}}}],"max_tokens":200}

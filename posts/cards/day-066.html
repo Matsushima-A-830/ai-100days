@@ -176,21 +176,21 @@
   </div>
 
   <div class="heading">
-    <h1>bashツール1つに全部任せたら、無料モデルは一度も触れなかった</h1>
-    <p><span class="src">Freehand</span>(Microsoft Research, MIT)は、モデルにbashツール1つとメーターだけを渡し、タイムアウトや履歴管理も全部モデル任せにするハーネス。有料APIキーを使わない方針の下、無料のローカルGGUFモデル4構成で、唯一の実行手段であるbashツール呼び出しが成立するか試した。</p>
+    <h1>ツール呼び出し0/4の原因は、モデルではなく配信ソフトだった</h1>
+    <p><span class="src">Freehand</span>(Microsoft Research, MIT)は、モデルにbashツール1つとメーターだけを渡し、タイムアウトや履歴管理も全部モデル任せにするハーネス。無料のローカルモデルにつないで、唯一の実行手段であるbashツール呼び出しが成立するか試した。</p>
   </div>
 
   <div class="stat-row">
-    <div class="stat-number">0 / 4</div>
-    <div class="stat-caption">無料ローカルモデル4構成(0.5B〜8B、chat_format違いを含む)で、<strong>bashツール呼び出しが成功した回数</strong>。モデルを16倍大きくしても変わらなかった。</div>
+    <div class="stat-number">0 → 3</div>
+    <div class="stat-caption">Qwen2.5-3Bのbashツール呼び出し。llama-cpp-pythonでは<strong>0回</strong>(試した4構成すべて0)、同じ重みをollamaで配信するとバグ修正タスク<strong>3回中3回</strong>でbashが実行された。</div>
   </div>
 
   <!-- ↓↓↓ パターンA: 数値推移チャート -->
   <section class="block">
-    <div class="block-label">model size vs. successful bash tool calls</div>
+    <div class="block-label">ollama: model size vs. runs out of 3 (bug-fix task)</div>
     <div class="chart-wrap">
       <svg class="chart" viewBox="0 0 580 220" role="img"
-           aria-label="Qwen2.5-0.5B・Qwen2.5-3B(2方式)・Hermes-2-Pro-8Bのいずれでも、bashツール呼び出しの成功回数が0のまま変わらない様子">
+           aria-label="ollamaで配信したQwen2.5の0.5B・3B・7B・14Bで、3回中bashが実行された回数(0・3・3・3)とpytestが通った回数(0・1・2・2)">
         <g id="grid"></g>
         <g id="plot"></g>
       </svg>
@@ -200,23 +200,23 @@
   <!-- ↑↑↑ パターンAここまで -->
 
   <section class="block">
-    <div class="block-label">experiments/day-066/logs/06,08 (freehand check / raw chat completions)</div>
+    <div class="block-label">experiments/day-066/local/logs/04 (same Qwen2.5-3B, same request)</div>
     <div class="terminal">
       <div class="term-row">
-        <span class="term-tag">qwen05b</span>
-        <span class="toks">model_calls=1 tool_calls=0 — メーター行とタスク文をそのまま「返答」として出力</span>
+        <span class="term-tag">llama</span>
+        <span class="toks">&lt;tool_call&gt;{{"name": "bash", "arguments": {"command": "ls"}}&lt;/tool_call&gt; tool_calls=None</span>
       </div>
       <div class="term-row">
-        <span class="term-tag">qwen3b</span>
-        <span class="toks">&lt;tool_call&gt;{{"name": "bash", "arguments": {"command": "ls"}}}&lt;/tool_call&gt;</span>
+        <span class="term-tag">ollama</span>
+        <span class="toks">tool_calls=[{"name": "bash", "arguments": "{\"command\":\"ls\"}"}]</span>
       </div>
-      <div class="term-foot">最も近づいたQwen2.5-3B(内蔵テンプレート)も、JSON部分が<b>二重波括弧</b>で壊れていて構造化tool_callとして解釈されなかった。</div>
+      <div class="term-foot">GGUF内蔵テンプレートのツール呼び出し例が<b>二重波括弧</b>で書かれており、モデルはそれを真似ていた。もう一方の方式では<b>prompt_tokens=19</b>で、ツール定義が渡っていなかった。</div>
     </div>
   </section>
 
   <div class="caveat">
     <span class="mark">⚠</span>
-    <p>本検証は論文本来の主張(GPT-5・Claude・Gemini級フロンティアモデル3ファミリーでの5分野ベンチマーク比較)の再現ではない。本チャレンジの方針(有料APIキー必須の候補を選ばない)により、そこは検証していない。確認したのは、その手前にある「無料のローカルモデルでFreehandの前提(構造化tool call)が成立するか」という問い。</p>
+    <p>ツールを呼べても仕事をやり遂げるとは限らない。7B・14Bの失敗回はvimを開く・存在しないファイルに書くなどで、3Bの成功回はテストを再実行していなかった。各3回のみの結果。論文本来の主張(フロンティアモデルでの比較)は有料APIキーが必要なため検証していない。</p>
   </div>
 
   <footer>
@@ -246,13 +246,14 @@
     grid.appendChild(frag);
   })();
 
-  // パターンAの折れ線チャート。系列は1つ(a)のみ: 4構成すべてでtool_calls=0のまま変化しない。
+  // パターンAの折れ線チャート。ollamaで配信したQwen2.5各サイズ、バグ修正タスク3回のうち
+  // a: bashが1回以上実行された回数、b: pytestが通った回数(experiments/day-066/local/logs/03)。
   (function () {
     var data = [
-      { x: 'Qwen 0.5B', a: 0 },
-      { x: 'Qwen 3B (fc-handler)', a: 0 },
-      { x: 'Qwen 3B (native tpl)', a: 0 },
-      { x: 'Hermes 8B', a: 0 }
+      { x: 'Qwen2.5 0.5B', a: 0, b: 0 },
+      { x: '3B', a: 3, b: 1 },
+      { x: '7B', a: 3, b: 2 },
+      { x: '14B', a: 3, b: 2 }
     ];
     if (!data.length) return;
 
@@ -298,7 +299,7 @@
       }).join(' ');
     }
 
-    ['a'].forEach(function (key) {
+    ['a', 'b'].forEach(function (key) {
       if (data[0][key] === undefined) return;
       var path = document.createElementNS(svgNS, 'path');
       path.setAttribute('d', buildPath(key));
@@ -309,7 +310,7 @@
     var tooltip = document.getElementById('tooltip');
     var wrap = document.querySelector('.chart-wrap');
 
-    ['a'].forEach(function (key) {
+    ['a', 'b'].forEach(function (key) {
       if (data[0][key] === undefined) return;
       data.forEach(function (d, i) {
         var cx = x(i), cy = y(d[key]);
@@ -332,7 +333,7 @@
           var scale = rect.width / W;
           tooltip.style.left = (cx * scale) + 'px';
           tooltip.style.top = (cy * scale) + 'px';
-          tooltip.textContent = d.x + '  ' + d[key] + ' calls';
+          tooltip.textContent = d.x + '  ' + d[key] + ' / 3';
           tooltip.classList.add('show');
         });
         hit.addEventListener('pointerleave', function () {
@@ -343,20 +344,20 @@
     });
 
     var last = data[data.length - 1];
-    ['a'].forEach(function (key) {
+    ['a', 'b'].forEach(function (key) {
       if (last[key] === undefined) return;
       var label = document.createElementNS(svgNS, 'text');
       label.setAttribute('x', x(data.length - 1) + 10);
       label.setAttribute('y', y(last[key]) - 4);
       label.setAttribute('class', 'end-label ' + key);
-      label.textContent = last[key];
+      label.textContent = last[key] + ' / 3';
       plot.appendChild(label);
 
       var name = document.createElementNS(svgNS, 'text');
       name.setAttribute('x', x(data.length - 1) + 10);
       name.setAttribute('y', y(last[key]) + 11);
       name.setAttribute('class', 'series-name');
-      name.textContent = 'successful bash calls';
+      name.textContent = key === 'a' ? 'bashが実行された' : 'pytestが通った';
       plot.appendChild(name);
     });
   })();

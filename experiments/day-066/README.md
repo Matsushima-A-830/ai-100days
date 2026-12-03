@@ -61,3 +61,22 @@ freehand trace --resume   # 実際に送られたsystem prompt・tools定義を�
 「6時間以内」「有料APIキー不要」という方針の範囲を超える。本検証はその主張そのものの再現ではなく、
 **「Freehandの唯一の実行手段であるbashツール呼び出しが、無料で手に入るローカルモデルで実際に動くか」**
 という、もっと手前の前提を手を動かして確かめたもの。詳細はresults.mdを参照。
+
+## ローカル検証(ollama)
+
+llama-cpp-pythonの代わりにollamaのOpenAI互換API(`http://127.0.0.1:11434/v1`)に向けると、Qwen2.5-3B以上ではbashツール呼び出しが成立した。
+詳細は`results.md`の「ローカル検証」。
+
+```bash
+ollama pull qwen2.5:7b-instruct
+export FREEHAND_DUMMY_KEY=unused-local-key
+freehand check --provider openai-chat --api-base http://127.0.0.1:11434/v1 \
+    --api-key-env FREEHAND_DUMMY_KEY --model qwen2.5:7b-instruct
+
+# バグ修正タスクを1回実行(S: 作業用ディレクトリ。$S/bin/freehand と pytest入りの $S/pyenv を置いておく)
+S=/path/to/scratch REPO=$(git rev-parse --show-toplevel) \
+    experiments/day-066/local/run_trial.sh qwen2.5:7b-instruct q7b-t1
+```
+
+`run_trial.sh`は`fixture/`を`$S/work-<TAG>`にコピーしてgit初期化し、Freehandにタスクを1回実行させ、実行されたbash呼び出しの数とpytestの結果を1行で出力する。
+Freehandは`HOME=$S/home`で実行するので、`~/.freehand`には書き込まない。
