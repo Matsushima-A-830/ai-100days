@@ -2526,3 +2526,40 @@
 - 検証難易度: 高。README記載の最小セットアップがSerper(検索)・Jina(スクレイピング)・E2B(コードサンドボックス)の3つの外部APIキー(いずれも無料枠の有無は本文からは未確認)を前提とし、自前でモデルをホストしない場合はClaude/GPT-5等の有料モデルAPIキーも必要になる。自己ホスト構成もSGLang/vLLMでの4GPU構成例が示されており、本チャレンジの「有料APIキー必須の候補は選ばない」「6時間以内」方針の両方に抵触する可能性が高い。
 - 見栄え: 高い(「ツール呼び出し回数をスケールさせる」という設計思想は分かりやすく、BrowseComp等の調査タスクのデモは映える)が、上記の理由で現時点では見送り、各APIの無料枠の有無が確認できれば再検討する。
 - 状態: 未選択
+
+
+### [2026-12-02] Freehand — 「モデルが強くなるほど何も決めないハーネスが最良」と報告するMicrosoft Research発の汎用AIエージェントハーネス
+
+- 出典: https://github.com/microsoft/FreeHand (MIT。論文 "Freehand: The Bitter Lesson Comes to Agent Harnesses" https://arxiv.org/abs/2612.02442、Microsoft Research。Hugging Face Daily Papers本日1位・139upvote。プロジェクトページ: https://microsoft.github.io/FreeHand/)
+- 概要: 既存のコーディングエージェント(Codex・Claude Code・Gemini CLI)がプロンプト・ツール定義・タイムアウト・コンテキスト圧縮のタイミングなどを事前に細かく決め込んでいるのに対し、Freehandはbashツール1つとメモリ、コスト・トークン・経過時間を示す「メーター」だけを与え、それ以外の判断(タイムアウトの長さ・履歴の刈り込み時期等)をモデル自身に委ねる汎用ハーネス。5分野・3つのフロンティアモデルファミリーの11設定すべてで既存の自社ハーネスを平均5.1ポイント上回り、コストは49%低いと報告。一方、より弱い(下位ティアの)モデルでは既存の自社ハーネスの方が勝ると著者ら自身が明記しており、結論は「モデルが強くなるほど、最良のハーネスは何も決めないハーネスである」。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(Freehand自体を扱った日本語記事は検索範囲では未検出。なお検索中、名称が同じ"harness"を使うMicrosoft Agent Framework の別機能〈Microsoft.Agents.AI.Harness、本リポジトリのFreehandとは無関係の既存プロダクト〉の日本語記事〈zenn.dev/microsoft等〉が複数見つかったが、混同しないよう注意が必要)
+- 検証難易度: 中。`curl -LsSf https://raw.githubusercontent.com/microsoft/FreeHand/main/install.sh | sh`で導入可能(macOS/Linux、WSL2)、GPU不要。ただし動かすには`freehand login`(OpenAIのChatGPT Plus/ProプランまたはAPIキー)か`freehand login anthropic`でのログインが必要で、後者はClaude.aiのサブスクリプション経由のOAuthログインである可能性があり、その場合は新規の有料APIキー環境変数を追加せずに既存のClaude契約の範囲で検証できる可能性がある(未確認、要事前確認)。OpenAI互換エンドポイント〈ローカルLiteLLM経由でOllama等を向ける〉も対応していると見られるが、著者ら自身が「弱いモデルでは既存ハーネスの方が良い」と述べているため、ローカル小型モデルでは論文の主張自体が再現しない可能性が高く、それも含めて正直に書ける。サンドボックス・承認プロンプトが無い設計のため、検証は必ずコンテナ/VM内で行う。
+- 見栄え: 高い。本チャレンジで既に記録済みの「Harness Leaderboard」(2026-11-29分、Scaffold Effect論文)と同じ「ハーネス次第でスコアが変わる」というテーマ系列だが、Freehandは実際に手元で動かせる具体的なツールであり、「設定を削るほど良くなる」という逆説的な主張を自分の小さなコーディング課題で再現できるかを試せる点で差別化できる。
+- 状態: 未選択
+
+### [2026-12-02] Granite Docling V2 — IBM Research発、10億パラメータ未満の小型Vision-Language Modelで文書をレイアウト保持のままMarkdown化する第2世代モデル
+
+- 出典: https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models (Apache-2.0。IBM Research。モデル: https://huggingface.co/ibm-granite/granite-docling-v2-500m 、https://huggingface.co/ibm-granite/granite-docling-v2-2b 。技術レポート: https://arxiv.org/pdf/2611.37727。プレイグラウンド: https://huggingface.co/spaces/ibm-granite/granite-docling-v2-playground)
+- 概要: PDFや画像の文書を表・数式・レイアウトを保ったままMarkdown/HTML/JSONに一括変換する小型VLM「Granite-Docling」の第2世代。500M(高速)・2B(最高精度、10種の文書変換ベンチマークで最高精度と報告)の2サイズ(それぞれ高速版のFlash構成あり)で、500MモデルはH100 1枚で18.49ページ/秒の処理速度を示すという。前身のGranite-Docling-258M(2025年公開)からのアーキテクチャ更新で、著者らは精度が大きく向上したと述べている(具体的な数値比較は技術レポート・Docling Benchmark Explorer側に記載で本文には無い)。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(前身のGranite-Docling-258Mを扱った日本語記事〈IBM公式チュートリアルの日本語版等〉は複数あるが、V2自体を扱った日本語記事は検索範囲では未検出)
+- 検証難易度: 低。Apache-2.0。追加の有料APIキー・GPU不要(著者らの速度計測はH100だが、500Mクラスの小型モデルのためCPUでの動作も見込める。処理速度はCPUでは大きく落ちる可能性があるため検証は数ページ程度に絞る)。Hugging Face Transformers経由、またはDocling経由〈`pip install docling`〉で実行でき、Hugging Face上のプレイグラウンドでも手軽に試せる。
+- 見栄え: 高い。複雑な表・多段組みのPDF/画像を用意し、前身258Mモデルと新型V2(500Mまたは2B)の変換結果(Markdown出力の崩れ具合・表の再現度)を並べたBefore/After比較が作りやすい。IBM公式発というニュース価値もある。
+- 状態: 未選択
+
+### [2026-12-02] CUGA × VAKRA — モデルは変えず設定変更だけでエンタープライズ向けAIエージェントのベンチマーク成績を大きく改善したIBM Researchの実践報告(参考・テーマ重複と大型モデル依存のため今回は優先度低)
+
+- 出典: https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra (IBM Research、2026-12-01公開)。CUGAエージェント本体: https://github.com/cuga-project/cuga-agent (Apache-2.0)。VAKRAベンチマーク: https://github.com/IBM/vakra
+- 概要: IBM Research発のオープンソース汎用エージェント「CUGA」を、企業向けツール利用ベンチマーク「VAKRA」(BI API呼び出し・ツール選択・マルチホップ・ポリシー制約下マルチソースの4種の能力を採点)で評価し、モデル自体は変えずに「コードベースではなく1回ずつツールを呼ぶネイティブfunction calling化」「大きなツールカタログを絞り込むshortlister」「厳格な最終回答整形パイプライン」という3つの構成変更だけでLangGraph製ReActベースラインとの差を大きく縮めたと報告する実践ブログ。GPT-OSS-120Bでの計測で、Tool Selectionが12%→67.9%、マルチホップタスクが19%→52.8%に改善したという。著者らはゲインの内訳を45%(function calling)・30%(shortlister)・20%(最終回答整形)・5%(その他)と分解している。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索範囲ではCUGA・VAKRA自体を扱った日本語記事は未検出)
+- 検証難易度: 中〜高。CUGA本体はApache-2.0で`OPENAI_BASE_URL`経由のOpenAI互換エンドポイント指定に対応しており、ローカルのOllama等を向ければ追加の有料APIキー無しでの動作が見込めるが、著者らの計測結果はGPT-OSS-120B(大型モデル)が前提で、小型ローカルモデルでは同じ改善幅が再現しない可能性が高い。また本バックログには既に同系統の「モデルを固定してハーネスだけを比較する」候補(Harness Leaderboard、2026-11-29分、Scaffold Effect論文)が記録済みで、テーマが重複する。
+- 見栄え: 中。「設定変更だけでスコアが大きく変わる」という主張は分かりやすいが、上記の重複・大型モデル依存のため、採用する場合はHarness Leaderboard/Freehandとの差別化(例: CUGAの3つの具体的な設定変更に絞って再現する等)を明記した方がよい。
+- 状態: 未選択
+
+### [2026-12-02] EVA-Bench Goes Multilingual — 音声AIエージェント評価ベンチマークを9言語に拡張し、英語での順位が他言語では通用しないと報告するServiceNow-AIの研究(参考・評価対象が商用音声APIのため今回は選ばない)
+
+- 出典: https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual (ServiceNow-AI、2026-12-02公開。論文: arXiv 2605.13841、CC BY 4.0。コード: https://github.com/ServiceNow/eva)
+- 概要: 音声エージェント評価フレームワーク「EVA-Bench」(航空会社カスタマーサービス・医療HR・ITサービスマネジメントの3分野213シナリオ、正確性指標EVA-Aと対話experience指標EVA-Xで採点)を英語以外の8言語(フランス語・スペイン語・イタリア語・ドイツ語・オランダ語・日本語・韓国語・ヒンディー語)に拡張した研究。Grok Voice 3.0・Gemini 3.8 Live・GPT Realtime 2.1・Cartesia Managed Agents・ElevenAgents等6つの商用音声エージェントを評価し、英語での順位が他言語では通用しないこと、日本語・韓国語で特に成績が落ちること(全システム平均でEVA-Aが英語より17点、EVA-Xが11点低下)、全9言語で一貫して高精度なシステムは1つも無いことを報告する。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索範囲では未検出。評価対象言語に日本語が含まれる点は記事の切り口として使えそう)
+- 検証難易度: 高。評価フレームワーク自体のコード・データセットはCC BY 4.0で公開されているが、評価対象がGrok Voice・Gemini Live・GPT Realtime・Cartesia・ElevenLabs等いずれも有料の商用音声エージェントAPIで、本チャレンジの「有料APIキーが必須の候補は選ばない」方針に抵触する。無料枠だけで動く音声エージェントに絞った縮小再現が可能か要確認。
+- 見栄え: 高いが有料API依存のため今回は選ばない方が安全。
+- 状態: 未選択
