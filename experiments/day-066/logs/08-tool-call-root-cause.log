@@ -1,0 +1,63 @@
+To find out whether "no tool call" was specific to the 0.5B model, I repeated
+`freehand check` against two larger free/local models, and probed the raw
+/v1/chat/completions endpoint directly with the same `tools` schema Freehand sends.
+
+=== Qwen2.5-3B-Instruct-GGUF (Apache-2.0, Qwen/Alibaba), chat_format=chatml-function-calling ===
+
+$ freehand check --provider openai-chat --api-base http://127.0.0.1:8812/v1 ...
+  ✓ agent run: status done after 1 model calls
+  ✗ function tool call (bash) accepted and executed
+  ✗ multi-turn tool + status round trip accepted (1 model calls)
+Some checks failed.
+
+$ curl .../v1/chat/completions -d '{"messages":[{"role":"user","content":"List files in the
+  current directory using the bash tool."}], "tools":[{"type":"function","function":
+  {"name":"bash", ...}}], "max_tokens":200}'
+{"choices":[{"message":{"content":"To list the files in your current directory using Bash,
+ you can use the `ls` command. Here is a simple way to do it:\n\n```bash\nls\n```\n...
+ (189 tokens of plain-text instructions, no tool_calls field)","role":"assistant"}}],
+ "usage":{"prompt_tokens":19,"completion_tokens":189,"total_tokens":208}}
+
+→ llama-cpp-python's generic "chatml-function-calling" handler never got the model to
+  emit a tool_calls field at all; it just explained how a human would run `ls`.
+
+=== Qwen2.5-3B-Instruct-GGUF, no --chat_format flag (uses the model's own embedded
+    Jinja chat_template from the GGUF metadata, which implements Qwen's native
+    <tool_call> XML convention) ===
+
+$ curl .../v1/chat/completions -d '{"messages":[...], "tools":[...], "max_tokens":200}'
+{"choices":[{"message":{"content":
+  "<tool_call>\n{{\"name\": \"bash\", \"arguments\": {\"command\": \"ls\"}}}\n</tool_call>",
+  "role":"assistant"}}], "usage":{"prompt_tokens":173,"completion_tokens":20,...}}
+
+→ Closer: the model did attempt a tool call this time, inside the <tool_call> tag it was
+  trained on. But the JSON body has a stray doubled opening/closing brace
+  (`{{"name": ...}}` instead of `{"name": ...}`), so it is not valid JSON — llama.cpp's
+  server returns it as free-text `content`, not a structured `tool_calls` entry, so it
+  still never reaches Freehand as an actual function call.
+
+=== Hermes-2-Pro-Llama-3-8B-GGUF (NousResearch, Llama 3 license; fine-tuned specifically
+    for function calling), chat_format=chatml-function-calling, with and without
+    explicit tool_choice:"auto" ===
+
+$ curl .../v1/chat/completions -d '{"messages":[...],"tools":[...],"max_tokens":200}'
+{"choices":[{"message":{"content":"You can use the \"ls\" command in bash to list files...
+ (130 tokens of plain-text instructions)","role":"assistant"}}],
+ "usage":{"prompt_tokens":20,...}}
+
+$ curl .../v1/chat/completions -d '{"messages":[...],"tools":[...],"tool_choice":"auto",...}'
+{"choices":[{"message":{"content":"","role":"assistant"}}],
+ "usage":{"prompt_tokens":22,"completion_tokens":7,"total_tokens":29}}
+
+→ prompt_tokens stayed at 20-22 in both calls — far too small to contain the serialized
+  tool schema at all, which strongly suggests this installed llama-cpp-python version's
+  "chatml-function-calling" handler was not actually injecting the tool definitions into
+  the prompt it sent to the model, regardless of model capability. This looks like a
+  limitation of the free local OpenAI-compatible serving stack used here, not of
+  Hermes-2-Pro's own training or of Freehand itself.
+
+Net result across 4 configurations (Qwen 0.5B default template, Qwen 3B generic
+function-calling handler, Qwen 3B native template, Hermes-2-Pro 8B function-calling
+handler): zero produced a valid, structured tool call that Freehand's harness could
+execute. Only one (Qwen 3B native template) got as far as attempting the right shape of
+output, and it was broken by a one-character JSON formatting slip.

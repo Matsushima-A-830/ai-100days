@@ -2535,7 +2535,7 @@
 - 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(Freehand自体を扱った日本語記事は検索範囲では未検出。なお検索中、名称が同じ"harness"を使うMicrosoft Agent Framework の別機能〈Microsoft.Agents.AI.Harness、本リポジトリのFreehandとは無関係の既存プロダクト〉の日本語記事〈zenn.dev/microsoft等〉が複数見つかったが、混同しないよう注意が必要)
 - 検証難易度: 中。`curl -LsSf https://raw.githubusercontent.com/microsoft/FreeHand/main/install.sh | sh`で導入可能(macOS/Linux、WSL2)、GPU不要。ただし動かすには`freehand login`(OpenAIのChatGPT Plus/ProプランまたはAPIキー)か`freehand login anthropic`でのログインが必要で、後者はClaude.aiのサブスクリプション経由のOAuthログインである可能性があり、その場合は新規の有料APIキー環境変数を追加せずに既存のClaude契約の範囲で検証できる可能性がある(未確認、要事前確認)。OpenAI互換エンドポイント〈ローカルLiteLLM経由でOllama等を向ける〉も対応していると見られるが、著者ら自身が「弱いモデルでは既存ハーネスの方が良い」と述べているため、ローカル小型モデルでは論文の主張自体が再現しない可能性が高く、それも含めて正直に書ける。サンドボックス・承認プロンプトが無い設計のため、検証は必ずコンテナ/VM内で行う。
 - 見栄え: 高い。本チャレンジで既に記録済みの「Harness Leaderboard」(2026-11-29分、Scaffold Effect論文)と同じ「ハーネス次第でスコアが変わる」というテーマ系列だが、Freehandは実際に手元で動かせる具体的なツールであり、「設定を削るほど良くなる」という逆説的な主張を自分の小さなコーディング課題で再現できるかを試せる点で差別化できる。
-- 状態: 未選択
+- 状態: 採用済み(day-066)。有料APIキー必須のログイン手段(anthropic/openai)とブラウザOAuth(chatgpt既定)はいずれも使わず、`--provider openai-chat --api-base`で無料のローカルGGUFモデル(llama-cpp-python経由)に接続して検証した。結果、唯一の実行手段であるbashツール呼び出しが4モデル構成すべてで成立しなかった(詳細はexperiments/day-066/results.md)。論文本来の主張(フロンティアモデルでのベンチマーク比較)は本チャレンジの方針により未検証。
 
 ### [2026-12-02] Granite Docling V2 — IBM Research発、10億パラメータ未満の小型Vision-Language Modelで文書をレイアウト保持のままMarkdown化する第2世代モデル
 

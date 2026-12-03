@@ -1,0 +1,71 @@
+{
+  "day": 66,
+  "project": "Freehand",
+  "slug": "freehand",
+  "tagline": "Microsoft's agent harness that hands every decision to the model",
+  "source_url": "github.com/microsoft/FreeHand",
+  "license": "MIT",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 66: Freehand, Microsoft Research's agent harness that hands every decision to the model."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "One tool only: bash",
+        "No fixed timeouts or context rules",
+        "A meter after every turn: tokens, cost, time"
+      ],
+      "narration": "Freehand strips an agent harness down to one bash tool and a running meter, leaving timeouts and context management entirely to the model."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {"id": "task", "label": "Task", "sub": "fix a failing pytest", "pos": [0, 0], "span": 2},
+        {"id": "loop", "label": "Freehand loop", "sub": "system prompt + 1 tool", "pos": [0, 1]},
+        {"id": "api", "label": "Local API", "sub": "llama-cpp-python server", "pos": [1, 1]},
+        {"id": "model", "label": "Model", "sub": "Qwen2.5 0.5B-3B / Hermes-2-Pro 8B", "pos": [0, 2]},
+        {"id": "bash", "label": "bash tool", "sub": "the only function available", "pos": [1, 2]}
+      ],
+      "edges": [
+        {"from": "task", "to": "loop", "label": "prompt"},
+        {"from": "loop", "to": "api", "label": "chat + tools"},
+        {"from": "api", "to": "model", "label": "forward"},
+        {"from": "model", "to": "bash", "label": "tool_call?"}
+      ],
+      "steps": [
+        {
+          "focus": ["task", "loop"],
+          "narration": "Freehand wraps the task in a system prompt that hands off every decision, then starts a loop."
+        },
+        {
+          "focus": ["loop", "api", "model"],
+          "narration": "That loop can talk to any OpenAI compatible endpoint, so we pointed it at a free local model server instead of a paid API."
+        },
+        {
+          "focus": ["model", "bash"],
+          "narration": "The model's only way to act is this one bash tool, and across four local models it never produced a valid call."
+        }
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "0 / 4",
+      "caption": "Four free local models, zero successful bash tool calls.",
+      "lines": [
+        "Qwen2.5-0.5B     tool_calls=0",
+        "Qwen2.5-3B       tool_calls=0 (near-miss JSON)",
+        "Hermes-2-Pro-8B  tool_calls=0"
+      ],
+      "narration": "We tested four free local models, from 0.5 billion to 8 billion parameters. Every one produced zero successful bash tool calls; the closest attempt broke on a single malformed JSON brace."
+    },
+    {
+      "type": "outro",
+      "narration": "Full logs and the Japanese write-up are on GitHub; Freehand itself is MIT licensed, from Microsoft Research."
+    }
+  ]
+}

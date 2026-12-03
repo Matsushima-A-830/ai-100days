@@ -1,0 +1,41 @@
+$ freehand trace 20261203-011437-d7ca9f --request 1
+
+{
+ "model": ".../qwen2.5-0.5b-instruct-q4_k_m.gguf",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are a coding agent. You run inside a minimal framework: one loop that sends this conversation to you, executes the tools you call, and appends their results. Nothing else is decided for you. How you approach the task, how you use your context, and so on are all yours to manage. We do not restrict how you complete the task; your goal is to complete it as efficiently and accurately as possible, giving it your best effort.\n\nTool: bash.\n\nYour editable context is stored in /root/.freehand/sessions/20261203-011437-d7ca9f/transcript.json. The framework writes it after every turn. You can edit it to remove, shorten or reorganize anything; if the file changes, your version is what gets sent next. Good context management should reduce overhead and remove irrelevant information from the context so you can stay more focused and do better work. To view an image, add it as an image_url part to .../transcript.json; you will see it on the next turn.\n\nAfter each turn the framework appends one line with the turn number, the current context size, tokens and cost so far, and elapsed time. When the task is done, reply without calling a tool: that reply ends the task, so say what was produced and where.\n"
+  },
+  {
+   "role": "user",
+   "content": "<context>\n<environment>\ncwd: .../repo\nos: Linux ...\nshell: bash (commands run in bash -lc)\ndate: 2026-12-03\ngit repository: .../repo\n</environment>\n</context>\n\nRun 'python3 -m pytest -q' in this repo. If a test fails, find the bug in the source file and fix it, then re-run the tests to confirm they pass.\n"
+  }
+ ],
+ "tools": [
+  {
+   "type": "function",
+   "function": {
+    "name": "bash",
+    "description": "Run a bash command (bash -lc) as root in the workdir from config.json. Returns combined stdout+stderr and the exit code; the process group is killed after timeout_s seconds (default from config.json). For a job that should keep running, start it detached and log to a file: nohup CMD > LOG 2>&1 &  then read LOG later.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "command": {"type": "string"},
+      "timeout_s": {"type": "integer", "description": "seconds before the command is killed"},
+      "description": {"type": "string", "description": "Required: a clear, concise description of what this command does..."}
+     },
+     "required": ["command", "description"],
+     "additionalProperties": false
+    }
+   }
+  }
+ ],
+ "stream": true,
+ "stream_options": {"include_usage": true}
+}
+
+This confirms, verbatim, the paper's headline design: exactly one tool ("bash"), a system
+prompt that explicitly delegates timeout handling, context pruning and "how to approach
+the task" to the model, and a per-turn meter line (turn number / context size / tokens /
+cost / elapsed time) appended after every step instead of being enforced by the harness.

@@ -1,0 +1,40 @@
+$ freehand login --help
+usage: freehand login [-h] [--key-env NAME] [--default] [--new-account]
+                      [--port PORT] [--no-browser]
+                      [{chatgpt,openai,anthropic,openrouter,gemini,deepseek,kimi,kimi-cn,qwen,qwen-cn,zai,zhipu,minimax,minimax-cn,xai,groq,mistral}]
+
+positional arguments:
+  {chatgpt,openai,anthropic,openrouter,gemini,deepseek,kimi,kimi-cn,qwen,qwen-cn,zai,zhipu,minimax,minimax-cn,xai,groq,mistral}
+                        chatgpt (the default) signs in through the browser;
+                        openai and anthropic ask for an API key
+
+$ freehand login anthropic --help
+(same usage text — "anthropic" and "openai" both fall under "ask for an API key",
+ not a Claude.ai / ChatGPT-subscription OAuth flow)
+
+$ timeout 15 freehand login chatgpt --no-browser < /dev/null
+Continue with ChatGPT in your browser. If it does not open, visit:
+https://auth.openai.com/api/accounts/authorize?client_id=dynamic_agent_client&response_type=code&redirect_uri=http%3A%2F%2F127.0.0.1%3A1455%2Fauth%2Fcallback&scope=openid+profile+email+offline_access+resource.invoke+chatgpt.tokens.use.direct&resource=https%3A%2F%2Fapi.openai.com%2Fv1&state=...&nonce=...&code_challenge=...&code_challenge_method=S256&ext_agent_host_id=...&agent_name_hint=Freehand
+(command then hung waiting for the OAuth callback until the 15s timeout killed it; exit code 124)
+
+$ freehand status
+Not signed in with ChatGPT (`freehand login`).
+No API keys (`freehand login openai`, `freehand login anthropic`, or the environment).
+Provider of new sessions: openai-responses
+Credentials: /root/.freehand/auth.json
+
+$ freehand models
+Not signed in. One of these sets Freehand up:
+  freehand login             sign in with ChatGPT (uses your Plus or Pro plan)
+  freehand login openai      save an OpenAI API key (or set OPENAI_API_KEY)
+  freehand login anthropic   save an Anthropic API key and use Claude models
+
+--- Finding ---
+today.md's plan assumed `freehand login anthropic` might be an OAuth login against an
+existing Claude.ai subscription (like Claude Code's own browser-based login). It is not:
+the CLI's own help text says plainly that `anthropic`/`openai` "ask for an API key" (a
+pasted secret, i.e. a new paid API key), and `freehand status`/`freehand models` confirm
+the only non-key path is `freehand login` (the chatgpt default), which is a browser OAuth
+flow tied to an OpenAI ChatGPT Plus/Pro plan — not a Claude.ai login, and not completable
+in this headless Routine container (no browser, no ChatGPT account, and policy forbids
+adding a new paid API key env var to make the other two paths work).

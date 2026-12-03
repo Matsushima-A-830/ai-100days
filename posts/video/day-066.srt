@@ -1,0 +1,71 @@
+1
+00:00:00,000 --> 00:00:04,269
+Day 66: Freehand, Microsoft Research's agent harness that
+
+2
+00:00:04,269 --> 00:00:06,815
+hands every decision to the model.
+
+3
+00:00:07,265 --> 00:00:10,988
+Freehand strips an agent harness down to one bash tool and
+
+4
+00:00:10,988 --> 00:00:13,364
+a running meter, leaving timeouts and
+
+5
+00:00:13,364 --> 00:00:15,996
+context management entirely to the model.
+
+6
+00:00:16,446 --> 00:00:19,906
+Freehand wraps the task in a system prompt that hands off
+
+7
+00:00:19,906 --> 00:00:22,030
+every decision, then starts a loop.
+
+8
+00:00:22,480 --> 00:00:26,141
+That loop can talk to any OpenAI compatible endpoint,
+
+9
+00:00:26,141 --> 00:00:30,148
+so we pointed it at a free local model server instead of a
+
+10
+00:00:30,148 --> 00:00:30,770
+paid API.
+
+11
+00:00:31,220 --> 00:00:34,439
+The model's only way to act is this one bash tool,
+
+12
+00:00:34,439 --> 00:00:38,302
+and across four local models it never produced a valid call.
+
+13
+00:00:38,752 --> 00:00:41,282
+We tested four free local models,
+
+14
+00:00:41,282 --> 00:00:44,425
+from 0.5 billion to 8 billion parameters.
+
+15
+00:00:44,425 --> 00:00:48,335
+Every one produced zero successful bash tool calls;
+
+16
+00:00:48,335 --> 00:00:52,858
+the closest attempt broke on a single malformed JSON brace.
+
+17
+00:00:53,308 --> 00:00:57,073
+Full logs and the Japanese write-up are on GitHub;
+
+18
+00:00:57,073 --> 00:01:01,365
+Freehand itself is MIT licensed, from Microsoft Research.

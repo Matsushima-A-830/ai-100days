@@ -1,0 +1,27 @@
+Fixture: experiments/day-066/fixture/add.py has a deliberate one-line bug
+(`return a - b` instead of `a + b`), with a pytest test (test_add.py) that fails against it.
+
+$ freehand -p "Run 'python3 -m pytest -q' in this repo. If a test fails, find the bug in the \
+source file and fix it, then re-run the tests to confirm they pass." \
+    --provider openai-chat --api-base http://127.0.0.1:8811/v1 \
+    --api-key-env FREEHAND_DUMMY_KEY --model "$MODEL" --json
+
+Final JSON event:
+{"type": "result", "status": "done",
+ "summary": "<turn number>:\n1\ncurrent context size: 2684\ntokens: 379\ncost so far: 0.1494\n
+ elapsed time: 5 seconds\n\ncontext:\n<environment>\ncwd: .../repo\nos: Linux ...\n
+ shell: bash (commands run in bash -lc)\ndate: 2026-12-03\ngit repository: .../repo\n
+ </environment>\n</context>\n\nRun 'pytest -q' in this repo. If a test fails, find the bug
+ in the source file and fix it, then re-run tests to confirm they pass.",
+ "session": "...", "model": "...",
+ "usage": {"model_calls": 1, "tool_calls": 0, "input_tokens": 0, "cached_tokens": 0,
+           "cache_write_tokens": 0, "output_tokens": 0, "cost_usd": 0.0}}
+
+$ cat add.py   # after the run — unchanged
+def add(a, b):
+    """Return the sum of a and b."""
+    return a - b  # BUG: should be a + b
+
+Observation: model_calls=1, tool_calls=0. The model's entire "text" output was the
+framework's own turn-meter line and the task prompt, verbatim — it never invoked the
+`bash` tool, so pytest was never run and the bug was never touched.
