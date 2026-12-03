@@ -1,0 +1,40 @@
+=== check qwen2.5:0.5b-instruct
+Freehand 0.1.0 check: openai-chat at http://127.0.0.1:11434/v1
+  ✓ 11 models listed (sample: qwen2.5:0.5b-instruct, qwen2.5:3b-instruct, nomic-embed-text:latest, gemma4:e4b, bge-m3:latest, qwen2.5:32b-instruct)
+  model for the run: qwen2.5:0.5b-instruct (reasoning effort low)
+  ✓ agent run: status done after 2 model calls
+  ✓ streaming: 2 completed responses, 19 events
+  ✗ function tool call (bash) accepted and executed
+  ✓ multi-turn tool + status round trip accepted (2 model calls)
+  tokens: input 1,785 (cached 842), output 50
+Some checks failed.
+=== check qwen2.5:3b-instruct
+Freehand 0.1.0 check: openai-chat at http://127.0.0.1:11434/v1
+  ✓ 11 models listed (sample: qwen2.5:0.5b-instruct, qwen2.5:3b-instruct, nomic-embed-text:latest, gemma4:e4b, bge-m3:latest, qwen2.5:32b-instruct)
+  model for the run: qwen2.5:3b-instruct (reasoning effort low)
+  ✓ agent run: status done after 2 model calls
+  ✓ streaming: 2 completed responses, 46 events
+  ✓ function tool call (bash) accepted and executed
+  ✓ multi-turn tool + status round trip accepted (2 model calls)
+  tokens: input 1,775 (cached 842), output 79
+All checks passed.
+=== check qwen2.5:7b-instruct
+Freehand 0.1.0 check: openai-chat at http://127.0.0.1:11434/v1
+  ✓ 11 models listed (sample: qwen2.5:0.5b-instruct, qwen2.5:3b-instruct, nomic-embed-text:latest, gemma4:e4b, bge-m3:latest, qwen2.5:32b-instruct)
+  model for the run: qwen2.5:7b-instruct (reasoning effort low)
+  ✓ agent run: status done after 2 model calls
+  ✓ streaming: 2 completed responses, 20 events
+  ✓ function tool call (bash) accepted and executed
+  ✓ multi-turn tool + status round trip accepted (2 model calls)
+  tokens: input 1,797 (cached 948), output 73
+All checks passed.
+=== check qwen2.5:14b-instruct
+Freehand 0.1.0 check: openai-chat at http://127.0.0.1:11434/v1
+  ✓ 11 models listed (sample: qwen2.5:0.5b-instruct, qwen2.5:3b-instruct, nomic-embed-text:latest, gemma4:e4b, bge-m3:latest, qwen2.5:32b-instruct)
+  model for the run: qwen2.5:14b-instruct (reasoning effort low)
+  ✓ agent run: status done after 2 model calls
+  ✓ streaming: 2 completed responses, 35 events
+  ✓ function tool call (bash) accepted and executed
+  ✓ multi-turn tool + status round trip accepted (2 model calls)
+  tokens: input 1,763 (cached 839), output 59
+All checks passed.

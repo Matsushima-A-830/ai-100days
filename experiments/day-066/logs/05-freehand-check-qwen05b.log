@@ -1,0 +1,13 @@
+$ freehand check --provider openai-chat --api-base http://127.0.0.1:8811/v1 \
+    --api-key-env FREEHAND_DUMMY_KEY \
+    --model "/root/.cache/.../qwen2.5-0.5b-instruct-q4_k_m.gguf"
+
+Freehand 0.1.0 check: openai-chat at http://127.0.0.1:8811/v1
+  ✓ 1 models listed (sample: .../qwen2.5-0.5b-instruct-q4_k_m.gguf)
+  model for the run: .../qwen2.5-0.5b-instruct-q4_k_m.gguf (reasoning effort low)
+  ✓ agent run: status done after 1 model calls
+  ✓ streaming: 1 completed responses, 71 events
+  ✗ function tool call (bash) accepted and executed
+  ✗ multi-turn tool + status round trip accepted (1 model calls)
+  tokens: input 0 (cached 0), output 0
+Some checks failed.

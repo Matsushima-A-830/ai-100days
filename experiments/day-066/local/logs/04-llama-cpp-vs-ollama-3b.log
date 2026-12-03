@@ -1,0 +1,30 @@
+=== llama-cpp-python 0.3.38, Qwen2.5-3B-Instruct q4_k_m GGUF, mode=chatml-function-calling
+--- raw /v1/chat/completions (raw_req.json)
+content: "To list the files in your current directory using bash, you can use the `ls` command. Here's how you can do it:\n\n```bash\nls\n```\n\nThis will display a list of all files and directories in the current wo"
+tool_calls: None
+usage: {'prompt_tokens': 19, 'completion_tokens': 200, 'total_tokens': 219}
+--- freehand check
+  ✓ 1 models listed (sample: <scratch>/hf/models--Qwen--Qwen2.5-3B-Instruct-GGUF/snapshots/7dabda4d13d513e3e842b20f0d435c732f172cbe/qwen2.5-3b-instruct-q4_k_m.gguf)
+  ✓ agent run: status done after 1 model calls
+  ✓ streaming: 1 completed responses, 215 events
+  ✗ function tool call (bash) accepted and executed
+  ✗ multi-turn tool + status round trip accepted (1 model calls)
+Some checks failed.
+
+=== llama-cpp-python 0.3.38, Qwen2.5-3B-Instruct q4_k_m GGUF, mode=native
+--- raw /v1/chat/completions (raw_req.json)
+content: '<tool_call>\n{{"name": "bash", "arguments": {"command": "ls"}}\n</tool_call>'
+tool_calls: None
+usage: {'prompt_tokens': 173, 'completion_tokens': 19, 'total_tokens': 192}
+--- freehand check
+  ✓ 1 models listed (sample: <scratch>/hf/models--Qwen--Qwen2.5-3B-Instruct-GGUF/snapshots/7dabda4d13d513e3e842b20f0d435c732f172cbe/qwen2.5-3b-instruct-q4_k_m.gguf)
+  ✓ agent run: status done after 1 model calls
+  ✓ streaming: 1 completed responses, 48 events
+  ✗ function tool call (bash) accepted and executed
+  ✗ multi-turn tool + status round trip accepted (1 model calls)
+Some checks failed.
+
+=== ollama 0.35.1, qwen2.5:3b-instruct (Q4_K_M), same raw_req.json
+content: ''
+tool_calls: [{'id': 'call_5efsj0k2', 'index': 0, 'type': 'function', 'function': {'name': 'bash', 'arguments': '{"command":"ls"}'}}]
+usage: {'prompt_tokens': 152, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens': 19, 'total_tokens': 171}

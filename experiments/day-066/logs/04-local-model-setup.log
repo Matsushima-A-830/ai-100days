@@ -1,0 +1,29 @@
+Per CLAUDE.md policy ("当面は有料APIキーが必須の候補を選ばない"), no paid Anthropic/OpenAI
+API key was added. Freehand accepts any OpenAI-compatible Chat Completions endpoint via
+`--provider openai-chat --api-base <url>`, so a fully free, local, OSS model server was used
+instead of a real login.
+
+$ python3 -m venv .venv-llm
+$ .venv-llm/bin/pip install "llama-cpp-python[server]" huggingface_hub
+  (installed from PyPI; built llama-cpp-python from source, ~2m41s on 4 vCPU)
+
+$ .venv-llm/bin/python -c "
+from huggingface_hub import hf_hub_download
+print(hf_hub_download('Qwen/Qwen2.5-0.5B-Instruct-GGUF', 'qwen2.5-0.5b-instruct-q4_k_m.gguf'))
+"
+/root/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct-GGUF/.../qwen2.5-0.5b-instruct-q4_k_m.gguf
+(Apache-2.0, Qwen team / Alibaba Cloud)
+
+$ .venv-llm/bin/python -m llama_cpp.server \
+    --model qwen2.5-0.5b-instruct-q4_k_m.gguf --host 127.0.0.1 --port 8811 \
+    --n_ctx 4096 --chat_format qwen &
+
+$ curl -s http://127.0.0.1:8811/v1/models
+{"object":"list","data":[{"id":".../qwen2.5-0.5b-instruct-q4_k_m.gguf","object":"model",...}]}
+
+$ curl -s http://127.0.0.1:8811/v1/chat/completions -d '{"messages":[{"role":"user","content":"Say hello in one word."}],"max_tokens":20}'
+{"choices":[{"message":{"content":"Hello!","role":"assistant"}}],"usage":{"prompt_tokens":25,"completion_tokens":2,"total_tokens":27}}
+
+The local server works and answers plain chat requests. Freehand itself never needed an
+API key here: the key env var it reads (`FREEHAND_DUMMY_KEY=unused-local-key`) is read by
+Freehand's HTTP client but never checked by llama-cpp-python's server, since it has no auth.

@@ -1,0 +1,7 @@
+Freehand 0.1.0 doctor (linux, Python 3.10.9)
+  ✓ git              git version 2.43.0
+  ✓ shell            /usr/bin/bash
+  ✗ credentials      not configured — run `freehand login` or set an API key
+  ✓ proxy            none
+  ✓ tools            editor=unset, clipboard=none, node=yes
+  ✓ disk             0 B (empty)

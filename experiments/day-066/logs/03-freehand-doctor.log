@@ -1,0 +1,11 @@
+$ freehand doctor
+Freehand 0.1.0 doctor (linux, Python 3.12.3)
+  ✓ git              git version 2.43.0
+  ✓ shell            /usr/bin/bash
+  ✗ credentials      not configured — run `freehand login` or set an API key
+  ✓ proxy            HTTPS_PROXY=http://127.0.0.1:46517, NO_PROXY=...
+  ✓ tools            editor=unset, clipboard=none, node=yes
+  ✓ disk             0 B (empty)
+
+(runs fully offline, no API calls — confirms the installation itself is healthy;
+ the only red item is the missing credentials addressed in 04-local-model-server.log)
