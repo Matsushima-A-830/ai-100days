@@ -2563,3 +2563,39 @@
 - 検証難易度: 高。評価フレームワーク自体のコード・データセットはCC BY 4.0で公開されているが、評価対象がGrok Voice・Gemini Live・GPT Realtime・Cartesia・ElevenLabs等いずれも有料の商用音声エージェントAPIで、本チャレンジの「有料APIキーが必須の候補は選ばない」方針に抵触する。無料枠だけで動く音声エージェントに絞った縮小再現が可能か要確認。
 - 見栄え: 高いが有料API依存のため今回は選ばない方が安全。
 - 状態: 未選択
+
+### [2026-12-03] 3AGameFactory / GameFactory-3A — 自然言語のゲーム要件からコーディングエージェントがアセット・エンジン対応コードまで作るフレームワークと、それを評価するGameBench
+
+- 出典: 論文(Peking University) https://huggingface.co/papers/2612.01413 「3AGameFactory-GameBench: A Benchmark for Evaluating LLMs' Real-World Game Development Capabilities」(Hugging Face Daily Papers 2026-12-03時点5位、55 upvote)。コード: https://github.com/OpenDCAI/GameFactory-3A (Apache-2.0)
+- 概要: ゲーム制作を「ホワイトボックス構築」「単体アセット生成」「プレイテストと改善」の3段階に分け、LLMベースのエージェントとマルチモーダル生成モデルを各段階と最終的な統合ゲームの両方で評価するベンチマーク論文。付随するOSSフレームワーク3AGameFactoryは、Claude Code・Codex・Gemini CLI等のコーディングエージェントに`agent_skills/setting_overview.md`を読ませることで、自然言語のゲーム要件から画像・3D・モーション・音声・コード生成までを進めさせる仕組み(UE5/Blender/Unity/Godot 4/three.js対応)。論文側の結論は「現行システムはどれも完全なゲームを確実に作れる段階には遠い」で、リファレンス一致度が低い・ホワイトボックス品質がモデル間で大きく揺れる・高品質な単体アセットが揃っても統合ゲームが遊べるとは限らない、と報告している。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索範囲では3AGameFactory・GameFactory-3Aを扱った日本語記事は未検出。なお同名異プロジェクトの学術論文"GameFactory"〈2501.08325、動画生成〉や別ベンチマーク"GameDevBench"〈2602.11103〉と混同しないこと)
+- 検証難易度: 低〜中。Apache-2.0。コーディングエージェントはClaude Code自身を使える想定で追加の有料APIキー不要(より高品質なCG動画生成に使える外部API Seedanceはオプションで使わなくてよい)。ローカル生成がデフォルトとのことだが、画像/3Dアセット生成の一部ステップがローカルモデル実行(重み・GPU)を要する可能性があり、検証時にCPUのみで完結する範囲(開発用のCPU-onlyスモークハーネス`agent_skills/develop_harness/`もあり)に絞るか確認が必要。GPU必須ではない想定。
+- 見栄え: 高い。「Claude Codeに簡単な自作ゲーム(例: シンプルな2Dゲーム1本)を作らせ、どこまで動いてどこで崩れるか」を論文の主張(完全なゲームは作れない)と対比しながら実際に試せる、自己言及的で分かりやすい切り口。
+- 状態: 未選択
+
+### [2026-12-03] Kandinsky ImageSR 2.0 — 1ステップで画像を2倍/4倍に超解像化するKandinsky Lab製拡散モデル
+
+- 出典: https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0 (2026-11-24公開。Hugging Face Modelsトレンド上位・Spacesトレンド1位に掲載中)。コード: https://github.com/kandinskylab/kandinsky-image-sr (MIT。同梱のVAEはBlack Forest Labs FLUX.1-schnell由来でApache-2.0)
+- 概要: 約4〜5Bパラメータのtransformerベース拡散モデルで、テキストプロンプト無しで1024×1024程度の画像を1回の推論ステップで2倍または4倍(最大4096×4096)に超解像化する。Diffusersパイプライン経由で動かせ、ComfyUI拡張も既に存在する。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索範囲では未検出。英語・ロシア語・中国語の紹介記事は複数あり)
+- 検証難易度: 中〜高。GPU要(第三者の報告ではFP16で約10GB VRAM目安、公式ベンチマークはH100等データセンターGPU前提でコンシューマGPUでの数値は未公開)。Routineのクラウド実行環境にGPUが無い場合、CPU推論は非常に遅く6時間以内に収まらない可能性が高いため、選ぶ場合はGPU要否をまず確認し、無ければ「ローカル検証が必要」としてエスカレーションする前提で進める必要がある。APIキー不要。
+- 見栄え: 高い。低解像度画像→超解像画像のBefore/After比較はシェアカード・X投稿向けに映える。
+- 状態: 未選択
+
+### [2026-12-03] autoclip (zhouxiaoka/autoclip) — 長尺動画からAIがハイライトを見つけてSNS向けショート動画に自動加工するデスクトップツール/MCPサーバー
+
+- 出典: https://github.com/zhouxiaoka/autoclip (MIT。本日GitHub Trending Pythonで表示。スター数は参照元により5千〜1万数千台と揺れがあり要確認)
+- 概要: ポッドキャスト・インタビュー等の長尺動画をAIが解析してハイライト区間を抽出し、字幕・サムネイル・タイトル案・投稿文案付きのショート動画(複数プラットフォーム向け)まで自動生成するデスクトップアプリ。CLI/MCPサーバーとしても動き、Claude Code・Codex CLI等のコーディングエージェントから操作できる。LLM部分はOllama/LM Studio等ローカルモデル、音声認識は内蔵字幕またはローカルWhisper/FunASRに対応しており、これらを選べば追加の有料APIキー無しで完結する(クラウドLLM/クラウド音声認識を使う場合のみ別途APIキーが必要)。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索範囲では未検出。中国語の紹介記事は複数あり)
+- 検証難易度: 低〜中。MIT。ffmpeg必須、ローカルWhisper/FunASRモデルの初回ダウンロード(数百MB程度)が必要。デスクトップGUIが前提の機能もあるため、Routineのヘッドレス環境ではCLI/MCP経由の操作に限定される可能性がある(GUI操作ができない点はRoutine環境の制約として記事では扱わない想定)。検証素材は著者自身が用意する短い自作/フリーライセンス動画を使う。GPU不要(ローカルLLMは軽量モデルを選べば低スペックでも動く想定)。
+- 見栄え: 高い。入力動画と自動生成されたショート動画・字幕のBefore/Afterを見せられ、「エージェントがMCP経由で動画編集ツールを操作する」という本チャレンジで繰り返し扱っているテーマ(AIエージェント向けツール化)にも合う。
+- 状態: 未選択
+
+### [2026-12-03] Beers — 事前学習済みVLMのネイティブなエンコーダ/言語バックボーンを保持したまま画像生成・編集まで統合するBaidu ERNIE Team発モデル(参考・コード・重み未公開のため今回は選ばない)
+
+- 出典: 論文 https://huggingface.co/papers/2612.03216 「Beers: Unlocking Pixel-Space Generation in Pretrained Vision-Language Model」(Baidu ERNIE Team他。Hugging Face Daily Papers 2026-12-03時点2位、91 upvote)
+- 概要: 統合マルチモーダルモデルで画像理解と生成を両立させる際、事前学習済みVLMのvision encoder・言語バックボーンをそのまま保持しつつ、Dimension Bottleneckを加えたgated detail-residualパスとpixel予測head用の3つのTransformerブロックで直接RGB予測を可能にする手法。マスク画像再構成の事前学習と指示ベース編集の同時学習を組み合わせた段階的学習により、同規模の統合モデル中でSOTAの生成品質を報告しつつ、ベースVLM(Qwen3-VL-4B-Instruct)の理解能力もほぼ維持したとしている。
+- 日本語記事件数: 未確認(コード・重みが非公開で再現できないため優先度が低く、今回は確認を省略)
+- 検証難易度: 高(現時点でGitHubリポジトリ・学習済み重み・デモのいずれも確認できず、再現不可能)
+- 見栄え: Before/After的な画像生成・編集比較は作れそうだが、再現できないため今回は参考記録のみ。
+- 状態: 未選択
