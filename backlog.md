@@ -2599,3 +2599,39 @@
 - 検証難易度: 高(現時点でGitHubリポジトリ・学習済み重み・デモのいずれも確認できず、再現不可能)
 - 見栄え: Before/After的な画像生成・編集比較は作れそうだが、再現できないため今回は参考記録のみ。
 - 状態: 未選択
+
+### [2026-12-04] Grounded Policy Learning — 反実仮想ペアで「画面を見ずに操作を決め打ちする」Computer Use Agentの癖を矯正するpreference学習手法(論文)
+
+- 出典: 論文 https://huggingface.co/papers/2612.04357 (Hugging Face Daily Papers 2026-12-04時点9位、32 upvote)。コード: https://github.com/yanghyeonseo/GPL
+- 概要: Computer use agent(CUA)が人間デモの模倣学習により、実際の画面を読まずに指示と過去の操作履歴だけから次の操作を予測してしまう問題に対し、既存の操作履歴から追加の環境インタラクション無しで反実仮想の状態ペア(テキスト版: 画面説明の1文を別ステップの記述に置換/画像版: スクリーンショット内のUI要素を別状態の同要素に置換)を作り、本物の状態での操作を好むように学習させるpreference-based RLフレームワーク(GPL)。画面感度を測る新ベンチマークCUASenseも提案。OSWorld-VerifiedでQwen3.5-9Bが37.6%→48.0%、UI-Venus-2-9Bが63.6%→68.3%に向上し、CUASenseの画面感度指標(SSI)もそれぞれ54.7→63.0、72.1→75.5に改善したと報告。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索した範囲では日本語紹介記事は未検出)
+- 検証難易度: 中〜高(コード〈github.com/yanghyeonseo/GPL〉・反実仮想データ〈GPL-Data〉・ベンチマーク〈CUASense、いずれもHugging Face〉は公開されているが、論文の9B級モデルでのRL再学習はGPU必須で6時間以内の再現は難しい可能性が高い。本リポジトリの方針に沿うなら、GPL-Dataに含まれる反実仮想サンプル〈テキスト/画像の書き換え例〉を実際に確認し、「どうやってhard negativeを作っているか」を検証する縮小版の概念実証に絞るのが現実的)
+- 見栄え: 「エージェントが画面を見ずに決め打ちで操作してしまう」という具体的な失敗モードと、それを反実仮想ペアで矯正するという対比が分かりやすい。ただし大規模GPU再現が前提の論文系候補のため、採用する場合は検証スコープを明確に絞る必要がある。
+- 状態: 未選択
+
+### [2026-12-04] mattpocock/skills — TypeScript講師Matt Pocock氏発、Claude Code/Codex向けエンジニアリング実務スキル集
+
+- 出典: https://github.com/mattpocock/skills (本日2026-12-04のGitHub Trending全言語で1位、+743star/日)
+- 概要: TypeScript講師のMatt Pocock氏が自身の`.agents`ディレクトリから公開したClaude Code/Codex等のコーディングエージェント向けスキル集(MIT)。要件を一問ずつ詰める`grill-me`、TDDの red-green-refactor ループ、段階的なバグ調査、アーキテクチャ改善、Issue/ADR化等を収録し、「曖昧な指示のまま実装が進む」「コードベースが徐々に壊れる」といったエージェント運用の典型的な失敗に対処する設計。
+- 日本語記事件数: Zenn 5件以上 / Qiita 複数件 / note 複数件(`grill-me`を中心に既に多数の日本語紹介・検証記事がある)
+- 検証難易度: 低(MIT。`npx skills@latest add mattpocock/skills`またはClaude Codeの公式マーケットプレイス経由で導入するだけで、追加の有料APIキー・GPU不要。導入後に`/setup-matt-pocock-skills`を一度実行する)
+- 見栄え: 「スキル導入前後で同じ曖昧なタスクをClaude Codeに与えたときの応答がどう変わるか」というBefore/After比較が作りやすく、本リポジトリ自身がClaude Code Routineで運用されている文脈にも合う。ただし日本語記事が既に多いため優先度は下げ、採用する場合は本リポジトリのCLAUDE.md運用ルールとの組み合わせなど差別化した切り口が必要。
+- 状態: 未選択
+
+### [2026-12-04] ChromeDevTools/chrome-devtools-mcp — Google Chrome DevTools公式、コーディングエージェント向けブラウザ操作・デバッグMCPサーバー
+
+- 出典: https://github.com/ChromeDevTools/chrome-devtools-mcp (本日2026-12-04のGitHub Trending全言語で9位、+156star/日)
+- 概要: Claude Code/Cursor/Copilot/Antigravity等のコーディングエージェントからライブのChromeブラウザを操作・デバッグできる、Google Chrome DevTools公式のMCPサーバー(Apache-2.0)。パフォーマンストレース取得、ネットワーク/コンソールログ解析(ソースマップ付き)、スクリーンショット、アクセシビリティ監査、メモリリーク調査等のエージェント向けスキルを備える。
+- 日本語記事件数: Zenn 複数件 / Qiita 複数件 / note 複数件(既に多数の日本語検証記事がある)
+- 検証難易度: 低(Apache-2.0。Node.js+Google Chromeがあれば`npx chrome-devtools-mcp@latest`で追加の有料APIキー・GPU不要)
+- 見栄え: 「コーディングエージェントが自分でブラウザを操作してパフォーマンス計測・デバッグする」デモは分かりやすいが、既に日本語記事が多数あるため新規性は薄い。本リポジトリ自身のシェアカードHTML(`posts/cards/day-NNN.html`)の崩れ確認にこのMCPを使わせる、といった自己言及的な切り口なら差別化できる。
+- 状態: 未選択
+
+### [2026-12-04] andrewyng/openworker — Andrew Ng氏ら発、ローカル/クラウドLLMどちらでも動くデスクトップAIコワーカー+Harness SDK
+
+- 出典: https://github.com/andrewyng/openworker (本日2026-12-04のGitHub Trending Pythonで+291star/日。最新リリースはv0.3.1〈2026-10-05〉、2026-11-07に"OpenWorker app-building skill"のベータも公開済み)
+- 概要: チャット応答ではなく資料作成・PRレビュー・Slack返信等の「完成品」を届けることを目指すデスクトップAIコワーカーアプリと、それを支えるTypeScript/Rust製Harness SDK(MIT)。OpenAI/Anthropic/Gemini等のクラウドLLMに加え、Ollama/LM Studio/llama.cpp/vLLM等のローカルモデルにも対応し、操作には既定で承認が必須、サンドボックス実行にも対応する。
+- 日本語記事件数: note 5件以上(2026年7月の公開時に集中して紹介記事が出ている) / Zenn 0件 / Qiita 0件(検索した範囲では未検出)
+- 検証難易度: 高(Tauri製デスクトップアプリが前提でGUI操作が必要なため、Routineのヘッドレス実行環境では完全な検証が難しい可能性が高い。ローカルモデル〈Ollama〉を使えば追加APIキーは不要だが、GUI部分の検証はローカルPCへのエスカレーションが必要になる見込み)
+- 見栄え: Andrew Ng氏という知名度の高さと、「ローカルモデルだけでAIコワーカーが動くか」という切り口は見栄えが良いが、GUI前提のためRoutine環境での完全な自動検証には不向き。採用する場合は人間によるローカル検証を前提にする必要がある。
+- 状態: 未選択
