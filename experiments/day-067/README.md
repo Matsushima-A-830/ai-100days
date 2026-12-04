@@ -68,18 +68,20 @@ AUTOCLIP_DATA_DIR=$(pwd)/data .venv/bin/autoclip render <project_id> \
 #   publish-kits/*.zip が生成される
 ```
 
-## 4. (本Routine環境では未検証) Ollamaローカルモデルでのハイライト自動判定
+## 4. Ollamaローカルモデルでのハイライト自動判定(ローカルPCで検証済み)
 
-本Routine環境は `ollama.com` / `registry.ollama.ai` への到達がプロキシでブロック
-されておりOllamaのモデル取得ができなかった(results.md 2節)。ローカルPCで試す
-場合は以下の想定で検証できる:
+`autoclip run` のモデル指定フラグは `--provider` / `--model`(`--llm-provider` /
+`--llm-model` は存在せず `unrecognized arguments` で止まる)。結果は results.md の
+「ローカル検証」節を参照。
 
 ```bash
-# ローカルPCで事前に: ollama pull qwen2.5:7b (または好みの軽量モデル)
-.venv/bin/autoclip run material/talk.mp4 --srt material/talk.srt \
-  --llm-provider ollama --llm-model qwen2.5:7b --json
+# 事前に: ollama pull qwen2.5:7b-instruct (14Bなら qwen2.5:14b-instruct)
+AUTOCLIP_DATA_DIR=$(pwd)/data .venv/bin/autoclip run material/talk.mp4 \
+  --srt material/talk.srt --name day067-ollama7b \
+  --provider ollama --model qwen2.5:7b-instruct --no-db --json
 ```
 
-この場合はLLMが自分でハイライト区間・スコアを判定する(`llm_calls` が1以上に
-なる)。zero-keyモードとの違いは「誰が区間を選ぶか」(エージェント自身 vs
-ローカルLLM)だけで、字幕があればどちらもクラウドAPIキー不要で完結する。
+この場合はローカルLLMがハイライト区間・スコア・タイトルを判定する。出力は元動画の
+解像度(1280x720)のまま切り出したクリップと「合集」で、zero-keyモードの `render`
+のような縦型・カバー画像・publish-kitは作られない。タイトルは英語素材でも中国語で
+生成された。
