@@ -1,0 +1,61 @@
+$ autoclip --version
+autoclip 1.6.5
+$ AUTOCLIP_DATA_DIR=... autoclip ingest material/talk.mp4 --srt material/talk.srt --name day067-local --no-transcribe
+{
+  "ok": true,
+  "project_id": "77ffc009-3444-46b0-8034-ccc99dd62efb",
+  "video_path": "<AUTOCLIP_DATA_DIR>/projects/77ffc009-3444-46b0-8034-ccc99dd62efb/raw/input.mp4",
+  "srt_path": "<AUTOCLIP_DATA_DIR>/projects/77ffc009-3444-46b0-8034-ccc99dd62efb/raw/input.srt",
+  "transcription_engine": "provided",
+  "duration_sec": 67.14,
+  "width": 1280,
+  "height": 720,
+  "cue_count": 7,
+  "transcript_preview": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 5.678,
+      "text": "Welcome back. Today I want to talk about why I stopped writing every script by hand."
+    },
+    {
+      "index": 2,
+      "start": 6.028,
+      "end": 15.783,
+      "text": "For the last two years I tried to automate my video editing pipeline myself, and it never stuck. Every tool needed a cloud subscription and a credit card."
+    },
+    {
+      "index": 3,
+      "start": 16.133,
+      "end": 24.425,
+      "text": "Then I found a tool that runs entirely on my own laptop. No subscription, no monthly fee, and no API key required at all."
+    },
+    {
+      "index": 4,
+      "start": 24.775,
+      "end": 36.169,
+      "text": "Here's the part that actually surprised me. You can skip the cloud language model completely and let a coding agent plan the highlight clips instead, using only a local transcript."
+    },
+    {
+      "index": 5,
+      "start": 36.519,
+      "end": 48.567,
+      "text": "The agent reads the subtitles, picks the best fifteen to twenty five second moments, and the tool renders captions, a cover image, and a caption for each platform locally with ffmpeg."
+    },
+    {
+      "index": 6,
+      "start": 48.917,
+      "end": 57.751,
+      "text": "I tested it on a short clip today, and it produced a vertical short with burned in captions in under a minute, with zero dollars spent on any API."
+    },
+    {
+      "index": 7,
+      "start": 58.101,
+      "end": 66.795,
+      "text": "That is the whole experiment for day sixty seven. If a local-first tool like this keeps working without a paid key, it is worth a second look."
+    }
+  ],
+  "transcript_truncated": false,
+  "keyframes": [],
+  "llm_calls": 0
+}

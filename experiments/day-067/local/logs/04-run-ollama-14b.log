@@ -1,0 +1,60 @@
+$ autoclip run material/talk.mp4 --srt material/talk.srt --name day067-ollama14b --provider ollama --model qwen2.5:14b-instruct --no-db --json
+{
+  "ok": true,
+  "project_id": "06f3bd2d-5b5a-4ea6-89d5-6f311a1081df",
+  "name": "day067-ollama14b",
+  "project_dir": "<AUTOCLIP_DATA_DIR>/projects/06f3bd2d-5b5a-4ea6-89d5-6f311a1081df",
+  "clips_dir": "<AUTOCLIP_DATA_DIR>/projects/06f3bd2d-5b5a-4ea6-89d5-6f311a1081df/output/clips",
+  "collections_dir": "<AUTOCLIP_DATA_DIR>/projects/06f3bd2d-5b5a-4ea6-89d5-6f311a1081df/output/collections",
+  "clips": [
+    {
+      "id": "2",
+      "title": "无需云服务，这款本地运行工具给你带来全新惊喜",
+      "outline": "发现本地运行的工具",
+      "start_time": "00:00:16,133",
+      "end_time": "00:00:36,169",
+      "score": 0.82,
+      "score_100": 82,
+      "reason": "介绍一个颠覆性的本地运行工具，挑战云服务的传统模式。",
+      "file": "<AUTOCLIP_DATA_DIR>/projects/06f3bd2d-5b5a-4ea6-89d5-6f311a1081df/output/clips/2_无需云服务，这款本地运行工具给你带来全新惊喜.mp4"
+    },
+    {
+      "id": "4",
+      "title": "实验验证：本地化工具的高效与前景",
+      "outline": "实验验证",
+      "start_time": "00:00:48,917",
+      "end_time": "00:01:06,795",
+      "score": 0.78,
+      "score_100": 78,
+      "reason": "通过实验展示了本地工具的优势，呼吁进一步探索其价值。",
+      "file": "<AUTOCLIP_DATA_DIR>/projects/06f3bd2d-5b5a-4ea6-89d5-6f311a1081df/output/clips/4_实验验证：本地化工具的高效与前景.mp4"
+    },
+    {
+      "id": "3",
+      "title": "本地编码代理：高效字幕选择与渲染的秘密武器",
+      "outline": "本地编码代理的使用",
+      "start_time": "00:00:36,519",
+      "end_time": "00:00:48,567",
+      "score": 0.75,
+      "score_100": 75,
+      "reason": "详细介绍了本地编码代理的高效功能与实际应用。",
+      "file": "<AUTOCLIP_DATA_DIR>/projects/06f3bd2d-5b5a-4ea6-89d5-6f311a1081df/output/clips/3_本地编码代理：高效字幕选择与渲染的秘密武器.mp4"
+    }
+  ],
+  "collections": [],
+  "counts": {
+    "clips": 3,
+    "collections": 0
+  },
+  "source": {
+    "video": "<day-067>/material/talk.mp4",
+    "srt": "<day-067>/material/talk.srt",
+    "via": "cli"
+  },
+  "elapsed_sec": 115.4,
+  "llm": {
+    "provider": "ollama",
+    "model": "qwen2.5:14b-instruct",
+    "base_url": "http://localhost:11434/v1"
+  }
+}

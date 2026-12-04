@@ -1,0 +1,72 @@
+{
+  "day": 67,
+  "project": "autoclip",
+  "slug": "autoclip",
+  "tagline": "Open-source, local-first video clipper with a zero-API-key mode for coding agents",
+  "source_url": "github.com/zhouxiaoka/autoclip",
+  "license": "MIT",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 67: autoclip, an open source tool that turns long video into ready to post short clips, tested here in its zero API key mode."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "Finds highlight moments in long video",
+        "Burns captions, makes covers and post text",
+        "Zero-key mode: no cloud or local LLM needed"
+      ],
+      "narration": "Instead of a cloud or local model judging the highlights, the calling coding agent reads the transcript itself and picks the clips. The tool only handles rendering."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {"id": "ingest", "label": "ingest", "sub": "video + provided SRT", "pos": [0, 0], "span": 2},
+        {"id": "cues", "label": "Transcript cues", "sub": "7 timed captions", "pos": [0, 1]},
+        {"id": "agent", "label": "Coding agent", "sub": "reads cues, zero LLM calls", "pos": [1, 1]},
+        {"id": "plan", "label": "Clip plan", "sub": "start/end/hook/cover_title", "pos": [0, 2]},
+        {"id": "render", "label": "render", "sub": "ffmpeg + local templates", "pos": [1, 2]},
+        {"id": "out", "label": "4 vertical clips", "sub": "mp4 + cover.jpg + zip", "pos": [0, 3], "span": 2}
+      ],
+      "edges": [
+        {"from": "ingest", "to": "cues", "label": "parses"},
+        {"from": "cues", "to": "agent", "label": "reads"},
+        {"from": "agent", "to": "plan", "label": "writes"},
+        {"from": "plan", "to": "render", "label": "--plan"},
+        {"from": "render", "to": "out", "label": "renders"}
+      ],
+      "steps": [
+        {
+          "focus": ["ingest", "cues"],
+          "narration": "First, ingest extracts a local video and its subtitles with zero LLM calls, returning seven timed caption cues."
+        },
+        {
+          "focus": ["cues", "agent", "plan"],
+          "narration": "The coding agent reads those cues and writes a plan: start and end times, a title, a hook line, a cover title, again with no model call."
+        },
+        {
+          "focus": ["plan", "render", "out"],
+          "narration": "Render turns that plan into finished clips: burned-in captions, a cover image, and a publish kit zip for each platform."
+        }
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "0",
+      "caption": "llm_calls across ingest and render. Two clips times two platforms still rendered as four vertical 1080x1920 videos in about 80 seconds.",
+      "lines": [
+        "ingest  cue_count: 7, llm_calls: 0",
+        "render  clip_count: 4, llm_calls: 0"
+      ],
+      "narration": "Across both steps, llm_calls stayed at zero the whole way. Four vertical clips came out in about eighty seconds, for zero dollars of API spend."
+    },
+    {
+      "type": "outro",
+      "narration": "Full logs, rendered frames and the plan file are in the Zenn write-up and the day 067 folder on GitHub."
+    }
+  ]
+}

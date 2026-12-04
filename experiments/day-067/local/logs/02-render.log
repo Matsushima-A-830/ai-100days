@@ -1,0 +1,128 @@
+# fonts-noto-cjk 未導入
+$ autoclip render 77ffc009-3444-46b0-8034-ccc99dd62efb --plan material/plan.json
+{"ok": false, "error_code": "invalid_input", "error": "缺少中文字体，无法烧录开头文字，请安装 Noto Sans CJK"}
+
+(exit code 2)
+
+# sudo apt-get install -y fonts-noto-cjk 後 (21:48:22 開始 → 21:48:46 終了)
+$ autoclip render 77ffc009-3444-46b0-8034-ccc99dd62efb --plan material/plan.json
+{
+  "ok": true,
+  "project_id": "77ffc009-3444-46b0-8034-ccc99dd62efb",
+  "outputs": [
+    {
+      "clip_id": "clip-local-first",
+      "platform": "youtube_shorts",
+      "job_id": "zk_clip-local-first_youtube_shorts_bd12048e",
+      "title": "No subscription, no API key",
+      "video_path": "<AUTOCLIP_DATA_DIR>/projects/77ffc009-3444-46b0-8034-ccc99dd62efb/output/studio/zk_clip-local-first_youtube_shorts_bd12048e.mp4",
+      "cover_path": "<AUTOCLIP_DATA_DIR>/projects/77ffc009-3444-46b0-8034-ccc99dd62efb/output/studio/zk_clip-local-first_youtube_shorts_bd12048e_cover.jpg",
+      "kit_path": "<AUTOCLIP_DATA_DIR>/projects/77ffc009-3444-46b0-8034-ccc99dd62efb/output/studio/publish-kits/clip-local-first-youtube_shorts-f42efb42c18f.zip",
+      "post": {
+        "title": "No subscription, no API key",
+        "caption": "Found a local-first clip tool that needs no subscription and no API key. Day 067 of a 100-day AI experiment series.",
+        "tags": [
+          "ai",
+          "localfirst",
+          "opensource"
+        ]
+      },
+      "render": {
+        "title": "No subscription, no API key",
+        "duration": 20.3,
+        "width": 1080,
+        "height": 1920,
+        "warnings": [],
+        "outro_applied": false,
+        "template": "classic",
+        "requested_template": "classic"
+      }
+    },
+    {
+      "clip_id": "clip-local-first",
+      "platform": "tiktok",
+      "job_id": "zk_clip-local-first_tiktok_772f412c",
+      "title": "No subscription, no API key",
+      "video_path": "<AUTOCLIP_DATA_DIR>/projects/77ffc009-3444-46b0-8034-ccc99dd62efb/output/studio/zk_clip-local-first_tiktok_772f412c.mp4",
+      "cover_path": "<AUTOCLIP_DATA_DIR>/projects/77ffc009-3444-46b0-8034-ccc99dd62efb/output/studio/zk_clip-local-first_tiktok_772f412c_cover.jpg",
+      "kit_path": "<AUTOCLIP_DATA_DIR>/projects/77ffc009-3444-46b0-8034-ccc99dd62efb/output/studio/publish-kits/clip-local-first-tiktok-f9ba97dd3723.zip",
+      "post": {
+        "title": "No subscription, no API key",
+        "caption": "Found a local-first clip tool that needs no subscription and no API key. Day 067 of a 100-day AI experiment series.",
+        "tags": [
+          "ai",
+          "localfirst",
+          "opensource"
+        ]
+      },
+      "render": {
+        "title": "No subscription, no API key",
+        "duration": 20.3,
+        "width": 1080,
+        "height": 1920,
+        "warnings": [],
+        "outro_applied": false,
+        "template": "classic",
+        "requested_template": "classic"
+      }
+    },
+    {
+      "clip_id": "clip-agent-planned",
+      "platform": "youtube_shorts",
+      "job_id": "zk_clip-agent-planned_youtube_shorts_7f32bbb2",
+      "title": "An AI agent plans the clips itself",
+      "video_path": "<AUTOCLIP_DATA_DIR>/projects/77ffc009-3444-46b0-8034-ccc99dd62efb/output/studio/zk_clip-agent-planned_youtube_shorts_7f32bbb2.mp4",
+      "cover_path": "<AUTOCLIP_DATA_DIR>/projects/77ffc009-3444-46b0-8034-ccc99dd62efb/output/studio/zk_clip-agent-planned_youtube_shorts_7f32bbb2_cover.jpg",
+      "kit_path": "<AUTOCLIP_DATA_DIR>/projects/77ffc009-3444-46b0-8034-ccc99dd62efb/output/studio/publish-kits/clip-agent-planned-youtube_shorts-30a203702490.zip",
+      "post": {
+        "title": "An AI agent plans the clips itself",
+        "caption": "Zero-key mode: a coding agent reads the local transcript and plans the highlight clips, no LLM API call needed to render them. Day 067.",
+        "tags": [
+          "ai",
+          "agents",
+          "automation"
+        ]
+      },
+      "render": {
+        "title": "An AI agent plans the clips itself",
+        "duration": 21.6,
+        "width": 1080,
+        "height": 1920,
+        "warnings": [],
+        "outro_applied": false,
+        "template": "classic",
+        "requested_template": "classic"
+      }
+    },
+    {
+      "clip_id": "clip-agent-planned",
+      "platform": "tiktok",
+      "job_id": "zk_clip-agent-planned_tiktok_3371f5f3",
+      "title": "An AI agent plans the clips itself",
+      "video_path": "<AUTOCLIP_DATA_DIR>/projects/77ffc009-3444-46b0-8034-ccc99dd62efb/output/studio/zk_clip-agent-planned_tiktok_3371f5f3.mp4",
+      "cover_path": "<AUTOCLIP_DATA_DIR>/projects/77ffc009-3444-46b0-8034-ccc99dd62efb/output/studio/zk_clip-agent-planned_tiktok_3371f5f3_cover.jpg",
+      "kit_path": "<AUTOCLIP_DATA_DIR>/projects/77ffc009-3444-46b0-8034-ccc99dd62efb/output/studio/publish-kits/clip-agent-planned-tiktok-fe6e558a518a.zip",
+      "post": {
+        "title": "An AI agent plans the clips itself",
+        "caption": "Zero-key mode: a coding agent reads the local transcript and plans the highlight clips, no LLM API call needed to render them. Day 067.",
+        "tags": [
+          "ai",
+          "agents",
+          "automation"
+        ]
+      },
+      "render": {
+        "title": "An AI agent plans the clips itself",
+        "duration": 21.6,
+        "width": 1080,
+        "height": 1920,
+        "warnings": [],
+        "outro_applied": false,
+        "template": "classic",
+        "requested_template": "classic"
+      }
+    }
+  ],
+  "clip_count": 4,
+  "llm_calls": 0
+}
