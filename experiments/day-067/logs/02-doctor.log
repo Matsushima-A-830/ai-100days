@@ -1,0 +1,29 @@
+{
+  "data_dir": "/root/.local/share/AutoClip",
+  "python": "3.11.18",
+  "ffmpeg": {
+    "ok": true,
+    "path": "/usr/bin/ffmpeg",
+    "libass": true
+  },
+  "whisper": {
+    "ok": false,
+    "status": "not_installed",
+    "models_dir": "/root/.local/share/AutoClip/whisper-models"
+  },
+  "llm": {
+    "ok": false,
+    "provider": "dashscope",
+    "backend_provider": "dashscope",
+    "model": "qwen-plus",
+    "available": false,
+    "display_name": "阿里通义千问",
+    "error": "未配置 API Key。需要自备密钥，到「设置 → 服务商与模型」填写提供商、密钥和模型名后再测试连接。"
+  },
+  "visual": {
+    "ok": true,
+    "code": "optional",
+    "repair": "none",
+    "label": "未启用"
+  }
+}
