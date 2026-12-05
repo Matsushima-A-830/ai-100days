@@ -1,0 +1,68 @@
+{
+  "day": 68,
+  "project": "GPL",
+  "slug": "gpl",
+  "tagline": "Teaching computer-use agents to look at the screen, not just the instructions",
+  "source_url": "github.com/yanghyeonseo/GPL",
+  "license": "MIT",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 68: Grounded Policy Learning teaches computer-use agents to actually look at the screen."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "Builds counterfactual screenshots from existing logs",
+        "No new environment runs needed",
+        "Trains agents to prefer the real screen's action",
+        "Adds CUASense, a screen-sensitivity benchmark"
+      ],
+      "narration": "GPL builds counterfactual screenshots from existing logs, no extra environment runs, then trains agents to prefer the action matching the real screen. It also introduces CUASense, a benchmark for screen sensitivity."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {"id": "task", "label": "Task context", "sub": "instruction + history", "pos": [0, 0], "span": 2},
+        {"id": "orig", "label": "Original screenshot", "sub": "real current frame", "pos": [0, 1]},
+        {"id": "swap", "label": "Swapped screenshot", "sub": "1 text/element edited", "pos": [1, 1]},
+        {"id": "policy", "label": "Policy model", "sub": "Qwen3.5-9B / UI-Venus-2-9B", "pos": [0, 2], "span": 2},
+        {"id": "actions", "label": "8 sampled actions", "sub": "per screenshot", "pos": [0, 3], "span": 2},
+        {"id": "ssi", "label": "Screen Sensitivity Index", "sub": "action agreement", "pos": [0, 4], "span": 2}
+      ],
+      "edges": [
+        {"from": "task", "to": "orig", "label": "same context"},
+        {"from": "task", "to": "swap", "label": "same context"},
+        {"from": "orig", "to": "policy", "label": "temp 1.0"},
+        {"from": "swap", "to": "policy", "label": "temp 1.0"},
+        {"from": "policy", "to": "actions", "label": "x8 each"},
+        {"from": "actions", "to": "ssi", "label": "match rate"}
+      ],
+      "steps": [
+        {"focus": ["task", "orig", "swap"],
+         "narration": "Each input pairs the same instruction and history with two screenshots: the real one, and a copy with one text statement or UI element swapped."},
+        {"focus": ["orig", "swap", "policy"],
+         "narration": "The same policy model samples eight actions for each screenshot, at temperature one."},
+        {"focus": ["policy", "actions", "ssi"],
+         "narration": "It compares how often actions agree within one screenshot versus across both; zero would mean the model ignored the screen entirely."}
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "2 / 6",
+      "caption": "A 256M open VLM, original vs. swapped screenshot, on 6 real CUASense pairs",
+      "lines": [
+        "\"Print Screen.\" = \"Print Screen.\"",
+        "\"Sort by ratings.\" != \"Center.\""
+      ],
+      "narration": "GPL's own 9B policies need a GPU we don't have, so we tried a tiny 256 million parameter open VLM on six real CUASense pairs. Two of six gave the exact same one-word answer either way."
+    },
+    {
+      "type": "outro",
+      "narration": "Full write-up in Japanese is linked below, with source and license."
+    }
+  ]
+}
