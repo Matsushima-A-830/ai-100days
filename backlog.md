@@ -2635,3 +2635,48 @@
 - 検証難易度: 高(Tauri製デスクトップアプリが前提でGUI操作が必要なため、Routineのヘッドレス実行環境では完全な検証が難しい可能性が高い。ローカルモデル〈Ollama〉を使えば追加APIキーは不要だが、GUI部分の検証はローカルPCへのエスカレーションが必要になる見込み)
 - 見栄え: Andrew Ng氏という知名度の高さと、「ローカルモデルだけでAIコワーカーが動くか」という切り口は見栄えが良いが、GUI前提のためRoutine環境での完全な自動検証には不向き。採用する場合は人間によるローカル検証を前提にする必要がある。
 - 状態: 未選択
+
+### [2026-12-05] VoltAgent/awesome-design-md — 人気ブランドのデザインシステムを解析した`DESIGN.md`集、コーディングエージェントに読ませてUI生成を誘導する
+
+- 出典: https://github.com/VoltAgent/awesome-design-md (MIT。本日GitHub Trendingで本日スター数1,682と最も伸びが大きい部類)
+- 概要: 約134ブランドのデザインシステム(配色・タイポグラフィ・コンポーネントの骨格など)を解析して1ブランド1ファイルの`DESIGN.md`としてまとめたコレクションで、各ブランドに`preview.html`/`preview-dark.html`も付属する。Claude Code等のコーディングエージェントにDESIGN.mdを読ませることで、既存ブランドのトンマナに似たUIを生成させる使い方を想定している。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索した範囲では未検出。remio.aiに日本語の紹介ページはあるが対象3媒体の記事ではなく、英語・中国語・韓国語の紹介記事は複数ある)
+- 検証難易度: 低。MIT、GPU・APIキー不要でClaude Code自身(本リポジトリのRoutine含む)だけで検証できる。DESIGN.mdを渡した場合と渡さない場合で同じUI生成プロンプトを試すだけなので6時間以内に十分収まる。
+- 見栄え: 高い。「DESIGN.md無し」vs「DESIGN.md有り」でClaude Codeに同じコンポーネントを作らせたときの見た目のBefore/After screenshotがシェアカード向けに作りやすい。
+- 状態: 未選択
+
+### [2026-12-05] AgriciDaniel/claude-obsidian — Obsidian用「自己組織化する第二の脳」、Claude Codeプラグイン+Agent Skills
+
+- 出典: https://github.com/AgriciDaniel/claude-obsidian (MIT。本日GitHub Trending Pythonに掲載、本日スター数25。v3.1.0。Andrej Karpathyの"LLM Wiki"パターンがベースと明記)
+- 概要: Obsidian Vaultの`inbox/`フォルダに資料(メモ・記事・会話ログなど)を入れると、Claude Codeがリンク付きのMarkdownノートを自動生成し、Obsidian上で知識グラフとして閲覧・リンクをたどれるようにするプラグイン+Agent Skills集。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(このツール自体を扱った記事は検索した範囲で未検出。「Obsidian+Claude Code」全般の記事は複数あるが、この特定ツールを紹介したものではない)
+- 検証難易度: 低〜中。MIT、GPU不要、Claude Code自身の契約で動くため追加APIキーも不要。本リポジトリ自体が`tools/sync-to-obsidian.ps1`でObsidian Vaultへの同期を運用フローに組み込んでいる文脈と直結するため、自己言及的な切り口で検証しやすい。
+- 見栄え: 高い。資料を1件投入してノートが生成され、知識グラフにリンクが増えていく様子をBefore/Afterのスクリーンショットで見せやすい。
+- 状態: 未選択
+
+### [2026-12-05] Time to Ground: Can GUI Grounding Match Human Efficiency? — 精度だけでなく「速さ」も測るGUI groundingベンチマーク(論文, ScreenSpot-Efficiency)
+
+- 出典: 論文 https://huggingface.co/papers/2611.41659 (Hugging Face Daily Papers upvote 271、2026-12-04付近で上位)。コード: https://github.com/DANG-ai/ScreenSpot-Efficiency-Code 。データセット: https://huggingface.co/datasets/DDAI-D/ScreenSpot-Efficiency
+- 概要: GUI上の要素を指示から当てる「grounding」タスクについて、正解できるかどけでなく「人間と同程度の速さで当てられるか」まで測る新ベンチマークSS-E(9,160タスク)とH-GATE指標を提案。38モデルを評価し、単純なタスクでは人間に近い速度を示す一方、複雑なUIや小さいターゲットでは大きく劣ると報告している。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索した範囲では日本語紹介記事は未検出)
+- 検証難易度: 中。コード・データセットは公開済みだが、論文の評価対象は比較的大きめのVLM/クラウドAPIが中心の可能性があり、フル再現ではなく小規模サブセット+軽量なオープンウェイトVLM(Ollama等、追加APIキー不要なもの)に絞った縮小版の検証が必要になる見込み。GPU要否は要確認。
+- 見栄え: 高い。精度(正解率)と速度(レイテンシ)のトレードオフを示す散布図は、本チャレンジで既に扱ったGPL(day-068、画面感度)と並ぶ「エージェントは本当に画面を見ているか/見るのにどれだけ時間がかかるか」シリーズとして位置づけやすい。
+- 状態: 未選択
+
+### [2026-12-05] Niko1221/Strata — コンシューマ向けハードウェアで大規模ローカルAIモデルをワンクリック実行するランチャー
+
+- 出典: https://github.com/Niko1221/Strata (MIT。本日GitHub Trending全言語で本日スター数787)
+- 概要: デスクトップ/ターミナルアプリからQwen3.8-Flash-Next等のローカルモデルをワンクリックで起動し、OpenAI/Anthropic互換APIを通じてClaude Code・Codex CLI・OpenCode等のコーディングエージェントと連携させられるランチャー。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索した範囲では未検出)
+- 検証難易度: 高。READMEの要件表記に揺れがあり(6GB VRAM前後〜32GB RAM+VRAM目安など箇所によって異なる)、本リポジトリのRoutine実行環境にGPUが無い場合はローカルPCへのエスカレーションが前提になる可能性が高い。APIキーは不要。
+- 見栄え: 高い(インストール→ローカルモデル起動→エージェント連携までのBefore/Afterは分かりやすいが、GPU依存が強いため採用する場合は検証スコープを絞るか、ローカル検証を前提に進める必要がある)。
+- 状態: 未選択
+
+### [2026-12-05] ayghri/i-have-adhd — コーディングエージェントの出力を「結論を埋もれさせない」形式に変えるClaude Code skill
+
+- 出典: https://github.com/ayghri/i-have-adhd (MIT。本日GitHub Trending Pythonで本日スター数338)
+- 概要: 10個のルールで前置きや結びの言葉を削り、要点・結論を先頭に出すよう出力スタイルを変えるClaude Code向けskill。ADHD当事者である作者自身の「長い前置きで結論が埋もれる」という困りごとを出発点にしている。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索した範囲では未検出。wikidocs.netやzeli.appに日本語の紹介はあるが対象3媒体の記事ではない)
+- 検証難易度: 低。MIT、GPU・APIキー不要で導入前後の応答比較だけなので6時間以内に収まる。
+- 見栄え: 中。同じ曖昧な指示に対する応答のBefore/After比較は作れるが、本チャレンジは既にmattpocock/skillsやandrej-karpathy-skillsなど「スキル導入のBefore/After」系を複数回扱っており新規性は薄め。採用する場合は差別化した切り口(他のスキル系候補との比較など)が必要。
+- 状態: 未選択
