@@ -7,3 +7,6 @@ experiments/day-042/sandbox/
 experiments/day-059/checkpoints/
 experiments/day-065/run_shape_control.log
 experiments/day-067/data/
+experiments/day-068/data/CUASense/inputs.jsonl
+experiments/day-068/data/GPL-Data/
+experiments/day-068/.hf-cache/

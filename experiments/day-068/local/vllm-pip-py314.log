@@ -1,0 +1,16 @@
+$ pip install vllm==0.25.1   # Python 3.14.7 の venv
+ERROR: ResolutionImpossible
+
+The conflict is caused by:
+    torch 2.11.0 depends on cuda-toolkit==13.0.2; platform_system == "Linux"
+    cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx] 13.0.2 depends on cuda-toolkit 13.0.2 (from https://files.pythonhosted.org/packages/57/b2/453099f5f3b698d7d0eab38916aac44c7f76229f451709e2eb9db6615dcd/cuda_toolkit-13.0.2-py2.py3-none-any.whl (from https://pypi.org/simple/cuda-toolkit/))
+    cuda-tile[tileiras] 1.8.1 depends on cuda-toolkit<13.6 and >=13.2; extra == "tileiras"
+    cuda-tile[tileiras] 1.8.0 depends on cuda-toolkit<13.6 and >=13.2; extra == "tileiras"
+    cuda-tile[tileiras] 1.7.0 depends on cuda-toolkit<13.5 and >=13.2; extra == "tileiras"
+    cuda-tile[tileiras] 1.6.0 depends on cuda-toolkit<13.5 and >=13.2; extra == "tileiras"
+    cuda-tile[tileiras] 1.5.0 depends on cuda-toolkit<13.4 and >=13.2; extra == "tileiras"
+    cuda-tile[tileiras] 1.4.0 depends on cuda-toolkit<13.4 and >=13.2; extra == "tileiras"
+
+Additionally, some packages in these conflicts have no matching distributions available for your environment:
+    cuda-toolkit
+
