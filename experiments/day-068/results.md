@@ -133,3 +133,43 @@ Qwen3.5-9B/UI-Venus-2-9BでのSSI(54.7〜75.5の範囲)のような意味のあ�
 | 軽量VLMでの推論のみの概念実証 | 済み(SmolVLM-256M、6ペア、2/6が完全一致) |
 | GPL対象ポリシー(9B級)でのフルCUASense実行・SSI算出 | 未実施(GPUリソース制約。ローカルGPU環境があれば追加検証可能) |
 | GPL-Dataを使ったpreference学習(RL)によるポリシー再学習 | 未実施(GPUリソース制約・時間制約) |
+
+## ローカル検証(人間のPC、2026-12-05)
+
+環境: WSL2 Ubuntu 24.04 / GeForce RTX 5060 Ti 16GB / RAM 30GB。
+
+### L-1. データ件数の再集計
+
+Hugging Faceから `inputs.jsonl` / `pairs.jsonl` / `trajectories.jsonl` を取得し直して再集計した。
+
+```
+pairs.jsonl: Counter({'replaced': 1863, 'lingering': 1045, 'stale': 992, 'absent': 211, 'premature': 37})
+inputs.jsonl: Counter({'screen': 106, 'element': 94}), trajectories 100, distinct steps 191
+trajectories.jsonl: 868 行
+```
+
+PRの記録(データセットカード記載値)と一致。
+
+### L-2. stale反実仮想の例の再確認
+
+`pairs.jsonl` の `20240915222301_bf114c23-1627-4496-be84-0063f4b2bbdc:2:stale` を、`trajectories.jsonl` のstep 1・step 2の説明と並べた。
+差し替えられたのは index 1 の文だけで、step 1の同位置の文("... is not focused and contains the Google search URL.")がそのまま入っている(2節の記述どおり)。
+ただし同じ説明の index 3 の文は元のstep 2のまま残っている:
+
+> "The active tab is titled "RStudio Desktop - Posit" and the address bar reads posit.co/download/rstudio-desktop/."
+
+このため、stale側の説明の中でアドレスバーの内容が「Google search URL」と「posit.co/download/rstudio-desktop/」の2通りに書かれており、文同士が矛盾している。
+差し替えは1文単位で、他の文との整合は取られていない例がある。
+
+### L-3. SmolVLM-256M 概念実証の再実行
+
+CPU版 torch 2.15.0 / transformers 5.26.0 で `poc_screen_sensitivity.py` をそのまま実行(`local/poc_results_local.jsonl`)。
+6ペア・12回答すべてがPRの `samples/poc_results.jsonl` と文字列で完全一致し、identical_text も同じ 2/6 だった(greedy decoding)。1ペアあたり14.8〜15.7秒。
+
+### L-4. 9B級ポリシーでのCUASense(準備のみ、実行は見送り)
+
+- `Qwen/Qwen3.5-9B` の重みは safetensors 合計約19.3GB(Hugging Face API)。公式の量子化版は見つからず、bf16のままでは16GBのGPUに載らない。
+- `pip install vllm==0.25.1`(GPL READMEの検証バージョン)は Python 3.14.7 のvenvでは `ResolutionImpossible` で失敗(`local/vllm-pip-py314.log`、torch 2.11.0 が要求する cuda-toolkit 13.0.2 と cuda-tile[tileiras] の制約が衝突)。
+  Python 3.12 の venv に `uv pip install vllm==0.25.1` では成功し、torch 2.11.0+cu130 が `sm_120` を含み `cuda.is_available() == True`。
+- `cuasense.run` はサーバーに `n=8` の複数回答を要求するため、`n` に対応していないOllamaは使えない。
+- FP8に読み込み時量子化してvLLMで動かす案は論文と同条件にならないため、今回は9B級ポリシーでのCUASense実行・SSI算出は行わなかった。

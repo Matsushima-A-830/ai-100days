@@ -1,87 +1,87 @@
 1
-00:00:00,000 --> 00:00:04,180
+00:00:00,000 --> 00:00:04,049
 Day 68: Grounded Policy Learning teaches computer-use agents
 
 2
-00:00:04,180 --> 00:00:06,339
+00:00:04,049 --> 00:00:06,142
 to actually look at the screen.
 
 3
-00:00:06,789 --> 00:00:11,119
+00:00:06,592 --> 00:00:10,899
 GPL builds counterfactual screenshots from existing logs,
 
 4
-00:00:11,119 --> 00:00:13,094
+00:00:10,899 --> 00:00:12,864
 no extra environment runs,
 
 5
-00:00:13,094 --> 00:00:17,424
+00:00:12,864 --> 00:00:17,172
 then trains agents to prefer the action matching the real
 
 6
-00:00:17,424 --> 00:00:17,956
+00:00:17,172 --> 00:00:17,701
 screen.
 
 7
-00:00:17,956 --> 00:00:20,082
+00:00:17,701 --> 00:00:19,817
 It also introduces CUASense,
 
 8
-00:00:20,082 --> 00:00:22,741
+00:00:19,817 --> 00:00:22,463
 a benchmark for screen sensitivity.
 
 9
-00:00:23,191 --> 00:00:25,909
+00:00:22,913 --> 00:00:25,667
 Each input pairs the same instruction and
 
 10
-00:00:25,909 --> 00:00:28,759
+00:00:25,667 --> 00:00:28,556
 history with two screenshots: the real one,
 
 11
-00:00:28,759 --> 00:00:32,537
+00:00:28,556 --> 00:00:32,386
 and a copy with one text statement or UI element swapped.
 
 12
-00:00:32,987 --> 00:00:36,500
+00:00:32,836 --> 00:00:36,269
 The same policy model samples eight actions for each
 
 13
-00:00:36,500 --> 00:00:38,595
+00:00:36,269 --> 00:00:38,316
 screenshot, at temperature one.
 
 14
-00:00:39,045 --> 00:00:42,649
+00:00:38,766 --> 00:00:42,386
 It compares how often actions agree within one screenshot
 
 15
-00:00:42,649 --> 00:00:46,253
+00:00:42,386 --> 00:00:46,005
 versus across both; zero would mean the model ignored the
 
 16
-00:00:46,253 --> 00:00:47,265
+00:00:46,005 --> 00:00:47,021
 screen entirely.
 
 17
-00:00:47,715 --> 00:00:52,089
-GPL's own 9B policies need a GPU we don't have,
+00:00:47,471 --> 00:00:51,127
+We did not run GPL's own 9B policies here.
 
 18
-00:00:52,089 --> 00:00:57,766
-so we tried a tiny 256 million parameter open VLM on six real
+00:00:51,127 --> 00:00:56,436
+Instead we tried a tiny 256 million parameter open VLM on six
 
 19
-00:00:57,766 --> 00:00:59,163
-CUASense pairs.
+00:00:56,436 --> 00:00:58,177
+real CUASense pairs.
 
 20
-00:00:59,163 --> 00:01:04,561
+00:00:58,177 --> 00:01:03,226
 Two of six gave the exact same one-word answer either way.
 
 21
-00:01:05,011 --> 00:01:09,367
+00:01:03,676 --> 00:01:07,900
 Full write-up in Japanese is linked below, with source and
 
 22
-00:01:09,367 --> 00:01:09,968
+00:01:07,900 --> 00:01:08,482
 license.

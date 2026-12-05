@@ -58,7 +58,7 @@ HF_HOME=$(pwd)/.hf-cache .venv-poc/bin/python poc_screen_sensitivity.py
 回答が完全一致するかどうかを `samples/poc_results.jsonl` に記録する。CPU・256MパラメータでのCPU推論のため
 1ペアあたり約17秒(生成2回分)。
 
-## 実際には行っていないこと(GPUリソース制約、results.md参照)
+## 実際には行っていないこと(results.md参照)
 
 - GPLの対象ポリシー(`Qwen/Qwen3.5-9B`, `inclusionAI/UI-Venus-2-9B`)をvLLMでサーブしてのフル
   CUASenseベンチマーク実行(`python -m cuasense.run` / `cuasense.score`)

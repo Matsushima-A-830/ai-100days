@@ -58,7 +58,7 @@
         "\"Print Screen.\" = \"Print Screen.\"",
         "\"Sort by ratings.\" != \"Center.\""
       ],
-      "narration": "GPL's own 9B policies need a GPU we don't have, so we tried a tiny 256 million parameter open VLM on six real CUASense pairs. Two of six gave the exact same one-word answer either way."
+      "narration": "We did not run GPL's own 9B policies here. Instead we tried a tiny 256 million parameter open VLM on six real CUASense pairs. Two of six gave the exact same one-word answer either way."
     },
     {
       "type": "outro",
