@@ -36,7 +36,10 @@ Thin weight is the brand. Display tiers always render at weight 300.
 Bumping to 400+ removes the brand's editorial air.
 ```
 
-フォントはプロプライエタリな「Sohne」が指定されているが、DESIGN.md自身が「オープンソース代替としてInter(weight 300、letter-spacing -1.4px、font-feature-settings: ss01)を使うこと」と明記していたので、今回もその指示にそのまま従った。
+フォントはプロプライエタリな「Sohne」が指定されているが、DESIGN.md自身が「オープンソース代替としてInter(weight 300、font-feature-settings: ss01)を使うこと」と明記していたので、フォントはその指示に従った。
+ただし字間については、DESIGN.mdの中に2つの値が書かれていた。
+代替フォントを説明する本文では「display sizesではletter-spacing -1.4px」とされている一方、YAMLの`typography.display-md`トークンでは26pxの見出しに`-0.26px`が定義されている。
+今回の見出しは26pxで`display-md`に当たるため、トークン側の`-0.26px`を採用した。
 
 ## 実際に生成した2つのHTML
 

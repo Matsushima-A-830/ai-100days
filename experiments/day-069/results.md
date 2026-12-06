@@ -56,8 +56,13 @@ AIエージェントが読んでUIを生成する上での実質的な情報に�
 `spacing`/`components`が定義され、本文で各トークンの使いどころ・原則(例:「Thin weight is the brand.
 Display tiers always render at weight 300.」)まで言語化されている。フォントは**プロプライエタリな
 Sohne**が指定されているが、DESIGN.md自身が「オープンソース代替としてInter(weight 300、
-`letter-spacing: -1.4px`、`font-feature-settings: ss01`)を使うこと」と明記しており、今回もその指示に
-そのまま従った。
+`font-feature-settings: ss01`)を使うこと」と明記しており、フォントはその指示に従った。
+
+ただし字間(letter-spacing)はDESIGN.md内に2つの値がある。代替フォントの説明(本文301行目・330行目)では
+「display sizesでは`letter-spacing: -1.4px`」とされている一方、YAMLの`typography.display-md`トークンでは
+26pxの見出しに`-0.26px`が定義されている。今回の見出しは26pxで`display-md`に当たるため、トークン側の
+`-0.26px`を採用した(下の`getComputedStyle`実測値`h1LetterSpacing: -0.26px`もこの値)。
+本文の`-1.4px`は使っていない。(ローカル検証時に、記述と実装の食い違いとして指摘を受けて訂正した。)
 
 使用した主なトークン(`stripe-DESIGN.md`より抜粋、実際にそのままコピーした値):
 
