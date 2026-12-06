@@ -2681,3 +2681,48 @@
 - 検証難易度: 低。MIT、GPU・APIキー不要で導入前後の応答比較だけなので6時間以内に収まる。
 - 見栄え: 中。同じ曖昧な指示に対する応答のBefore/After比較は作れるが、本チャレンジは既にmattpocock/skillsやandrej-karpathy-skillsなど「スキル導入のBefore/After」系を複数回扱っており新規性は薄め。採用する場合は差別化した切り口(他のスキル系候補との比較など)が必要。
 - 状態: 未選択
+
+### [2026-12-06] RinDig/icm-architect — 「フォルダ構造をエージェントアーキテクチャにする」Agent Skill(ICM)
+
+- 出典: https://github.com/RinDig/icm-architect (MIT。本日2026-12-06のGitHub Trendingで本日+2,810star、累計約7.1k star)
+- 概要: Claude Code/Codex/Gemini CLI/Cursor等で使えるAgent Skill形式のツール。やりたい作業やアイデアを説明するだけでフォルダ構造そのものをエージェント向けアーキテクチャとして設計する「Build」モードと、既存のフォルダ/リポジトリ/Vaultを渡すと移行マップを提案してから再構成する「Restructure」モードを持つ。arXiv論文"Interpretable Context Methodology: Folder Structure as Agent Architecture"(Van Clief & McDermott, arXiv 2603.16021)がベースで、「記憶を持たないエージェントがファイルだけを見て状況を把握できるか」を測る"walk test"という評価法を定義している。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索した範囲では日本語記事は未検出)
+- 検証難易度: 低。MIT、APIキー・GPU不要。`~/.claude/skills/`にフォルダを置くだけでClaude Code自身から使え、サンプルタスクでスキル導入前後のフォルダ構成・walk testの結果を比較するだけで6時間以内に収まる。
+- 見栄え: 高い。導入前後でAIが作るフォルダ構成の違いをBefore/After比較できる。ただしmattpocock/skills・i-have-adhd等「スキル導入でエージェント挙動が変わる」系を既に複数回扱っているため、"folder structure as agent architecture"というこの候補特有の評価軸(walk test)に絞った差別化が必要。
+- 状態: 未選択
+
+### [2026-12-06] thesysdev/openui — トークン効率を訴求するフレームワーク非依存のGenerative UIフレームワーク
+
+- 出典: https://github.com/thesysdev/openui (MIT。本日2026-12-06のGitHub Trending TypeScriptで本日+1,055star)
+- 概要: LLMにUIをストリーミング出力させるための独自の軽量DSL「OpenUI Lang」を核としたフレームワーク非依存のGenerative UIフレームワーク。コンポーネントライブラリを定義してシステムプロンプトを自動生成し、LLMの出力をReact/Vue/Svelte/Angularで逐次レンダリングする。開発元(Thesys)はjson-render(Vercel)・A2UI(Google)・CopilotKit OpenGenUIと比較し、トークン使用量1x(他は3〜4x)、レイテンシ4.9秒(他は14〜20秒)と主張しているが、いずれも開発元発表の自己ベンチマークである。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(issoh.co.jpに日本語の紹介記事はあるが対象3媒体ではない。なお同記事は「OpenUIという名前で全く異なる3つのプロジェクトが存在する」と注意書きしている)
+- 検証難易度: 低〜中。MIT。ローカルLLM(Ollama等)を使えば追加の有料APIキーは不要。`npx @openuidev/cli@latest create`でサンプルアプリを立て、開発元が主張するトークン数・生成速度を自分の環境で実測し追試できるかが見どころ。
+- 見栄え: 高い。「同じUIをJSON出力方式と比べたときのトークン数・生成速度の違い」を自分で計測して開発元の主張を検証する切り口が作れる。
+- 状態: 未選択
+
+### [2026-12-06] PrismGuard(Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents) — 単純なAllow/Blockではなく構造化リスク信号を返すツール利用エージェント向けランタイム保護(論文)
+
+- 出典: 論文 https://huggingface.co/papers/2612.06137 (Hugging Face Daily Papers 39 upvote、2026-12-06時点上位。Zhejiang大学・iFLYTEK等)
+- 概要: ツール呼び出しエージェント向けランタイム保護フレームワーク「PrismGuard」。単一のAllow/Block判定ではなく構造化されたリスク信号を出力する設計で、State Trackerが確定済み履歴を要約し(ユーザーの目的・制約と、行動進捗・外部観測を別フィールドで保持。未確定のツール引数は要約せずそのまま通す)、Signal Guardが型付き安全性質問を1回のフォワードパスでスコアリングして判定ルールに渡す。AgentDojo/AgentDynでの攻撃成功率をQwen3.6基準でそれぞれ36.58%→8.26%、36.36%→15.19%に下げたと報告している。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索した範囲では未検出)
+- 検証難易度: 高(現時点で実装コードが未公開。論文には「Acceptance後に公開予定」とのみ記載があり、6時間以内の再現検証は不可能)。
+- 見栄え: 高い(「エージェントの安全判定を1個のYes/Noにしない」という切り口は分かりやすいが、コード未公開のため現時点では採用不可。公開されたら改めてbacklogに記録するのが現実的)。
+- 状態: 未選択(コード未公開のため当面保留)
+
+### [2026-12-06] Qwen/Qwen4-35B-A3B — Qwen4世代初のオープンウェイト公開モデル(35B、アクティブ3BのMoE、100万トークンコンテキスト)
+
+- 出典: https://huggingface.co/Qwen/Qwen4-35B-A3B (Apache-2.0。2026-12-04発表、本日Hugging Face Modelsトレンディング1位)
+- 概要: ビジョンエンコーダ付きの35BパラメータMoE言語モデル(トークンごとのアクティブパラメータは約3B)。Gated DeltaNet(線形アテンション)とQwen Sparse Attentionを組み合わせたハイブリッド構成で、ネイティブ1,048,576トークンのコンテキスト長を持つ。チャット・コーディング・長期タスクのエージェント用途向けにポストトレーニングされており、GPQA Diamond 86.9等のベンチマークを報告している。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(book.st-hakky.com・pc.watch.impress.co.jp等のニュース記事はあるが、対象3媒体での検証記事は検索した範囲では未検出)
+- 検証難易度: 中。Apache-2.0でAPIキー不要(ローカル実行の場合。Qwen Cloud APIの無料枠は別途クレジットカード登録が必要との報告あり)。Unsloth量子化版でメモリ24GB前後、Ollama標準版で36〜37GB前後が必要との報告があり、Routine実行環境・ローカルPCのスペック次第では量子化レベルを下げるか、ローカル検証へのエスカレーションが必要になる可能性がある。
+- 見栄え: 高い。「35Bパラメータ・アクティブ3B」のMoE構成を実際にロードし、応答速度・メモリ使用量を計測するデモが作りやすい。ただしメモリ要件次第でローカル検証にエスカレーションする可能性を見込んでおく必要がある。
+- 状態: 未選択
+
+### [2026-12-06] baidu/Unlimited-SVG — 画像を編集可能なSVGコードに変換するDeepSeek-OCRベースのモデル
+
+- 出典: https://huggingface.co/baidu/Unlimited-SVG (MIT。2026-12-01公開。本日2026-12-06時点でHugging Face Models/Spacesの両トレンディングに掲載)
+- 概要: DeepSeek-OCRをベースに構築された、画像を編集可能なSVGコードに変換するモデル(3Bパラメータ、MoEでアクティブ約0.5B)。写真・スクリーンショット・技術図面・CAD風の線画等を入力し、10,000トークンを超える長いSVGもリアルタイムに生成できると主張している。Hugging Face Spacesにブラウザから試せるデモも公開されている。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(comfyui-wiki.comに日本語の紹介記事はあるが対象3媒体ではない。中国語・英語の紹介記事はあるが、性能面の主張は開発元発表のみで独立検証は無いと複数の記事が指摘している)
+- 検証難易度: 低。MIT。Hugging Face Spacesのデモを使えば自前のGPUなしでも検証できる(ローカルでtransformersから動かす場合はNVIDIA GPU/BF16対応が必要)。写真・図表・スクリーンショット等複数の画像種別で試し、SVGとしての編集可能性・忠実度を確認するだけなので6時間以内に収まる。
+- 見栄え: 高い。「ラスター画像→編集可能なベクター」のBefore/After比較が直感的で、「開発元発表のみで独立検証が無い」という既存記事の指摘を自分の検証で埋める切り口にもなる。
+- 状態: 未選択
