@@ -2643,7 +2643,7 @@
 - 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索した範囲では未検出。remio.aiに日本語の紹介ページはあるが対象3媒体の記事ではなく、英語・中国語・韓国語の紹介記事は複数ある)
 - 検証難易度: 低。MIT、GPU・APIキー不要でClaude Code自身(本リポジトリのRoutine含む)だけで検証できる。DESIGN.mdを渡した場合と渡さない場合で同じUI生成プロンプトを試すだけなので6時間以内に十分収まる。
 - 見栄え: 高い。「DESIGN.md無し」vs「DESIGN.md有り」でClaude Codeに同じコンポーネントを作らせたときの見た目のBefore/After screenshotがシェアカード向けに作りやすい。
-- 状態: 未選択
+- 状態: 採用済み(day-069。today.md更新用PR #237参照。同じUI生成プロンプトをDESIGN.md無し/有りの2条件で試すBefore/After比較として検証予定)
 
 ### [2026-12-05] AgriciDaniel/claude-obsidian — Obsidian用「自己組織化する第二の脳」、Claude Codeプラグイン+Agent Skills
 
