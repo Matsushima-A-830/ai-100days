@@ -1,0 +1,91 @@
+1
+00:00:00,000 --> 00:00:02,080
+Day 69: awesome-design-md,
+
+2
+00:00:02,080 --> 00:00:05,680
+plain-text design specs for AI coding agents,
+
+3
+00:00:05,680 --> 00:00:08,081
+tested on a real login screen.
+
+4
+00:00:08,531 --> 00:00:13,224
+Awesome design dot M D ships a DESIGN.md file for each of 134
+
+5
+00:00:13,224 --> 00:00:16,071
+brands: colors, typography, radii and
+
+6
+00:00:16,071 --> 00:00:19,072
+components an AI coding agent can read.
+
+7
+00:00:19,522 --> 00:00:23,605
+The same prompt, build a login screen, was sent twice:
+
+8
+00:00:23,605 --> 00:00:25,420
+once with nothing extra,
+
+9
+00:00:25,420 --> 00:00:28,822
+once with the stripe DESIGN.md file attached.
+
+10
+00:00:29,272 --> 00:00:31,895
+The coding agent, Claude Code itself,
+
+11
+00:00:31,895 --> 00:00:34,306
+wrote one HTML page per condition,
+
+12
+00:00:34,306 --> 00:00:37,921
+following the DESIGN.md tokens only in condition B.
+
+13
+00:00:38,371 --> 00:00:41,550
+Both pages were screenshotted with Playwright,
+
+14
+00:00:41,550 --> 00:00:43,554
+then every button, radius and
+
+15
+00:00:43,554 --> 00:00:47,010
+font value was read back with getComputedStyle and
+
+16
+00:00:47,010 --> 00:00:48,530
+the Font Face Set API.
+
+17
+00:00:48,980 --> 00:00:52,578
+Without the file, the button was an 8 pixel radius blue
+
+18
+00:00:52,578 --> 00:00:53,232
+rectangle.
+
+19
+00:00:53,232 --> 00:00:56,960
+With it, it became a pill-shaped button in Stripe's exact
+
+20
+00:00:56,960 --> 00:01:00,623
+indigo, matching all 7 checked DESIGN.md tokens exactly,
+
+21
+00:01:00,623 --> 00:01:02,192
+down to the font itself.
+
+22
+00:01:02,642 --> 00:01:05,722
+Full write-up on Zenn, in Japanese.
+
+23
+00:01:05,722 --> 00:01:08,714
+Source linked below, MIT licensed.

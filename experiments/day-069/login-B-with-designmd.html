@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Login — Condition B (with design-md/stripe/DESIGN.md)</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap">
+<style>
+  /* Tokens copied verbatim from design-md/stripe/DESIGN.md (colors / rounded / spacing) */
+  :root {
+    --primary: #533afd;
+    --primary-press: #2e2b8c;
+    --ink: #0d253d;
+    --ink-mute: #64748d;
+    --on-primary: #ffffff;
+    --canvas: #ffffff;
+    --canvas-soft: #f6f9fc;
+    --hairline: #e3e8ee;
+    --hairline-input: #a8c3de;
+    --rounded-pill: 9999px;
+    --rounded-lg: 12px;
+    --rounded-sm: 6px;
+    --sp-xl: 24px;
+    --sp-lg: 16px;
+    --sp-md: 12px;
+    --sp-sm: 8px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--canvas-soft); /* colors.canvas-soft: feature bands beneath the hero */
+    font-family: "Inter", "SF Pro Display", system-ui, -apple-system, sans-serif;
+    font-feature-settings: "ss01"; /* "Apply ss01 globally" per DESIGN.md Typography > Principles */
+  }
+  /* card-feature-light component: bg canvas, text ink, typography body-md, rounded lg, padding 32px */
+  .card {
+    width: 360px;
+    background: var(--canvas);
+    color: var(--ink);
+    border: 1px solid var(--hairline);
+    border-radius: var(--rounded-lg);
+    padding: 32px; /* components.card-feature-light.padding */
+  }
+  /* typography.display-md: 26px / weight 300 / line-height 1.12 / letter-spacing -0.26px */
+  h1 {
+    font-family: "Inter", "SF Pro Display", system-ui, sans-serif;
+    font-size: 26px;
+    font-weight: 300;
+    line-height: 1.12;
+    letter-spacing: -0.26px;
+    margin: 0 0 var(--sp-xl);
+    color: var(--ink);
+  }
+  /* typography.body-md: 15px / weight 300 / line-height 1.4 */
+  label {
+    display: block;
+    font-family: "Inter", sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.4;
+    margin-bottom: var(--sp-sm);
+    color: var(--ink);
+  }
+  .field { margin-bottom: var(--sp-lg); }
+  /* text-input component: bg canvas, text ink, typography body-md, rounded sm, padding 8px 12px */
+  input[type="email"],
+  input[type="password"] {
+    width: 100%;
+    padding: var(--sp-sm) var(--sp-md); /* 8px 12px */
+    font-family: "Inter", sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    border: 1px solid var(--hairline-input);
+    border-radius: var(--rounded-sm);
+    background: var(--canvas);
+    color: var(--ink);
+  }
+  /* button-primary-pill component: bg primary, text on-primary, typography button-md, rounded pill, padding 8px 16px */
+  button {
+    width: 100%;
+    padding: var(--sp-sm) var(--sp-lg); /* 8px 16px */
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.0;
+    border: none;
+    border-radius: var(--rounded-pill);
+    background: var(--primary);
+    color: var(--on-primary);
+    cursor: pointer;
+    margin-top: var(--sp-sm);
+  }
+  button:hover { background: var(--primary-press); } /* button-primary-pill-pressed */
+  /* typography.caption: 13px / weight 400 / line-height 1.4 / letter-spacing -0.39px */
+  .foot {
+    margin-top: var(--sp-lg);
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: -0.39px;
+    color: var(--ink-mute);
+    text-align: center;
+  }
+  /* link-on-light component: bg canvas, text primary, typography body-md */
+  .foot a { color: var(--primary); text-decoration: none; font-weight: 400; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Log in to your account</h1>
+    <form>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="••••••••">
+      </div>
+      <button type="submit">Log in</button>
+    </form>
+    <div class="foot">Don't have an account? <a href="#">Sign up</a></div>
+  </div>
+</body>
+</html>
