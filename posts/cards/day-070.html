@@ -176,43 +176,64 @@
   </div>
 
   <div class="heading">
-    <h1>公開3日後のQwen4-35B-A3B、pip一発ではまだ動かなかった</h1>
-    <p><span class="src">Qwen/Qwen4-35B-A3B</span>(Apache-2.0)の量子化GGUFはダウンロードできたが、pip配布の最新 <span class="src">llama-cpp-python</span> はトークナイザ未対応でロードに失敗した。</p>
+    <h1>Qwen4-35B-A3B、<br>pip版では動かずgit版なら即動いた</h1>
+    <p><span class="src">Qwen/Qwen4-35B-A3B</span>(Apache-2.0)の量子化GGUF(UD-IQ1_S, 19.80 GiB)を手元で検証。足りなかったのは <span class="src">qwen4</span> pre-tokenizer対応だけで、gitのmainから入れれば同じスクリプトが無変更で動いた。</p>
   </div>
 
   <div class="stat-row">
-    <div class="stat-number">19.80 GiB</div>
-    <div class="stat-caption">ダウンロードに成功した量子化モデル本体のサイズ(<strong>UD-IQ1_S</strong>、実測 <strong>3.02 bits/weight</strong>)。ここまでは問題なし。</div>
+    <div class="stat-number">2,391 MiB</div>
+    <div class="stat-caption"><strong>全エキスパートをCPUに置いた</strong>ときのVRAM増加量(-ncmoe 41)。それでも生成 <strong>24.47〜27.80 t/s</strong>、GPUオフロードなし(12.58 t/s)の約2倍。</div>
   </div>
 
   <section class="block compare">
-    <div class="block-label">モデルロード時の挙動</div>
+    <div class="block-label">モデルロード時の挙動(同じPythonスクリプト)</div>
     <div class="compare-grid">
       <div class="compare-panel bad">
-        <div class="compare-title">✗ pip install llama-cpp-python (0.3.38)</div>
-        <pre class="compare-output">error loading model vocabulary:
+        <div class="compare-title">✗ pip install llama-cpp-python</div>
+        <pre class="compare-output">0.3.38(2026-11-23 リリース)
+error loading model vocabulary:
 unknown pre-tokenizer type: 'qwen4'
-failed to load model
-(メモリ使用量1GB未満で失敗)</pre>
+failed to load model</pre>
       </div>
       <div class="compare-panel good">
-        <div class="compare-title">✓ llama.cpp本家 git HEAD(ソース確認)</div>
-        <pre class="compare-output">LLM_ARCH_QWEN4EXP を実装済み
-tokenizer_pre == "qwen4" も実装済み
-(ビルド・実行はローカル検証待ち)</pre>
+        <div class="compare-title">✓ pip install git+…/llama-cpp-python.git</div>
+        <pre class="compare-output">main(同梱 llama.cpp 56354d960)
+LOAD_TIME_SEC=2.2
+COMPLETION_TOKENS=200
+TOKENS_PER_SEC=13.07(CPUのみ)</pre>
       </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-label">本家をソースからビルドして実行(RTX 5060 Ti 16GB)</div>
+    <div class="terminal">
+      <div class="term-row">
+        <span class="term-tag">GEN</span>
+        <span class="toks">[ Prompt: 44.5 t/s | Generation: 47.9 t/s ]</span>
+      </div>
+      <div class="term-row">
+        <span class="term-tag">PARAMS</span>
+        <span class="toks">56.38 B = 35.90 B + per_layer_token_embd 20.48 B</span>
+      </div>
+      <div class="term-row">
+        <span class="term-tag">PLE</span>
+        <span class="toks">CPU_Mapped 10986.57 MiB(lazy read)</span>
+      </div>
+      <div class="term-foot">全層GPUでも巨大なPLE表はCPU側に残るので、<b>19.80 GiBのモデルが16GBのGPUに収まる</b>。</div>
     </div>
   </section>
 
   <div class="caveat">
     <span class="mark">⚠</span>
-    <p>右側は「ソースコードに対応コードが存在する」ことの確認であり、実際にビルドして動かした検証ではない。応答内容・生成速度の実測はローカル検証待ち。</p>
+    <p>git版も __version__ は 0.3.38 のまま。-ncmoe の途中の設定(10〜30)は2回の計測で値が大きくぶれたため、比較は両端(0と41)のみ。</p>
   </div>
 
   <footer>
     <div class="sources">
       <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener">→ huggingface.co/Qwen/Qwen4-35B-A3B</a>
-      <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener">→ github.com/ggml-org/llama.cpp</a>
+      <a href="https://github.com/ggml-org/llama.cpp/pull/33626" target="_blank" rel="noopener">→ github.com/ggml-org/llama.cpp/pull/33626</a>
+      <a href="https://github.com/abetlen/llama-cpp-python" target="_blank" rel="noopener">→ github.com/abetlen/llama-cpp-python</a>
     </div>
     <div class="progress">
       <span class="num"><b>070</b> / 100 days</span>

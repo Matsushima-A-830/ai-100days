@@ -1,75 +1,63 @@
 1
-00:00:00,000 --> 00:00:05,950
+00:00:00,000 --> 00:00:05,530
 Day 70: Qwen4-35B-A3B, the first open-weight model of the
 
 2
-00:00:05,950 --> 00:00:11,169
-Qwen4 generation, tried just 3 days after release.
+00:00:05,530 --> 00:00:11,447
+Qwen4 generation, run on a local PC three days after release.
 
 3
-00:00:11,619 --> 00:00:16,594
-Qwen4-35B-A3B is a 35 billion parameter MoE model where only a
+00:00:11,897 --> 00:00:14,230
+It is a mixture of experts model:
 
 4
-00:00:16,594 --> 00:00:19,402
-small fraction activates per token,
+00:00:14,230 --> 00:00:16,420
+35 billion parameters in total,
 
 5
-00:00:19,402 --> 00:00:24,136
-built on a hybrid attention design with a native context of
+00:00:16,420 --> 00:00:20,024
+but only about 3 billion are active for each token.
 
 6
-00:00:24,136 --> 00:00:26,062
-over one million tokens.
+00:00:20,474 --> 00:00:24,567
+The latest pip release of llama-cpp-python fails to load it.
 
 7
-00:00:26,512 --> 00:00:30,026
-We downloaded the smallest full quantized GGUF,
+00:00:24,567 --> 00:00:27,568
+Only the new qwen4 pre-tokenizer is missing.
 
 8
-00:00:30,026 --> 00:00:32,793
-about 19.8 gibibytes, with no issues.
+00:00:28,018 --> 00:00:32,609
+Installing llama-cpp-python from GitHub main instead runs the
 
 9
-00:00:33,243 --> 00:00:36,396
-Loading it through the standard pip package failed
+00:00:32,609 --> 00:00:34,264
+same script unchanged.
 
 10
-00:00:36,396 --> 00:00:39,172
-immediately: an unknown pre-tokenizer error,
+00:00:34,714 --> 00:00:39,125
+A huge 20 billion parameter lookup table stays in CPU memory,
 
 11
-00:00:39,172 --> 00:00:41,253
-using under 1 gigabyte of memory.
+00:00:39,125 --> 00:00:42,307
+and the experts can be moved to the CPU too.
 
 12
-00:00:41,703 --> 00:00:45,380
-Checking llama.cpp's own source on GitHub showed the new
+00:00:42,757 --> 00:00:47,492
+Fully on the GPU it generated 47.9 tokens per second.
 
 13
-00:00:45,380 --> 00:00:48,137
-architecture is already implemented there,
+00:00:47,492 --> 00:00:50,082
+With every expert on the CPU,
 
 14
-00:00:48,137 --> 00:00:50,829
-just not yet in the released pip package.
+00:00:50,082 --> 00:00:55,264
+it used only about 2.3 gibibytes of extra video memory and
 
 15
-00:00:51,279 --> 00:00:53,223
-The model downloaded cleanly,
+00:00:55,264 --> 00:00:58,837
+still ran at 24 to 28 tokens per second.
 
 16
-00:00:53,223 --> 00:00:55,635
-but the most standard way to run it,
-
-17
-00:00:55,635 --> 00:00:57,579
-pip install llama-cpp-python,
-
-18
-00:00:57,579 --> 00:01:01,600
-could not yet load a model released only three days earlier.
-
-19
-00:01:02,050 --> 00:01:06,474
+00:00:59,287 --> 00:01:03,815
 Full writeup and sources in the day 70 Zenn article on GitHub.

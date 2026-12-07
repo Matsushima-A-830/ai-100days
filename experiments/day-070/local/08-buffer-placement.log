@@ -1,0 +1,23 @@
+lc-41.log:0.00.858.421 I add: tensor per_layer_token_embd.weight (size = 10986 MiB) lazy read enabled
+lc-41.log:0.01.700.071 I load_tensors: offloaded 42/42 layers to GPU
+lc-41.log:0.01.700.075 I load_tensors:   CPU_Mapped model buffer size =  7056.00 MiB
+lc-41.log:0.01.700.076 I load_tensors:   CPU_Mapped model buffer size =   272.81 MiB
+lc-41.log:0.01.700.077 I load_tensors:        CUDA0 model buffer size =  1496.77 MiB
+lc-41.log:0.01.700.077 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+lc-41.log:0.01.894.807 I llama_context:  CUDA_Host  output buffer size =     0.95 MiB
+lc-41.log:0.01.897.489 I llama_kv_cache:      CUDA0 KV buffer size =    80.00 MiB
+lc-41.log:0.01.899.727 I llama_memory_recurrent:      CUDA0 RS buffer size =    63.09 MiB
+lc-41.log:0.01.900.712 I llama_kv_cache:      CUDA0 KV buffer size =    20.00 MiB
+lc-41.log:0.01.942.750 I sched_reserve:      CUDA0 compute buffer size =   519.66 MiB
+lc-41.log:0.01.942.778 I sched_reserve:  CUDA_Host compute buffer size =    21.19 MiB
+lc-0.log:0.00.844.208 I add: tensor per_layer_token_embd.weight (size = 10986 MiB) lazy read enabled
+lc-0.log:0.01.741.529 I load_tensors: offloaded 42/42 layers to GPU
+lc-0.log:0.01.741.534 I load_tensors:   CPU_Mapped model buffer size =   272.81 MiB
+lc-0.log:0.01.741.535 I load_tensors:        CUDA0 model buffer size =  8552.77 MiB
+lc-0.log:0.01.741.536 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+lc-0.log:0.02.892.333 I llama_context:  CUDA_Host  output buffer size =     0.95 MiB
+lc-0.log:0.02.895.384 I llama_kv_cache:      CUDA0 KV buffer size =    80.00 MiB
+lc-0.log:0.02.897.449 I llama_memory_recurrent:      CUDA0 RS buffer size =    63.09 MiB
+lc-0.log:0.02.898.295 I llama_kv_cache:      CUDA0 KV buffer size =    20.00 MiB
+lc-0.log:0.02.933.156 I sched_reserve:      CUDA0 compute buffer size =   512.81 MiB
+lc-0.log:0.02.933.182 I sched_reserve:  CUDA_Host compute buffer size =    21.19 MiB
