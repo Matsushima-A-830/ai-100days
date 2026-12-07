@@ -1,0 +1,162 @@
+{
+  "day": 70,
+  "project": "Qwen4-35B-A3B",
+  "slug": "qwen4-35b-a3b",
+  "tagline": "Qwen's first open-weight MoE model of the Qwen4 generation, run locally 3 days after release",
+  "source_url": "huggingface.co/Qwen/Qwen4-35B-A3B",
+  "license": "Apache-2.0",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 70: Qwen4-35B-A3B, the first open-weight model of the Qwen4 generation, run on a local PC three days after release."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "35B total params, about 3B active per token",
+        "256 experts, 8 used per token",
+        "Native 1,048,576 token context"
+      ],
+      "narration": "It is a mixture of experts model: 35 billion parameters in total, but only about 3 billion are active for each token."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {
+          "id": "gguf",
+          "label": "Quantized GGUF",
+          "sub": "unsloth UD-IQ1_S, 19.80 GiB",
+          "pos": [
+            0,
+            0
+          ],
+          "span": 2
+        },
+        {
+          "id": "pip",
+          "label": "pip release",
+          "sub": "llama-cpp-python 0.3.38",
+          "pos": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "git",
+          "label": "git main",
+          "sub": "pip install git+...",
+          "pos": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "fail",
+          "label": "Load fails",
+          "sub": "unknown pre-tokenizer 'qwen4'",
+          "pos": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "ok",
+          "label": "Runs",
+          "sub": "same script, unchanged",
+          "pos": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "ple",
+          "label": "PLE table",
+          "sub": "20.48B params, CPU mmap",
+          "pos": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "moe",
+          "label": "Experts",
+          "sub": "--n-cpu-moe 41",
+          "pos": [
+            1,
+            3
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "from": "gguf",
+          "to": "pip",
+          "label": "load"
+        },
+        {
+          "from": "gguf",
+          "to": "git",
+          "label": "load"
+        },
+        {
+          "from": "pip",
+          "to": "fail"
+        },
+        {
+          "from": "git",
+          "to": "ok"
+        },
+        {
+          "from": "ok",
+          "to": "ple"
+        },
+        {
+          "from": "ok",
+          "to": "moe"
+        }
+      ],
+      "steps": [
+        {
+          "focus": [
+            "gguf",
+            "pip",
+            "fail"
+          ],
+          "narration": "The latest pip release of llama-cpp-python fails to load it. Only the new qwen4 pre-tokenizer is missing."
+        },
+        {
+          "focus": [
+            "git",
+            "ok"
+          ],
+          "narration": "Installing llama-cpp-python from GitHub main instead runs the same script unchanged."
+        },
+        {
+          "focus": [
+            "ple",
+            "moe"
+          ],
+          "narration": "A huge 20 billion parameter lookup table stays in CPU memory, and the experts can be moved to the CPU too."
+        }
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "2.3 GiB",
+      "caption": "Extra VRAM (2,391 MiB) with all experts on the CPU, still 24.47 to 27.80 tokens/sec.",
+      "lines": [
+        "ALL GPU   47.9 t/s (RTX 5060 Ti)",
+        "CPU MoE   24.47-27.80 t/s",
+        "NO GPU    12.58 t/s"
+      ],
+      "narration": "Fully on the GPU it generated 47.9 tokens per second. With every expert on the CPU, it used only about 2.3 gibibytes of extra video memory and still ran at 24 to 28 tokens per second."
+    },
+    {
+      "type": "outro",
+      "narration": "Full writeup and sources in the day 70 Zenn article on GitHub."
+    }
+  ]
+}

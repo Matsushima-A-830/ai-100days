@@ -1,0 +1,63 @@
+1
+00:00:00,000 --> 00:00:05,530
+Day 70: Qwen4-35B-A3B, the first open-weight model of the
+
+2
+00:00:05,530 --> 00:00:11,447
+Qwen4 generation, run on a local PC three days after release.
+
+3
+00:00:11,897 --> 00:00:14,230
+It is a mixture of experts model:
+
+4
+00:00:14,230 --> 00:00:16,420
+35 billion parameters in total,
+
+5
+00:00:16,420 --> 00:00:20,024
+but only about 3 billion are active for each token.
+
+6
+00:00:20,474 --> 00:00:24,567
+The latest pip release of llama-cpp-python fails to load it.
+
+7
+00:00:24,567 --> 00:00:27,568
+Only the new qwen4 pre-tokenizer is missing.
+
+8
+00:00:28,018 --> 00:00:32,609
+Installing llama-cpp-python from GitHub main instead runs the
+
+9
+00:00:32,609 --> 00:00:34,264
+same script unchanged.
+
+10
+00:00:34,714 --> 00:00:39,125
+A huge 20 billion parameter lookup table stays in CPU memory,
+
+11
+00:00:39,125 --> 00:00:42,307
+and the experts can be moved to the CPU too.
+
+12
+00:00:42,757 --> 00:00:47,492
+Fully on the GPU it generated 47.9 tokens per second.
+
+13
+00:00:47,492 --> 00:00:50,082
+With every expert on the CPU,
+
+14
+00:00:50,082 --> 00:00:55,264
+it used only about 2.3 gibibytes of extra video memory and
+
+15
+00:00:55,264 --> 00:00:58,837
+still ran at 24 to 28 tokens per second.
+
+16
+00:00:59,287 --> 00:01:03,815
+Full writeup and sources in the day 70 Zenn article on GitHub.

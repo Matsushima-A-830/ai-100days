@@ -1,0 +1,44 @@
+Loading model... |-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/- 
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+build      : b13063-8387d233a
+model      : ./model/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf
+ftype      : IQ1_S - 1.5625 bpw
+modalities : text
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+> Write a Python function that checks whether a given integer is prime, and explain how it works in two sentences.
+[Start thinking]
+The user wants a Python function to check primality, plus a two-sentence explanation. Let me write a clean, efficient implementation and keep the explanation to exactly two sentences.
+I'll write a trial division function with the 6k±1 optimization, or a simple sqrt loop. Let me do a reasonably efficient one.
+```python
+def is_prime(n):
+    if n < 2:
+        return False
+    if n < 4:
+        return True
+    if n % 2 == 0:
+        return False
+    if n % 3 == 0:
+        return False
+    i = 5
+    while i * i <= n:
+        if n % i == 0 or n % (i + 2) == 0:
+            return False
+        i += 6
+    return True
+```
+Then two sentences explaining: it handles small cases and even/3 multiples directly, then
+[ Prompt: 26.5 t/s | Generation: 4.8 t/s ]
+Exiting...
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:45.57
+	Maximum resident set size (kbytes): 11102464
