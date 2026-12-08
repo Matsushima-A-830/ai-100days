@@ -1,0 +1,2 @@
+2026-12-08T11:03:53.862244Z  WARN seismic_cuda::open: CUDA usable memory query fell back to cuMemGetInfo ordinal=0 reason=NVML does not report process 1760829's memory; falling back to cuMemGetInfo free bytes
+magnitude-engine: llama features outside the admitted set: a head tied to the embedding

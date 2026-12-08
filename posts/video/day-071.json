@@ -1,0 +1,145 @@
+{
+  "day": 71,
+  "project": "Magnitude",
+  "slug": "magnitude",
+  "tagline": "Rust inference engine that tunes its own kernels for your exact chip",
+  "source_url": "github.com/magnitudedev/magnitude",
+  "license": "Apache-2.0",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 71: Magnitude, a Rust inference engine claiming up to twice llama.cpp's speed, compared on the same CPU and the same requests."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "Serves one GGUF model behind an OpenAI-compatible API",
+        "Benchmarks and tunes its own kernels for your exact chip",
+        "Spreads weights across GPU, RAM and SSD when they don't all fit"
+      ],
+      "narration": "Magnitude serves a GGUF model through an OpenAI-compatible API, tunes kernels for your exact chip, and can spread weights across GPU, RAM and SSD."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Client",
+          "sub": "curl /v1/chat/completions",
+          "pos": [
+            0,
+            0
+          ],
+          "span": 2
+        },
+        {
+          "id": "engine",
+          "label": "magnitude-engine",
+          "sub": "Rust server, one GGUF model",
+          "pos": [
+            0,
+            1
+          ],
+          "span": 2
+        },
+        {
+          "id": "tuner",
+          "label": "Kernel tuner",
+          "sub": "benchmarks CPU on first load",
+          "pos": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "weights",
+          "label": "Weight tiers",
+          "sub": "GPU VRAM / RAM / SSD",
+          "pos": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "decode",
+          "label": "Decode loop",
+          "sub": "tested: CPU only, 4 pinned cores",
+          "pos": [
+            0,
+            3
+          ],
+          "span": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "engine",
+          "label": "prompt"
+        },
+        {
+          "from": "engine",
+          "to": "tuner",
+          "label": "first load"
+        },
+        {
+          "from": "engine",
+          "to": "weights",
+          "label": "places"
+        },
+        {
+          "from": "tuner",
+          "to": "decode",
+          "label": "tuned kernels"
+        },
+        {
+          "from": "weights",
+          "to": "decode",
+          "label": "feeds"
+        }
+      ],
+      "steps": [
+        {
+          "focus": [
+            "client",
+            "engine"
+          ],
+          "narration": "A client sends a chat request to magnitude-engine, the same low-level server we ran directly from the command line."
+        },
+        {
+          "focus": [
+            "engine",
+            "tuner",
+            "weights"
+          ],
+          "narration": "On first load it benchmarks kernels on your exact chip. That took 109 seconds for us, and only 8.6 seconds once the tuning was cached."
+        },
+        {
+          "focus": [
+            "weights",
+            "decode"
+          ],
+          "narration": "Both engines were pinned to the same 4 CPU cores and got identical requests."
+        }
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "1.26×",
+      "caption": "Magnitude vs llama.cpp on prompt processing. Generation went the other way: 0.88×.",
+      "lines": [
+        "prompt      54.99 vs 43.51 t/s",
+        "generation   8.12 vs  9.21 t/s",
+        "same 4 cores, same requests"
+      ],
+      "narration": "Llama.cpp generated tokens about 13 percent faster, while Magnitude processed prompts about 26 percent faster. Comparing benchmark tool numbers with API timings had suggested a much bigger win for Magnitude."
+    },
+    {
+      "type": "outro",
+      "narration": "Full write-up in Japanese on Zenn, failed models included. Source and license linked below."
+    }
+  ]
+}

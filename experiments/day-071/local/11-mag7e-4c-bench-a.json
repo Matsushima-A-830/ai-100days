@@ -1,0 +1,40 @@
+{
+ "gen": [
+  {
+   "prompt_n": 33,
+   "cache_n": 0,
+   "predicted_n": 128,
+   "predicted_per_second": 7.994917622557662
+  },
+  {
+   "prompt_n": 33,
+   "cache_n": 0,
+   "predicted_n": 128,
+   "predicted_per_second": 8.05814816056249
+  },
+  {
+   "prompt_n": 33,
+   "cache_n": 0,
+   "predicted_n": 128,
+   "predicted_per_second": 8.06759867354715
+  }
+ ],
+ "prompt": [
+  {
+   "prompt_n": 1112,
+   "cache_n": 0,
+   "prompt_per_second": 56.14405055116038
+  },
+  {
+   "prompt_n": 1107,
+   "cache_n": 0,
+   "prompt_per_second": 56.00481079321289
+  },
+  {
+   "prompt_n": 1111,
+   "cache_n": 0,
+   "prompt_per_second": 55.75077360518638
+  }
+ ],
+ "sample_text": "Here is a short Python function that checks whether a given integer is prime:\n```\ndef is_prime(n):\n    if n <= 1:\n        return False\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n```\nThis function works by checking if the input integer `n` is less than or equal to 1 (in which case it's not prime), and then iterating from 2 to the square root of `n` (inclusive) to see if `n` is divisible by any"
+}

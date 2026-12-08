@@ -1,0 +1,79 @@
+1
+00:00:00,000 --> 00:00:04,787
+Day 71: Magnitude, a Rust inference engine claiming up to
+
+2
+00:00:04,787 --> 00:00:09,239
+twice llama.cpp's speed, compared on the same CPU and
+
+3
+00:00:09,239 --> 00:00:10,751
+the same requests.
+
+4
+00:00:11,201 --> 00:00:15,676
+Magnitude serves a GGUF model through an OpenAI-compatible
+
+5
+00:00:15,676 --> 00:00:18,685
+API, tunes kernels for your exact chip,
+
+6
+00:00:18,685 --> 00:00:22,312
+and can spread weights across GPU, RAM and SSD.
+
+7
+00:00:22,762 --> 00:00:26,034
+A client sends a chat request to magnitude-engine,
+
+8
+00:00:26,034 --> 00:00:29,830
+the same low-level server we ran directly from the command
+
+9
+00:00:29,830 --> 00:00:30,157
+line.
+
+10
+00:00:30,607 --> 00:00:34,666
+On first load it benchmarks kernels on your exact chip.
+
+11
+00:00:34,666 --> 00:00:36,806
+That took 109 seconds for us,
+
+12
+00:00:36,806 --> 00:00:40,348
+and only 8.6 seconds once the tuning was cached.
+
+13
+00:00:40,798 --> 00:00:44,380
+Both engines were pinned to the same 4 CPU cores and
+
+14
+00:00:44,380 --> 00:00:45,964
+got identical requests.
+
+15
+00:00:46,414 --> 00:00:49,926
+Llama.cpp generated tokens about 13 percent faster,
+
+16
+00:00:49,926 --> 00:00:53,920
+while Magnitude processed prompts about 26 percent faster.
+
+17
+00:00:53,920 --> 00:00:57,570
+Comparing benchmark tool numbers with API timings had
+
+18
+00:00:57,570 --> 00:01:00,462
+suggested a much bigger win for Magnitude.
+
+19
+00:01:00,912 --> 00:01:05,042
+Full write-up in Japanese on Zenn, failed models included.
+
+20
+00:01:05,042 --> 00:01:07,321
+Source and license linked below.

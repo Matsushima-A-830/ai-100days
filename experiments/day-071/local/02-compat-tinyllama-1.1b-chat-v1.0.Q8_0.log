@@ -1,0 +1,2 @@
+2026-12-08T11:03:58.193512Z  WARN seismic_cuda::open: CUDA usable memory query fell back to cuMemGetInfo ordinal=0 reason=NVML lists no process 1760890 on a device it holds a context on: its PID namespace is not NVML's; falling back to cuMemGetInfo free bytes
+magnitude-engine: unsupported GGUF tokenizer: tokenizer model "llama", pre-tokenizer None
