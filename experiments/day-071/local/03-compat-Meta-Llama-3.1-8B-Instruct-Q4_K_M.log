@@ -1,0 +1,2 @@
+2026-12-08T11:03:58.604914Z  WARN seismic_cuda::open: CUDA usable memory query fell back to cuMemGetInfo ordinal=0 reason=NVML lists no process 1760905 on a device it holds a context on: its PID namespace is not NVML's; falling back to cuMemGetInfo free bytes
+magnitude-engine: llama artifact contains unbound weight roles ["rope_freqs.weight"]

@@ -1,16 +1,18 @@
 ---
-title: "ローカル推論エンジンmagnitudeをCPUだけでllama.cppと実測比較した"
+title: "magnitudeとllama.cppをCPU4コア・同一条件で比較。生成はllama.cpp、プロンプト処理はmagnitudeが速い"
 emoji: "🦾"
 type: "tech"
 topics: ["ai", "llm", "rust", "benchmark", "cpu"]
 published: false
 ---
 
-GitHub Trendingで急伸していたRust製のローカル推論エンジン[magnitude](https://github.com/magnitudedev/magnitude)(Apache-2.0)を実際にビルドして動かし、llama.cppと生成速度を比較した。
+GitHub Trendingで急伸していたRust製のローカル推論エンジン[magnitude](https://github.com/magnitudedev/magnitude)(Apache-2.0)をソースからビルドして動かし、llama.cppとCPUだけで速度を比べた。
 
-結論を先に書くと、同じGGUFモデル・同じCPUで比較した場合、生成速度でllama.cpp比約1.47倍、プロンプト処理速度で約2.9倍、magnitudeの方が速かった。
+結論を先に書く。
 
-ただしそこに至るまでに、3つの異なるモデルが次々とロードエラーで弾かれるという経験をした。
+- 同じCPU(4コア固定)・同じモデル・同じHTTPリクエストで比べると、生成速度はllama.cppが速く(9.21 vs 8.12 tokens/sec)、プロンプト処理速度はmagnitudeが速かった(54.99 vs 43.51 tokens/sec)。
+- 計測方法をそろえずに比べると、「magnitudeが生成で+47%、プロンプト処理で2.9倍」という全く違う結論が出ていた。
+- Llama系モデルのうち3つは、それぞれ別の理由でmagnitudeにロードを拒否された。
 
 ## magnitudeとは
 
@@ -24,42 +26,55 @@ Apple Silicon・NVIDIA・AMD・Intel GPUに加えCPUのみでも動作すると�
 
 ## ライセンスを確認した
 
-採用前のbacklogには、GitHub issue #270で「推論系クレートの一部がUNLICENSED表記」という指摘があったとメモされていた。
+採用前のメモには、GitHub issue #270で「推論系クレートがUNLICENSED表記」という指摘があったと書いていた。
 
-筆者のGitHub APIアクセスは本チャレンジのリポジトリに限定されており、issue本文自体は確認できなかった。
+issueを確認すると、`inference/Cargo.toml`の`[workspace.package]`が`license = "UNLICENSED"`になっていて71クレートがそれを継承している、という報告だった。
 
-そこで代わりに、クローンしたソースの全`Cargo.toml`を自分の手で確認した。
+メンテナが「Yes the Apache 2.0 license at the root covers all our code」と回答し、2026-11-26にクローズされていた。
 
-70以上あるクレートはすべて`license.workspace = true`でワークスペースルートのApache-2.0を継承しており、今回クローンした時点では一貫してApache-2.0だった。
+```bash
+$ gh issue view 270 -R magnitudedev/magnitude --json state,closedAt
+{"closedAt":"2026-11-26T15:09:00Z","state":"CLOSED"}
+$ grep -n "^license" inference/Cargo.toml
+135:license = "Apache-2.0"
+$ grep -rc UNLICENSED --include=Cargo.toml . | grep -v ":0"
+(出力なし)
+```
 
-サードパーティ由来のコード(rust-lang/libmからの移植など)も`THIRD_PARTY.md`に出典・著作権表記付きで記載されていた。
+現在のマニフェストはApache-2.0で、エンジン本体のクレートは`license.workspace = true`でこれを継承している。
+
+ただし`publish = false`の補助・サンプル用クレート4つ(`seismic/hardware/vulkan-facts`など)には`license`フィールド自体が無かった。
+
+いずれもワークスペースの`members`に含まれないクレートで、ルートのLICENSEとメンテナの回答からApache-2.0の範囲と読める。
+
+サードパーティ由来のコード(rust-lang/libmからの移植など)は`THIRD_PARTY.md`に出典・著作権表記付きで記載されていた。
 
 ## ビルドした
 
-公式インストーラ(`curl -fsSL https://magnitude.dev/install.sh | sh`)は筆者の検証環境からは`magnitude.dev`に到達できず使えなかったため、ソースから直接ビルドした。
+推論エンジン本体(`inference/`以下のRust)をソースからビルドした。
+
+`rust-toolchain.toml`が1.91.1を指定しているので、rustup経由で自動的にそのバージョンが使われる。
 
 ```bash
-$ git clone --depth 1 https://github.com/magnitudedev/magnitude.git
+$ git clone https://github.com/magnitudedev/magnitude.git
 $ cd magnitude/inference
 $ cargo build --release -p magnitude-engine-cli
-    Finished `release` profile [optimized + debuginfo] target(s) in 38m 13s
+    Finished `release` profile [optimized + debuginfo] target(s) in 12m 55s
 ```
 
-4コアCPUの環境で38分13秒かかったが、警告のみでビルド自体は成功した。
+16スレッドで12分55秒かかり、警告のみでビルドは成功した。
 
-比較対象のllama.cppも同じ環境でソースからビルドした。
+比較対象のllama.cppもソースからCPU版をビルドした。
 
 ```bash
 $ git clone --depth 1 https://github.com/ggml-org/llama.cpp.git
 $ cmake -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON -DLLAMA_CURL=OFF
-$ cmake --build build --config Release --target llama-cli llama-bench -j4
+$ cmake --build build --config Release --target llama-cli llama-bench llama-server -j8
 ```
 
 ## モデルが3連続でロードエラーになった
 
-ここからが本検証で最も時間を使った部分である。
-
-軽量なLlama系のGGUFモデルで動作確認しようとしたところ、3つの異なるモデルで3種類の非互換が連続して発生した。
+軽量なLlama系のGGUFモデルで動作確認しようとしたところ、3つのモデルが3種類の理由で拒否された。
 
 ### 1本目: Llama-3.2-1B-Instruct(tied embedding)
 
@@ -81,8 +96,6 @@ magnitude-engine: unsupported GGUF tokenizer: tokenizer model "llama", pre-token
 
 TinyLlamaはLlama 1/2系と同じ、`pre-tokenizer`メタデータを持たない古い形式のSentencePieceトークナイザを使っている。
 
-llama.cppは今もこの形式を読めるが、magnitudeは未対応だった。
-
 ### 3本目: Meta-Llama-3.1-8B-Instruct(rope_freqsテンソル)
 
 ```bash
@@ -92,62 +105,109 @@ magnitude-engine: llama artifact contains unbound weight roles ["rope_freqs.weig
 
 Llama 3.1以降は長コンテキスト対応のためRoPEのスケーリングに使う`rope_freqs.weight`という追加テンソルを持つが、現在のmagnitudeのllamaファミリはこのテンソルに役割を割り当てられず、ロードを拒否した。
 
-### 4本目でようやく成功: Meta-Llama-3-8B-Instruct
-
-tied embeddingを持たず、rope_freqs拡張も持たず、新しいBPEトークナイザを使うオリジナルのLlama 3 8Bでようやくロードに成功した。
+同じ3つのファイルは、llama.cppではいずれもロードして生成できた。
 
 ```bash
-$ ./magnitude-engine --model Meta-Llama-3-8B-Instruct-Q4_K_M.gguf --device cpu --cache-dir ./cache
-magnitude-engine: host resolution in 2.74 s
-(カーネル自動チューニングの測定ログが多数)
-magnitude-engine: resident target imported in 6.20 s (291 distinct weights)
-magnitude-engine: worker readiness in 185.19 s
-magnitude-engine: serving http://127.0.0.1:8080/v1/chat/completions
-magnitude-engine: load to serving in 187.92 s
+$ ./llama-bench -m <各モデル>.gguf -t 4 -p 0 -n 8 -r 1
+| llama 1B Q8_0          | 1.22 GiB | 1.24 B | CPU | 4 | tg8 | ... |
+| llama 1B Q8_0          | 1.09 GiB | 1.10 B | CPU | 4 | tg8 | ... |
+| llama 8B Q4_K - Medium | 4.58 GiB | 8.03 B | CPU | 4 | tg8 | ... |
 ```
 
-初回ロードに187.92秒かかった。
+### 4本目でようやく成功: Meta-Llama-3-8B-Instruct
 
-ログに`magnitude_executor::assessment::executor_costs`という測定ログが多数出力されており、READMEが主張する「起動時にハードウェア向けにカーネルを自動チューニングする」という処理が実際にその場で走っていることが確認できた。
+tied embeddingを持たず、rope_freqs拡張も持たず、新しいBPEトークナイザを使うオリジナルのLlama 3 8Bでロードに成功した。
 
 出典・量子化モデル: https://huggingface.co/bartowski/Meta-Llama-3-8B-Instruct-GGUF (Q4_K_M)
 
-## 速度を実測した
-
-実行環境は4 vCPU(Intel Xeon @ 2.10GHz)、RAM 15GiB、GPUなし。
-
-llama.cppは`llama-bench`で計測した。
-
-はじめにmagnitudeのビルドと同時に走らせてしまい、生成速度が0.91±0.25 t/sという明らかに資源競合した異常値になったため、その計測は破棄し、アイドル状態のマシンで計測し直した。
+## 初回ロードは約110秒、2回目は8.61秒
 
 ```bash
-$ ./llama-bench -m Meta-Llama-3-8B-Instruct-Q4_K_M.gguf -t 4 -p 512 -n 128
-| test  |        t/s |
-| pp512 | 51.36±3.94 |
-| tg128 |  4.68±0.17 |
+$ taskset -c 0,2,4,6 ./magnitude-engine --model Meta-Llama-3-8B-Instruct-Q4_K_M.gguf --device cpu --cache-dir cache --output-capacity 256 --telemetry ""
+magnitude-engine: host resolution in 0.65 s
+(カーネルの測定ログが多数)
+magnitude-engine: worker readiness in 108.15 s
+magnitude-engine: model=Meta-Llama-3-8B-Instruct-Q4_K_M path=native backend=cpu context=8192 vocabulary=128256
+magnitude-engine: serving http://127.0.0.1:8080/v1/chat/completions
+magnitude-engine: load to serving in 108.80 s
 ```
 
-magnitudeは`magnitude-engine`自体に専用ベンチマークコマンドが無いため、OpenAI互換の`/v1/chat/completions`レスポンスに含まれる`timings`フィールドを使って計測した。
+初回は108.80秒かかった。
 
-生成速度(出力128トークン、3回実行)は6.3388 / 7.1279 / 7.2340 t/sで、平均6.90 t/sだった。
+ログには`searched dense_expand ... 112 of the 117 configurations asked for measured`のような行が並び、READMEの「起動時にハードウェア向けにカーネルを自動チューニングする」処理が実際にその場で走っていることがわかる。
 
-プロンプト処理速度は、同一プロンプトを連投すると「shared prefix cache」機能が働いてキャッシュヒットしてしまう(2回目以降`prompt_n`が1まで落ちる)ことを確認したため、毎回異なる単語列で約1,040〜1,070トークンのプロンプトを作って測り直した。
+同じ`--cache-dir`を指定して起動し直すと、チューニング結果が再利用され、8.61秒で起動した。
 
-145.33 / 144.86 / 159.39 t/sで、平均149.9 t/sだった。
+```
+magnitude-engine: worker readiness in 7.96 s
+magnitude-engine: load to serving in 8.61 s
+```
 
-| 指標 | llama.cpp | magnitude | 差 |
+初回の待ち時間は一度きりのコストだった。
+
+## 速度を比べた
+
+実行環境はAMD Ryzen 7 7700、RAM 30GB(WSL2)で、GPUは使っていない。
+
+4コアの条件にそろえるため、両エンジンとも`taskset -c 0,2,4,6`で物理コア4つに1スレッドずつ固定した。
+
+### 計測方法をそろえないと結論が変わる
+
+magnitudeには`llama-bench`のような専用ベンチマークコマンドが無く、OpenAI互換APIのレスポンスに含まれる`timings`(`predicted_per_second`、`prompt_per_second`)で速度を読む。
+
+最初に別のマシン(4 vCPU Xeon @ 2.10GHz)で、llama.cppを`llama-bench`(pp512/tg128)、magnitudeをAPIの`timings`(約1,050トークンのプロンプト)で測って並べたところ、「生成で約+47%、プロンプト処理で約2.9倍、magnitudeが速い」という結果になった。
+
+しかしこの比較は、計測方法もプロンプト長もそろっていない。
+
+実際、同じllama.cppでも`llama-bench`のtg128は10.29 tokens/secだったのに対し、`llama-server`のAPI経由では9.21 tokens/secで、計測方法だけで1割以上違った。
+
+### 同じリクエストで両方を測る
+
+そこでllama.cpp側も`llama-server`でOpenAI互換APIとして起動し、同じPythonスクリプトから同じリクエストを送って、両方の`timings`を読んだ。
+
+```bash
+$ taskset -c 0,2,4,6 ./llama-server -m Meta-Llama-3-8B-Instruct-Q4_K_M.gguf -t 4 -tb 4 -c 8192 -np 1 --port 8081
+$ python3 bench_http.py 8081 4c-a
+```
+
+生成速度は「素数判定の関数を書いて2文で説明して」というプロンプトで出力128トークンを3回、プロンプト処理速度は乱数シード固定の単語列(約1,100トークン)を3回送って測った。
+
+両エンジンには全く同じプロンプトが入り、片方ずつ起動して順番を入れ替えて2ラウンド計測した。
+
+| 指標(6回の平均) | llama.cpp(llama-server) | magnitude | magnitude / llama.cpp |
 |---|---|---|---|
-| 生成速度 (t/s、出力128トークン) | 4.68±0.17 | 平均6.90 | 約+47% |
-| プロンプト処理速度 (t/s) | 51.36±3.94(512トークン) | 平均149.9(約1,050トークン) | 約+192%(約2.9倍) |
+| 生成速度 (tokens/sec) | **9.21**(9.17〜9.23) | 8.12(7.86〜8.35) | 0.88倍 |
+| プロンプト処理速度 (tokens/sec) | 43.51(43.06〜43.98) | **54.99**(54.40〜55.55) | 1.26倍 |
 
-プロンプト長が512トークンと約1,050トークンで厳密には同一条件ではないが、プロンプト長に依存しない生成速度の比較では、magnitudeが一貫してllama.cppより速かった。
+生成速度はllama.cppの方が約13%速く、プロンプト処理速度はmagnitudeの方が約26%速かった。
 
-READMEの「llama.cpp比最大2倍速い」という主張について、生成速度では2倍には届かなかったが、プロンプト処理速度では主張に近い、あるいはそれ以上の差が実測できた。
+2ラウンドとも傾向は同じで、ばらつきも小さい。
+
+別のマシンで最初に試したmagnitudeは1日前のコミット(`7e00001`)だったので、こちらもビルドして同じ条件で測ったが、生成8.04 tokens/sec、プロンプト処理55.97 tokens/secで最新版とほぼ同じだった。
+
+最初の比較との差は、少なくともmagnitudeのバージョンによるものではない。
+
+計測方法の違いとCPUの違いのどちらがどれだけ効いているかまでは、切り分けていない。
 
 ## まとめ
 
-Apache-2.0で、GPUが無くてもCPUだけで動き、同じハードウェア上でllama.cppより速く動くローカル推論エンジンという点は実測で確認できた。
+magnitudeはApache-2.0で、GPUが無くてもCPUだけで動き、ソースからのビルドも素直に通った。
 
-一方で、Llama系モデルの中でも tied embedding・古いトークナイザ形式・rope_freqs拡張テンソルのいずれかを持つモデルは現時点でロードできないという制約があり、「どのGGUFでも動く」わけではない点は、試す際に注意が必要である。
+初回ロードではカーネルを実測しながらチューニングし、キャッシュがあれば2回目は8.61秒で起動する。
 
-筆者が試した範囲では、オリジナルのLlama 3(3.1/3.2ではない)のような、比較的シンプルな構成のモデルが素直に動いた。
+速度は「llama.cppより全面的に速い」わけではなく、筆者の環境(Ryzen 7 7700、4コア固定)では、生成速度はllama.cppが約13%速く、プロンプト処理速度はmagnitudeが約26%速かった。
+
+長い入力をまとめて読ませる用途ならmagnitudeに分があり、1トークンずつ出力する速さではllama.cppが上回る、という棲み分けになる。
+
+また、tied embedding・古いトークナイザ形式・rope_freqs拡張テンソルのいずれかを持つLlama系モデルは現時点でロードできず、「どのGGUFでも動く」わけではない。
+
+そして今回いちばんの学びは、ベンチマークは計測方法をそろえないと結論が逆になり得る、ということだった。
+
+`llama-bench`の値とAPIの`timings`を並べるのではなく、同じ入口から同じリクエストを送って比べるのが確実である。
+
+## 出典・ライセンス
+
+- magnitude: https://github.com/magnitudedev/magnitude (Apache-2.0)
+- ライセンスに関するissue: https://github.com/magnitudedev/magnitude/issues/270
+- llama.cpp: https://github.com/ggml-org/llama.cpp (MIT)
+- 検証モデル: https://huggingface.co/bartowski/Meta-Llama-3-8B-Instruct-GGUF (Meta Llama 3 Community License)

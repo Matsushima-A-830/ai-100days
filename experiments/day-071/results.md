@@ -32,6 +32,17 @@ issueの最新状況そのものは未確認だが、**リポジトリの現在�
 
 LICENSEファイル本体もApache License 2.0(190行)で、ルートのSPDXと一致している。
 
+**(ローカル検証で追記)** issue #270 の状態をローカルPCから確認した(`local/00-license-check.txt`)。
+
+```bash
+$ gh issue view 270 -R magnitudedev/magnitude --json state,closedAt
+{"closedAt":"2026-11-26T15:09:00Z","state":"CLOSED"}
+```
+
+issueの本文は「`inference/Cargo.toml` の `[workspace.package]` が `license = "UNLICENSED"` で、71クレートがそれを継承している」という指摘で、メンテナ(anerli)が「Yes the Apache 2.0 license at the root covers all our code」と回答し、2026-11-26にクローズされていた。現在の `inference/Cargo.toml` は `license = "Apache-2.0"`(135行目)。
+
+ただし「全クレートが継承している」は厳密には正しくない。`license` フィールドを持たない `Cargo.toml` が4つあった(`seismic/hardware/vulkan-facts`、`seismic/hardware/metal-cost-program`、`seismic/hardware/metal-characterization`、`seismic/examples/native/runner`)。いずれも `publish = false` の補助・サンプル用クレートで、ワークスペースの `members` には含まれていない。エンジン本体のクレートは継承している。
+
 ## 2. ビルド
 
 TypeScript(bun)のデスクトップ/CLIラッパー全体ではなく、推論エンジン本体(Rust, `inference/`以下)
@@ -207,3 +218,114 @@ README記載の「llama.cpp比最大2倍速い」という主張について、�
 - GitHub issue #270(ライセンス懸念の報告元)は、本セッションのGitHub APIアクセスが
   `ai-100days`リポジトリのみに制限されているため直接確認できなかった。代わりにソース自体を
   直接検査して現在の一貫性を確認した(上記1節)。
+
+## 6. ローカル検証(ローカルPCで再現・追加計測)
+
+ログ・スクリプトは `local/` に置いた。
+
+### 6.1 環境
+
+- CPU: AMD Ryzen 7 7700(8コア16スレッド、Zen 4)/ RAM 30GB(WSL2)。GPUは使っていない(`--device cpu`)。
+- 4コア条件を揃えるため、両エンジンとも `taskset -c 0,2,4,6`(物理コア0〜3に1スレッドずつ)で固定した。
+- magnitude: 最新 `2899bc4`(2026-12-08)と、Routineと同じ `7e00001` の2つをビルド。Rust 1.91.1(rust-toolchain.toml どおり)。
+- llama.cpp: `6e782a1`(2026-12-08)、CPUビルド(`-DGGML_NATIVE=ON`)。
+- モデル: `bartowski/Meta-Llama-3-8B-Instruct-GGUF` の Q4_K_M(4,920,734,272 bytes)。
+
+### 6.2 ビルド
+
+```bash
+$ cd magnitude/inference && cargo build --release -p magnitude-engine-cli
+    Finished `release` profile [optimized + debuginfo] target(s) in 12m 55s
+```
+
+16スレッドで12分55秒。warningのみでエラーなし(`magnitude-executor` が190 warnings など)。
+
+### 6.3 モデル互換性(3節の再現)
+
+```bash
+$ magnitude-engine --model Llama-3.2-1B-Instruct-Q8_0.gguf --device cpu ...
+magnitude-engine: llama features outside the admitted set: a head tied to the embedding
+$ magnitude-engine --model tinyllama-1.1b-chat-v1.0.Q8_0.gguf --device cpu ...
+magnitude-engine: unsupported GGUF tokenizer: tokenizer model "llama", pre-tokenizer None
+$ magnitude-engine --model Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf --device cpu ...
+magnitude-engine: llama artifact contains unbound weight roles ["rope_freqs.weight"]
+```
+
+3つとも同じメッセージで失敗した(いずれも exit 1)。同じ3ファイルは llama.cpp(`llama-bench -p 0 -n 8`)ではロード・生成できた(`local/04-llamacpp-compat.md`)。
+
+### 6.4 ロード時間
+
+| 起動 | load to serving |
+|---|---|
+| 1回目(チューニングキャッシュなし、2899bc4) | 108.80 s |
+| 2回目(同じ `--cache-dir` を再利用、2899bc4) | **8.61 s** |
+| 参考: 7e00001、キャッシュなし | 110.47 s |
+
+2回目は `--cache-dir` に保存されたチューニング結果が使われ、カーネル測定のログが出ずに約8.6秒で起動した。3節末尾の「2回目以降のロードが短縮されるかは未検証」はこれで確認できた。
+
+### 6.5 速度比較: 同じHTTPリクエストで両方を測る
+
+4節の比較は、llama.cppが `llama-bench`(pp512/tg128)、magnitudeが `/v1/chat/completions` の `timings`(約1,050トークン)と、計測方法とプロンプト長が異なっていた。そこで llama.cpp 側も `llama-server`(OpenAI互換API、`timings` に同じフィールドを返す)で起動し、**同じスクリプト(`local/bench_http.py`)・同じプロンプト**で両方を計測した。
+
+```bash
+$ taskset -c 0,2,4,6 magnitude-engine --model Meta-Llama-3-8B-Instruct-Q4_K_M.gguf --device cpu --cache-dir cache --output-capacity 256 --telemetry "" --port 8080
+$ taskset -c 0,2,4,6 llama-server -m Meta-Llama-3-8B-Instruct-Q4_K_M.gguf -t 4 -tb 4 -c 8192 -np 1 --port 8081
+$ python3 bench_http.py 8080 4c-a   # 生成: 4節と同じプロンプト・max_tokens 128 を3回
+$ python3 bench_http.py 8081 4c-a   # プロンプト処理: 乱数シード固定の単語列(約1,100トークン)を3回
+```
+
+片方ずつ起動して計測し(同時には動かしていない)、順番を入れ替えて2ラウンド実施した。プロンプト処理用の文はラウンドごとのシードで生成しているため、同じラウンドでは両エンジンに全く同じ文が入る(例: 1本目は両方とも合計1,112トークン)。
+
+生成速度(`predicted_per_second`、出力128トークン):
+
+| | ラウンドA | ラウンドB | 6回の平均 |
+|---|---|---|---|
+| llama.cpp(llama-server) | 9.2053 / 9.2232 / 9.2002 | 9.2024 / 9.2347 / 9.1713 | **9.21** |
+| magnitude 2899bc4 | 7.8627 / 7.9435 / 7.9640 | 8.2877 / 8.3041 / 8.3506 | **8.12** |
+| magnitude 7e00001(ラウンドAのみ) | 7.9949 / 8.0581 / 8.0676 | — | 8.04 |
+
+プロンプト処理速度(`prompt_per_second`、約1,100トークン):
+
+| | ラウンドA | ラウンドB | 6回の平均 |
+|---|---|---|---|
+| llama.cpp(llama-server) | 43.06 / 43.79 / 43.68 | 43.36 / 43.16 / 43.98 | **43.51** |
+| magnitude 2899bc4 | 54.89 / 54.96 / 54.40 | 55.55 / 55.31 / 54.81 | **54.99** |
+| magnitude 7e00001(ラウンドAのみ) | 56.14 / 56.00 / 55.75 | — | 55.97 |
+
+- **生成速度はllama.cppの方が速かった**(magnitudeはllama.cppの0.88倍、約12%遅い)。
+- **プロンプト処理速度はmagnitudeの方が速かった**(約1.26倍)。
+- magnitudeの2つのコミットで差はほぼ無く、バージョン差は原因ではない。
+
+参考: `llama-bench`(同じ4コア固定、`-r 5`)
+
+```
+| llama 8B Q4_K - Medium | 4.58 GiB | 8.03 B | CPU | 4 |  pp512 | 51.14 ± 7.25 |
+| llama 8B Q4_K - Medium | 4.58 GiB | 8.03 B | CPU | 4 | pp1024 | 48.21 ± 3.09 |
+| llama 8B Q4_K - Medium | 4.58 GiB | 8.03 B | CPU | 4 |  tg128 | 10.29 ± 1.02 |
+```
+
+`llama-bench` の値は `llama-server` のAPI経由の値より高く出る(tg128 10.29 vs 9.21)。計測方法が違う値同士を比べると差が歪む。
+
+### 6.6 4節との違い
+
+4節(4 vCPU Xeon @ 2.10GHz)では「生成 約+47%、プロンプト処理 約2.9倍でmagnitudeが速い」だったが、ローカルPCで同条件・同じリクエストにすると「生成はllama.cppが約13%速い、プロンプト処理はmagnitudeが約26%速い」となった。
+
+- 4節の比較は計測方法(llama-bench vs API)とプロンプト長(512 vs 約1,050)が揃っていなかった。
+- CPUも異なる。
+- magnitudeのバージョン差(7e00001 vs 2899bc4)は原因ではないことを確認した。
+- 4節の環境で同じ方法(両方API経由)で測り直していないため、差のうちどれだけが計測方法で、どれだけがCPUの違いによるかは切り分けていない。
+
+### 6.7 prefix cache の挙動
+
+4節の「同じプロンプトを2回送ると2回目以降 `cache_n` が効いて `prompt_n` が1まで落ちる」は、ローカルのmagnitudeでは再現しなかった。同一プロンプトを3回連続で送っても、2899bc4・7e00001とも3回とも `prompt_n: 33, cache_n: 0` だった(`local/09`〜`11-*.json`)。同じ挙動(`prompt_n: 1, cache_n: 32`)は llama-server 側で見られた(`local/12`〜`13-*.json`)。
+
+### 6.8 公式インストーラ
+
+ローカルPCからは `https://magnitude.dev/install.sh` に到達できた(HTTP 200)。中身を読んだところ、CLIのみのインストールは `~/.magnitude` 以下に展開し、デスクトップ版は sudo を要求する作りだった。今回の検証はソースビルドで足りるため、実行はしていない。
+
+## まとめ(ローカル検証後)
+
+- issue #270(UNLICENSED表記)は2026-11-26にクローズ済みで、メンテナがルートのApache-2.0が全コードに適用されると回答。現在のマニフェストもApache-2.0(補助用4クレートはlicenseフィールドなし)。
+- 3つのモデル非互換(tied embedding / 古いトークナイザ / rope_freqs)はローカルPCでも同じメッセージで再現し、llama.cppでは3つともロードできる。
+- 初回ロードはカーネルの自動チューニングで約110秒かかるが、キャッシュがあれば2回目は8.61秒。
+- 同じCPU(4コア固定)・同じHTTPリクエストで比べると、生成速度はllama.cppが速く(9.21 vs 8.12 t/s)、プロンプト処理速度はmagnitudeが速い(54.99 vs 43.51 t/s)。

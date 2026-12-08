@@ -1,0 +1,14 @@
+$ grep -n "^license" inference/Cargo.toml
+135:license = "Apache-2.0"
+
+$ grep -rL "license.workspace\|^license" --include=Cargo.toml inference
+inference/seismic/hardware/vulkan-facts/Cargo.toml
+inference/seismic/hardware/metal-cost-program/Cargo.toml
+inference/seismic/hardware/metal-characterization/Cargo.toml
+inference/seismic/examples/native/runner/Cargo.toml
+
+$ grep -rc UNLICENSED --include=Cargo.toml . | grep -v ":0"
+(出力なし)
+
+$ gh issue view 270 -R magnitudedev/magnitude --json state,closedAt
+{"closedAt":"2026-11-26T15:09:00Z","state":"CLOSED"}

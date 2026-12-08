@@ -176,57 +176,64 @@
   </div>
 
   <div class="heading">
-    <h1>CPUだけのmagnitude、生成速度でllama.cppの約1.47倍</h1>
-    <p><span class="src">magnitude</span>(Apache-2.0)をソースからビルドし、CPU 4コアのみで<span class="src">llama.cpp</span>と同じモデル・同じハードウェアで速度を実測した。</p>
+    <h1>magnitude vs llama.cpp、<br>同じリクエストで測ると得意分野が分かれた</h1>
+    <p><span class="src">magnitude</span>(Apache-2.0)をソースからビルドし、<span class="src">llama.cpp</span>とCPU 4コア固定・同じLlama 3 8B Q4_K_M・同じHTTPリクエストで比較した(Ryzen 7 7700、各6回)。</p>
   </div>
 
   <div class="stat-row">
-    <div class="stat-number">6.90 t/s</div>
-    <div class="stat-caption">生成速度(tokens/sec、出力128トークン、3回平均)。<strong>llama.cppは4.68±0.17 t/s</strong>で、約+47%速かった。</div>
+    <div class="stat-number">0.88× / 1.26×</div>
+    <div class="stat-caption">magnitude ÷ llama.cpp。<strong>生成</strong>は 8.12 vs 9.21 t/s でllama.cppが速く、<strong>プロンプト処理</strong>は 54.99 vs 43.51 t/s でmagnitudeが速い。</div>
   </div>
 
-  <!-- ↓↓↓ パターンA: 数値推移チャート(デフォルトで動く実例。data配列と軸ラベルを実データに差し替える) -->
-  <section class="block">
-    <div class="block-label">generation speed (tokens/sec, higher is better)</div>
-    <div class="chart-wrap">
-      <svg class="chart" viewBox="0 0 580 220" role="img"
-           aria-label="llama.cppからmagnitudeに切り替えると生成速度が4.68から6.90 tokens/secに上がる様子">
-        <g id="grid"></g>
-        <g id="plot"></g>
-      </svg>
-      <div class="chart-tooltip" id="tooltip"></div>
+  <section class="block compare">
+    <div class="block-label">計測方法をそろえると結論が変わる</div>
+    <div class="compare-grid">
+      <div class="compare-panel bad">
+        <div class="compare-title">✗ llama-bench値 vs APIのtimings</div>
+        <pre class="compare-output">別マシン(4 vCPU Xeon)
+プロンプト長も 512 vs 約1,050
+→ 生成 +47%、プロンプト処理 2.9倍
+  (magnitudeが全面的に速く見えた)</pre>
+      </div>
+      <div class="compare-panel good">
+        <div class="compare-title">✓ 両方API経由・同一プロンプト</div>
+        <pre class="compare-output">生成: llama.cpp が速い
+  9.21 vs 8.12 t/s
+プロンプト処理: magnitude が速い
+  54.99 vs 43.51 t/s</pre>
+      </div>
     </div>
   </section>
-  <!-- ↑↑↑ パターンAここまで -->
 
   <section class="block">
-    <div class="block-label">3モデル連続でロードエラーになった理由</div>
+    <div class="block-label">magnitudeがロードを拒否したモデル(llama.cppでは3つとも動作)</div>
     <div class="terminal">
       <div class="term-row">
-        <span class="term-tag">1本目</span>
-        <span class="toks">Llama-3.2-1B: "a head tied to the embedding"</span>
+        <span class="term-tag">3.2-1B</span>
+        <span class="toks">"a head tied to the embedding"</span>
       </div>
       <div class="term-row">
-        <span class="term-tag">2本目</span>
-        <span class="toks">TinyLlama-1.1B: "unsupported GGUF tokenizer ... pre-tokenizer None"</span>
+        <span class="term-tag">TinyLM</span>
+        <span class="toks">"unsupported GGUF tokenizer ... pre-tokenizer None"</span>
       </div>
       <div class="term-row">
-        <span class="term-tag">3本目</span>
-        <span class="toks">Llama-3.1-8B: "unbound weight roles [\"rope_freqs.weight\"]"</span>
+        <span class="term-tag">3.1-8B</span>
+        <span class="toks">"unbound weight roles ["rope_freqs.weight"]"</span>
       </div>
-      <div class="term-foot">4本目のオリジナルLlama 3 8Bでようやくロードに成功し、初回起動(カーネル自動チューニング込み)は187.92秒だった。</div>
+      <div class="term-foot">初回ロードはカーネル自動チューニングで <b>108.80 s</b>、キャッシュありの2回目は <b>8.61 s</b>。</div>
     </div>
   </section>
 
   <div class="caveat">
     <span class="mark">⚠</span>
-    <p>プロンプト処理速度はllama.cpp側512トークン・magnitude側約1,050トークンで厳密には同条件ではない(magnitude平均149.9 t/s、llama.cpp 51.36±3.94 t/s)。プロンプト長に依存しない生成速度(上のグラフ)の方が公平な比較になる。</p>
+    <p>最初の比較との差が計測方法とCPUの違いのどちらによるかは切り分けていない。magnitudeのコミット差(7e00001 / 2899bc4)では結果はほぼ同じだった。</p>
   </div>
 
   <footer>
     <div class="sources">
       <a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">→ github.com/magnitudedev/magnitude</a>
       <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener">→ github.com/ggml-org/llama.cpp</a>
+      <a href="https://huggingface.co/bartowski/Meta-Llama-3-8B-Instruct-GGUF" target="_blank" rel="noopener">→ huggingface.co/bartowski/Meta-Llama-3-8B-Instruct-GGUF</a>
     </div>
     <div class="progress">
       <span class="num"><b>071</b> / 100 days</span>
@@ -250,117 +257,4 @@
     grid.appendChild(frag);
   })();
 
-  // パターンAの折れ線チャート。data配列を実データ(x=パラメータ値, a/b=系列の数値)に差し替える。
-  // 系列が1つしかない場合は 'b' 関連の行(path/points/end-label)を削除してよい。
-  (function () {
-    var data = [
-      { x: 'llama.cpp', a: 4.68 },
-      { x: 'magnitude', a: 6.90 }
-    ];
-    if (!data.length) return;
-
-    var W = 580, H = 220, padL = 30, padR = 78, padT = 10, padB = 28;
-    var plotW = W - padL - padR, plotH = H - padT - padB;
-    var yMax = 8; // 実データの最大値(6.90)より少し大きい、きりのいい数
-
-    function x(i) { return padL + (plotW * i) / (data.length - 1); }
-    function y(v) { return padT + plotH - (plotH * v) / yMax; }
-
-    var svgNS = 'http://www.w3.org/2000/svg';
-    var grid = document.getElementById('grid');
-    var plot = document.getElementById('plot');
-
-    [0, yMax / 3, (yMax * 2) / 3, yMax].forEach(function (v) {
-      var ly = y(v);
-      var line = document.createElementNS(svgNS, 'line');
-      line.setAttribute('x1', padL); line.setAttribute('x2', W - padR);
-      line.setAttribute('y1', ly); line.setAttribute('y2', ly);
-      line.setAttribute('class', 'chart-grid');
-      grid.appendChild(line);
-
-      var label = document.createElementNS(svgNS, 'text');
-      label.setAttribute('x', padL - 8); label.setAttribute('y', ly + 3);
-      label.setAttribute('text-anchor', 'end');
-      label.setAttribute('class', 'chart-axis-label');
-      label.textContent = Math.round(v) + ' t/s';
-      grid.appendChild(label);
-    });
-
-    data.forEach(function (d, i) {
-      var lbl = document.createElementNS(svgNS, 'text');
-      lbl.setAttribute('x', x(i)); lbl.setAttribute('y', H - 6);
-      lbl.setAttribute('text-anchor', 'middle');
-      lbl.setAttribute('class', 'chart-axis-label');
-      lbl.textContent = d.x;
-      grid.appendChild(lbl);
-    });
-
-    function buildPath(key) {
-      return data.map(function (d, i) {
-        return (i === 0 ? 'M' : 'L') + x(i) + ' ' + y(d[key]);
-      }).join(' ');
-    }
-
-    ['a', 'b'].forEach(function (key) {
-      if (data[0][key] === undefined) return;
-      var path = document.createElementNS(svgNS, 'path');
-      path.setAttribute('d', buildPath(key));
-      path.setAttribute('class', 'line-' + key);
-      plot.appendChild(path);
-    });
-
-    var tooltip = document.getElementById('tooltip');
-    var wrap = document.querySelector('.chart-wrap');
-
-    ['a', 'b'].forEach(function (key) {
-      if (data[0][key] === undefined) return;
-      data.forEach(function (d, i) {
-        var cx = x(i), cy = y(d[key]);
-
-        var halo = document.createElementNS(svgNS, 'circle');
-        halo.setAttribute('cx', cx); halo.setAttribute('cy', cy); halo.setAttribute('r', 5);
-        halo.setAttribute('class', 'pt-halo');
-        plot.appendChild(halo);
-
-        var pt = document.createElementNS(svgNS, 'circle');
-        pt.setAttribute('cx', cx); pt.setAttribute('cy', cy); pt.setAttribute('r', 3.5);
-        pt.setAttribute('class', 'pt-' + key);
-        plot.appendChild(pt);
-
-        var hit = document.createElementNS(svgNS, 'circle');
-        hit.setAttribute('cx', cx); hit.setAttribute('cy', cy); hit.setAttribute('r', 12);
-        hit.setAttribute('class', 'hit');
-        hit.addEventListener('pointerenter', function () {
-          var rect = wrap.getBoundingClientRect();
-          var scale = rect.width / W;
-          tooltip.style.left = (cx * scale) + 'px';
-          tooltip.style.top = (cy * scale) + 'px';
-          tooltip.textContent = d.x + '  ' + d[key] + ' t/s';
-          tooltip.classList.add('show');
-        });
-        hit.addEventListener('pointerleave', function () {
-          tooltip.classList.remove('show');
-        });
-        plot.appendChild(hit);
-      });
-    });
-
-    var last = data[data.length - 1];
-    ['a', 'b'].forEach(function (key) {
-      if (last[key] === undefined) return;
-      var label = document.createElementNS(svgNS, 'text');
-      label.setAttribute('x', x(data.length - 1) + 10);
-      label.setAttribute('y', y(last[key]) - 4);
-      label.setAttribute('class', 'end-label ' + key);
-      label.textContent = last[key] + ' t/s';
-      plot.appendChild(label);
-
-      var name = document.createElementNS(svgNS, 'text');
-      name.setAttribute('x', x(data.length - 1) + 10);
-      name.setAttribute('y', y(last[key]) + 11);
-      name.setAttribute('class', 'series-name');
-      name.textContent = '';
-      plot.appendChild(name);
-    });
-  })();
 </script>

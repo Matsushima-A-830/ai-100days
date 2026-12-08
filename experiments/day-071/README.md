@@ -73,5 +73,30 @@ curl -s -X POST http://127.0.0.1:8080/v1/chat/completions -H "Content-Type: appl
 ```
 
 レスポンスの`timings.predicted_per_second`(生成速度)・`timings.prompt_per_second`(プロンプト処理速度)
-を読む。プロンプト処理速度を素のまま計測したい場合は、`messages`の内容を毎回変える
-(同一プロンプトを連投すると`cache_n`が効いて2回目以降は`prompt_n`が1まで落ちる)。
+を読む。プロンプト処理速度を計測するときは、prefix cacheの影響を避けるため`messages`の内容を毎回変える
+(ローカル検証ではmagnitudeで`cache_n`が効く挙動は確認できなかったが、llama-serverでは同一プロンプトの連投で`prompt_n`が1まで落ちた)。
+
+## 6. (ローカル検証)同じHTTPリクエストで両エンジンを比べる
+
+`llama-bench` とmagnitudeのAPI値を直接比べると計測方法が揃わないため、llama.cpp側も `llama-server` で起動し、
+同じスクリプトで両方を測る。4コア条件は `taskset` で揃える(物理コアごとに1論理CPUを選ぶ。`lscpu -e=CPU,CORE` で確認)。
+
+```bash
+# llama-serverもビルドしておく
+cmake --build llama.cpp/build --config Release --target llama-server -j$(nproc)
+
+# magnitude(1回目はチューニングで約110秒、同じ --cache-dir なら2回目は約9秒)
+taskset -c 0,2,4,6 ./magnitude/inference/target/release/magnitude-engine \
+  --model Meta-Llama-3-8B-Instruct-Q4_K_M.gguf --device cpu --cache-dir cache \
+  --output-capacity 256 --telemetry "" --port 8080
+python3 local/bench_http.py 8080 4c-a     # 計測後にサーバーを止める
+
+# llama.cpp
+taskset -c 0,2,4,6 ./llama.cpp/build/bin/llama-server \
+  -m Meta-Llama-3-8B-Instruct-Q4_K_M.gguf -t 4 -tb 4 -c 8192 -np 1 --port 8081
+python3 local/bench_http.py 8081 4c-a
+```
+
+`bench_http.py` は生成(4節と同じプロンプト、`max_tokens: 128`)を3回、プロンプト処理(シード固定の単語列、約1,100トークン)を3回送り、
+`timings` を JSON で出力する。第2引数のシードが同じなら、両エンジンに全く同じプロンプトが入る。
+結果は [results.md](results.md) の6節。
