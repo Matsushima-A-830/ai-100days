@@ -1,0 +1,10 @@
+{
+  "verbatim": {
+    "text": "Yesterday it was, uh, 35 degrees in Barcelona, but today the temperature will go go down to minus, uh, 20 degrees.",
+    "infer_time_s": 5.347576379776001
+  },
+  "clean": {
+    "text": "Yesterday it was 35 degrees in Barcelona, but today the temperature will go down to minus 20 degrees.",
+    "infer_time_s": 2.380209445953369
+  }
+}

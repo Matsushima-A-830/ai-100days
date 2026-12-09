@@ -1,0 +1,75 @@
+=== import torch / transformers ===
+transformers version: 5.28.0.dev0
+torch version: 2.15.0+cu132
+import time: 7.5s
+
+=== loading processor/model ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/1825 [00:00<?, ?it/s]Loading weights:   8%|▊         | 145/1825 [00:00<00:01, 1442.62it/s]Loading weights:  16%|█▌        | 290/1825 [00:00<00:01, 925.14it/s] Loading weights:  22%|██▏       | 393/1825 [00:00<00:01, 836.61it/s]Loading weights:  27%|██▋       | 497/1825 [00:00<00:01, 884.58it/s]Loading weights:  34%|███▍      | 621/1825 [00:00<00:01, 981.22it/s]Loading weights:  40%|███▉      | 724/1825 [00:00<00:01, 915.96it/s]Loading weights:  46%|████▌     | 837/1825 [00:00<00:01, 968.80it/s]Loading weights:  53%|█████▎    | 965/1825 [00:00<00:00, 1051.92it/s]Loading weights:  59%|█████▉    | 1074/1825 [00:01<00:00, 1033.74it/s]Loading weights:  65%|██████▍   | 1180/1825 [00:01<00:00, 820.78it/s] Loading weights:  70%|██████▉   | 1271/1825 [00:01<00:00, 832.10it/s]Loading weights:  75%|███████▌  | 1373/1825 [00:01<00:00, 876.77it/s]Loading weights:  80%|████████  | 1466/1825 [00:01<00:00, 745.26it/s]Loading weights:  85%|████████▍ | 1547/1825 [00:01<00:00, 708.25it/s]Loading weights:  89%|████████▉ | 1622/1825 [00:01<00:00, 717.55it/s]Loading weights:  93%|█████████▎| 1697/1825 [00:02<00:00, 677.24it/s]Loading weights:  98%|█████████▊| 1781/1825 [00:02<00:00, 714.86it/s]Loading weights: 100%|██████████| 1825/1825 [00:02<00:00, 842.42it/s]
+model+processor load time (CPU): 26.4s
+model device: cpu
+model num params: 2.147B
+
+=== Step A: verbatim vs clean transcription (ja/en) ===
+[ja_short] mode=verbatim time=2.90s
+  -> ロスビー数が小さいほど、磁気判定に関して星の活性が低下するわけです。
+[ja_short] mode=clean time=2.98s
+  -> ロスビー数が小さいほど、磁気判定に関して星の活性が低下するわけです。
+[ja_long] mode=verbatim time=6.12s
+  -> 社会化の重要性を示すために用いられる最も一般的な方法の1つは、育児放棄、不運、または故意の虐待によって成長過程で大人によって社会への適応が阻まれた子供たちの数少ない不幸な事例を取り上げることです。
+[ja_long] mode=clean time=6.78s
+  -> 社会化の重要性を示すために用いられる最も一般的な方法の1つは、育児放棄、不運、または故意の虐待によって成長過程で大人によって社会への適応が阻まれた子供たちの数少ない不幸な事例を取り上げることです。
+[en_short] mode=verbatim time=2.98s
+  -> Congress began funding the Obscenity Initiative in fiscal 2005 and specified that the FBI must devote 10 agents to adult pornography.
+[en_short] mode=clean time=3.21s
+  -> Congress began funding the Obscenity Initiative in fiscal 2005 and specified that the FBI must devote 10 agents to adult pornography.
+[en_long] mode=verbatim time=5.30s
+  -> Appropriate use of blogs can empower students to become more analytical and critical. Through actively responding to Internet materials, students can define their positions in the context of others, writing as well outline with their perspectives on particular issues. (RockTiv, 2002)
+[en_long] mode=clean time=5.71s
+  -> Appropriate use of blogs can empower students to become more analytical and critical. Through actively responding to Internet materials, students can define their positions in the context of others, writing as well outline with their perspectives on particular issues. (RockTiv, 2002)
+
+=== Step B: word-level timestamps (return_alignment_logits) ===
+[ja_short] timestamp inference time=2.84s, n_words=25
+  {'text': 'ロ', 'timestamp': (2.4, 2.57)}
+  {'text': 'ス', 'timestamp': (2.57, 2.64)}
+  {'text': 'ビ', 'timestamp': (2.64, 2.8)}
+  {'text': 'ー', 'timestamp': (2.8, 2.96)}
+  {'text': '数', 'timestamp': (2.96, 3.04)}
+  {'text': 'が', 'timestamp': (3.04, 3.2)}
+  {'text': '小', 'timestamp': (3.2, 3.44)}
+  {'text': 'さい', 'timestamp': (3.44, 3.6)}
+  energy-based speech onset estimate: 2.43
+[en_short] timestamp inference time=2.83s, n_words=21
+  {'text': 'Congress', 'timestamp': (0.46, 0.89)}
+  {'text': 'began', 'timestamp': (0.89, 1.24)}
+  {'text': 'funding', 'timestamp': (1.24, 1.59)}
+  {'text': 'the', 'timestamp': (1.59, 1.72)}
+  {'text': 'Obscenity', 'timestamp': (1.74, 2.57)}
+  {'text': 'Initiative', 'timestamp': (2.72, 3.42)}
+  {'text': 'in', 'timestamp': (3.47, 3.6)}
+  {'text': 'fiscal', 'timestamp': (3.6, 3.98)}
+  energy-based speech onset estimate: 0.49
+[ja_long] timestamp inference time=6.88s, n_words=79
+  {'text': '社', 'timestamp': (4.0, 4.4)}
+  {'text': '会', 'timestamp': (4.4, 4.48)}
+  {'text': '化', 'timestamp': (4.48, 4.64)}
+  {'text': 'の', 'timestamp': (4.64, 4.8)}
+  {'text': '重', 'timestamp': (4.8, 5.2)}
+  {'text': '要', 'timestamp': (5.2, 5.36)}
+  {'text': '性', 'timestamp': (5.36, 5.44)}
+  {'text': 'を', 'timestamp': (5.44, 5.52)}
+  energy-based speech onset estimate: 4.07
+
+=== Step C: short-clip (<4s) auto language detection ===
+[clip=2.0s lang=auto] time=0.91s -> 
+[clip=2.0s lang=explicit-ja] time=0.65s -> 
+[clip=3.5s lang=auto] time=1.34s -> ロスビー数が小さい。
+[clip=3.5s lang=explicit-ja] time=1.01s -> ロスビー数が小さい。
+[clip=10.02s lang=auto] time=2.59s -> ロスB数が小さいほど磁気判定に関して星の活性が低下するわけです。
+[clip=10.02s lang=explicit-ja] time=2.66s -> ロスビー数が小さいほど、磁気判定に関して星の活性が低下するわけです。
+
+=== Step D: official quick-start sanity check (remote URL) ===
+quick-start sanity check time=6.80s -> Their thermal behavior is not as steady as large caves on Earth that often maintain a fairly constant temperature, but is consistent with these being deep holes in the ground, said Glenn Cushing of the United States Geological Survey Astrogeology Team and of Northern Arizona University located in Flagstaff, Arizona.
+
+=== writing results.json ===
+DONE
