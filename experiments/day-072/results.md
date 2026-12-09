@@ -130,6 +130,8 @@ clean    (2.38s): Yesterday it was 35 degrees in Barcelona, but today the temper
 
 ## 6. 短い音声クリップでの言語自動検出(モデルカードの注意書きの検証)
 
+> **訂正(ローカル追試、セクション8)**: 本節のクリップは音声の**先頭(0秒)から**切り出しているが、ja_shortの発話開始は2.43秒のため、2.0秒クリップは発話を含まない無音、3.5秒クリップも発話は約1.07秒分しか含まない。発話開始位置に揃えて切り出し直した結果と、「ロスB」が言語明示でも出る事実はセクション8.4〜8.5を参照。本節の結論(短尺より長尺で自動検出由来の誤記が出た)は成り立たない。
+
 モデルカードは「4秒未満の短いクリップでは言語自動検出(`language=None`)の精度が落ちる」と明記している。
 ja_shortの音声(「ロスビー数が小さいほど磁気判定に関して星の活性が低下するわけです」)を2.0秒・3.5秒・10.02秒
 (全体)に切り出し、`language=None`(自動検出)と`language="ja"`(明示指定)の両方で文字起こしした。
@@ -161,3 +163,91 @@ ja_shortの音声(「ロスビー数が小さいほど磁気判定に関して�
   他の言語・他のクリップ長での追試が必要。
 - 日本語の単語タイムスタンプは1文字単位(モデルカードの説明どおり、中国語・日本語は文字/トークン単位で
   タイミングが付く)。
+
+## 8. ローカル追試(Ryzen 7 7700 + RTX 5060 Ti 16GB)
+
+### 8.1 環境
+
+- CPU: AMD Ryzen 7 7700(8コア16スレッド)、RAM 30GiB、GPU: NVIDIA GeForce RTX 5060 Ti 16GB(ドライバ 610.88)
+- OS: WSL2(Linux 6.6.87.2-microsoft-standard-WSL2)、Python 3.14.7
+- READMEの手順どおり `python3 -m venv` + `pip install "transformers[torch,audio] @ git+https://github.com/huggingface/transformers" soundfile` でインストールでき、
+  `transformers 5.28.0.dev0`、`torch 2.15.0+cu132`、`torch.cuda.is_available() == True`(2026-12-09時点のmain、HEAD `06fbbf5`付近)。
+
+### 8.2 `run_asr.py` / `run_filler.py` の再現(CPU、float32)
+
+READMEのコマンドをそのまま実行した(ログ: `local/01-run_asr-cpu.log`、`local/02-run_filler-cpu.log`)。
+`results_raw.json` を推論時間(`infer_time_s`)を除いて比較すると、このPRにコミットされている `results_raw.json` と**完全一致**した
+(文字起こし・単語タイムスタンプ・エネルギー推定・短尺クリップ・Quick Start のすべて)。
+
+```
+identical (excluding times): True
+```
+
+`run_filler.py` の verbatim/clean 出力もセクション4と同一。CPUの推論時間も同程度だった(ja_short verbatim 2.93秒前後、bcn_weather clean 2.59秒)。
+
+### 8.3 セクション6の2.0秒/3.5秒クリップに含まれる発話量
+
+`local/run_local_extra.py` で、セクション5と同じRMS閾値式(ノイズフロア×5 または 最大値×8%)を使って、セクション6のクリップ(先頭0秒から切り出し)に含まれる発話を計測した(`local/03-extra-cpu.log`)。
+
+```
+ja_short speech onset=2.43s threshold=0.03608
+clip 0-2.0s: max_rms=0.03417 (thr 0.03608) frames_above_thr=0.00s speech_after_onset=0.00s
+clip 0-3.5s: max_rms=0.37733 (thr 0.03608) frames_above_thr=1.03s speech_after_onset=1.07s
+```
+
+- 2.0秒クリップはRMSの最大値すら閾値を超えない**無音区間**で、空文字列はモデルの失敗ではなく正しい出力と解釈できる。
+- 3.5秒クリップに含まれる発話は約1.07秒(「ロスビー数が小さい」まで)。
+
+### 8.4 発話開始位置に揃えた短尺クリップでの auto / 明示指定 比較
+
+4サンプルそれぞれ、推定した発話開始の0.1秒手前から 1/2/3/4/6 秒を切り出し、`language=None` と明示指定(ja/en)で文字起こしした(計20クリップ)。
+
+| 実行条件 | 出力が完全一致 | 差があったクリップ |
+|---|---|---|
+| CPU float32 | 17/20 | ja_short 4.0s(明示側が「…わけ。」で終わる)、ja_long 1.0s(明示側だけ末尾に「。」)、en_short 6.0s(明示側だけ末尾に「.」) |
+| GPU bfloat16 | 19/20 | ja_long 1.0s(明示側だけ末尾に「。」) |
+
+差はいずれも文末の句読点か最後の1語のみで、自動検出が言語を取り違えた例・別の文字種が混入した例は無かった。
+1秒のクリップでも auto/明示とも発話内容(「ロスビー数が小さい。」「Congress began.」等)を文字起こしできた。
+今回の4サンプル・5長さの範囲では、「4秒未満で自動検出の精度が落ちる」傾向は観測されなかった
+(モデルカードの注意書きを否定するには、他言語・言語の紛らわしい音声での追試が必要)。
+
+### 8.5 「ロスB」は言語を明示しても出る
+
+| 条件 | 入力 | language | 出力の先頭 |
+|---|---|---|---|
+| CPU float32 | ja_short 全体(10.02s) | None | ロス**B**数が小さいほど磁気判定… |
+| CPU float32 | ja_short 全体(10.02s) | ja | ロス**ビー**数が小さいほど、磁気判定… |
+| CPU float32 | ja_short 2.33s〜6.0秒 | None | ロス**B**数が小さいほど、磁気判定… |
+| CPU float32 | ja_short 2.33s〜6.0秒 | ja | ロス**B**数が小さいほど、磁気判定… |
+| GPU bfloat16 | ja_short 全体(10.02s) | ja | ロス**B**数が小さいほど磁気判定… |
+
+言語を明示した場合でも、切り出し方(CPU)や数値精度(GPU bf16)が変わるだけで「ロスB」が出た。
+「ロスビー」/「ロスB」は入力や数値のわずかな差で入れ替わる境界的な揺れで、自動検出モード固有の弱点とは言えない。
+
+### 8.6 GPU(bfloat16, `device_map="auto"`)での推論
+
+モデルカードのQuick Startと同じく `device_map="auto"`, `dtype=torch.bfloat16` でロードした(`local/04-extra-cuda.log`)。
+ウォームアップ1回の後、各音声を3回推論した平均(verbatim、言語明示)。CPU列は同じスクリプトをCPU・float32で実行した値(`local/03-extra-cpu.log`)。
+
+| サンプル | 長さ | CPU fp32(秒) | GPU bf16(秒) |
+|---|---|---|---|
+| ja_short | 10.02s | 2.95 | 0.64 |
+| ja_long | 24.72s | 6.37 | 1.71 |
+| en_short | 10.02s | 3.02 | 0.67 |
+| en_long | 25.68s | 5.30 | 1.39 |
+
+- `torch.cuda.max_memory_allocated()` のピークは **4,219 MiB**。
+- ロード時間は 6.4秒(重みキャッシュ済み)。
+- GPU bf16 の出力は ja_long・en_short・en_long・bcn_weather(verbatim/clean)でCPU fp32と同一。
+  **ja_shortのみ**「ロスB数が小さいほど磁気判定に…」(読点なし)となり、公式reference(`tests/samples.json`)とも一致しなくなった。
+  セクション4・5の「公式referenceと4/4完全一致」はCPU float32での結果。
+- 初回計測で `time.time()` 差分が負値(-1.90秒)になったため、`time.perf_counter()` に変更して取り直した(上表は取り直した値)。
+
+## 9. まとめ(ローカル追試後)
+
+- CPUのみで動作し、文字起こし・単語タイムスタンプが公式referenceと完全一致する点は、別マシン(Ryzen 7 7700)でも再現した。
+- セクション6の「2.0秒で空文字列」は、先頭0〜2.0秒が無音だったための正しい出力だった。発話位置に揃えると1秒でも文字起こしできた。
+- auto/明示指定の差は20クリップ中 CPU 3件・GPU 1件で、いずれも文末の句読点・最後の1語のみ。
+- 「ロスB」は言語明示でも出る境界的な揺れで、自動検出固有ではない。
+- GPU(RTX 5060 Ti、bf16)では10秒の音声を約0.65秒、25秒の音声を約1.4〜1.7秒で文字起こしでき、VRAMピークは4,219 MiB。

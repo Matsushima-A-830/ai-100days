@@ -39,3 +39,16 @@ Apache-2.0)の`tests/audio/`にテスト用として同梱されているFLEURS�
 (`hf-internal-testing/dummy-audio-samples`、Hugging Face公式のテスト用データセット)。
 いずれも自分で用意した録音ではなく、モデル配布元・Hugging Face公式が検証・デモ用として
 公開している音声を再利用した。
+
+## ローカル追試(results.md セクション8)
+
+発話開始位置に揃えた短尺クリップでの言語自動検出の比較と、GPU(bfloat16)での推論を `local/run_local_extra.py` で行った。
+
+```bash
+.venv-asr/bin/python local/run_local_extra.py --device cpu    # -> local/extra_cpu.json
+.venv-asr/bin/python local/run_local_extra.py --device cuda   # -> local/extra_cuda.json(CUDA GPUが必要)
+```
+
+- 実行ログ: `local/01-run_asr-cpu.log`・`local/02-run_filler-cpu.log`(READMEの手順の再現)、
+  `local/03-extra-cpu.{log,json}`・`local/04-extra-cuda.{log,json}`(追試)。
+- 追試スクリプトは `audio/_tmp_aligned.wav` に一時ファイルを書き出す。

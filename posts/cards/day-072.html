@@ -157,49 +157,50 @@
   </div>
 
   <div class="heading">
-    <h1>言語自動検出、短い音声より長い音声でミスが出た</h1>
-    <p><span class="src">Cohere Labs</span>の新しい音声認識モデル <span class="src">cohere-transcribe-2.0</span>(2B、Apache-2.0)をGPU無しのCPUだけで動かした。</p>
+    <h1>「2秒で空文字列」は、<br>無音を切っていただけだった</h1>
+    <p><span class="src">Cohere Labs</span>の音声認識モデル <span class="src">cohere-transcribe-2.0</span>(2B、Apache-2.0)の言語自動検出を、発話の位置に揃えて測り直した。</p>
   </div>
 
   <div class="stat-row">
-    <div class="stat-number">4/4</div>
-    <div class="stat-caption">文字起こし・単語タイムスタンプとも<strong>公式配布のreference出力と完全一致</strong>(CPU・float32で実行)。</div>
+    <div class="stat-number">17/20</div>
+    <div class="stat-caption">発話開始から1〜6秒を切り出した20クリップで、<strong>自動検出と言語指定の出力が完全一致</strong>(CPU・float32)。残る3件も文末の句読点か最後の1語だけの差。</div>
   </div>
 
   <section class="block compare">
-    <div class="block-label">同じ10.02秒の日本語音声、言語指定だけを変えた結果</div>
+    <div class="block-label">同じ日本語音声(発話開始は2.43秒目)、2.0秒の切り出し方だけを変えた結果</div>
     <div class="compare-grid">
       <div class="compare-panel bad">
-        <div class="compare-title">✗ language=None(自動検出)</div>
-        <pre class="compare-output">ロス<strong>B</strong>数が小さいほど磁気判定に関して
-星の活性が低下するわけです。</pre>
+        <div class="compare-title">✗ 先頭から 0〜2.0秒</div>
+        <pre class="compare-output">auto: ""
+ja:   ""
+(区間のRMS最大 0.03417 &lt; 閾値 0.03608)</pre>
       </div>
       <div class="compare-panel good">
-        <div class="compare-title">✓ language="ja"(明示指定)</div>
-        <pre class="compare-output">ロス<strong>ビー</strong>数が小さいほど、磁気判定に
-関して星の活性が低下するわけです。</pre>
+        <div class="compare-title">✓ 発話位置から 2.33〜4.33秒</div>
+        <pre class="compare-output">auto: ロスビー数が小さいほど時期判定。
+ja:   ロスビー数が小さいほど時期判定。</pre>
       </div>
     </div>
   </section>
 
   <section class="block">
-    <div class="block-label">補足: verbatim/cleanはフィラー語が無いと出力が一致する</div>
+    <div class="block-label">同じPCでのCPUとGPUの推論時間(3回平均)</div>
     <div class="terminal">
       <div class="term-row">
-        <span class="term-tag">verbatim</span>
-        <span class="toks">Yesterday it was, uh, 35 degrees in Barcelona... go go down to minus, uh, 20 degrees.</span>
+        <span class="term-tag">CPU</span>
+        <span class="toks">10.02秒の音声 → 2.95s ／ 24.72秒の音声 → 6.37s(Ryzen 7 7700、fp32)</span>
       </div>
       <div class="term-row">
-        <span class="term-tag">clean</span>
-        <span class="toks">Yesterday it was 35 degrees in Barcelona... go down to minus 20 degrees.</span>
+        <span class="term-tag">GPU</span>
+        <span class="toks">10.02秒の音声 → 0.64s ／ 24.72秒の音声 → 1.71s(RTX 5060 Ti、bf16)</span>
       </div>
-      <div class="term-foot">フィラー語入り音声では差が出た。だが同梱テスト音声(朗読4本)ではverbatim/cleanの出力は<b>文字単位で完全一致</b>だった。</div>
+      <div class="term-foot">GPUのVRAMピークは<b>4,219 MiB</b>。CPU・float32の出力は公式reference出力と4/4件・単語タイムスタンプまで完全一致。</div>
     </div>
   </section>
 
   <div class="caveat">
     <span class="mark">⚠</span>
-    <p>同じ音声を2.0秒まで切り詰めると、自動検出・明示指定のどちらも空文字列を返した(モデルカードが言う「4秒未満は精度が落ちる」よりさらに手前の失敗)。</p>
+    <p>「ロスビー」を「ロスB」と誤記する揺れは、言語を明示しても出た(CPUで6秒切り出し時、GPU bf16で全体)。自動検出に固有の誤りではない。</p>
   </div>
 
   <footer>

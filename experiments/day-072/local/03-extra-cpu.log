@@ -1,0 +1,77 @@
+device=cpu dtype=torch.float32 load=3.5s torch_threads=8
+
+=== 1. speech actually contained in the original Step C clips (ja_short, cut from 0s) ===
+ja_short speech onset=2.43s threshold=0.03608
+clip 0-2.0s: max_rms=0.03417 (thr 0.03608) frames_above_thr=0.00s speech_after_onset=0.00s
+clip 0-3.5s: max_rms=0.37733 (thr 0.03608) frames_above_thr=1.03s speech_after_onset=1.07s
+
+=== 2. onset-aligned short clips: auto vs explicit ===
+[ja_short start=2.33s dur=1.0s] same=True
+  auto: ロスビー数が小さい。
+  ja:   ロスビー数が小さい。
+[ja_short start=2.33s dur=2.0s] same=True
+  auto: ロスビー数が小さいほど時期判定。
+  ja:   ロスビー数が小さいほど時期判定。
+[ja_short start=2.33s dur=3.0s] same=True
+  auto: ロスビー数が小さいほど、時期判定に関して星の数
+  ja:   ロスビー数が小さいほど、時期判定に関して星の数
+[ja_short start=2.33s dur=4.0s] same=False
+  auto: ロスビー数が小さいほど、時期判定に関して星の活性が低下するわけです。
+  ja:   ロスビー数が小さいほど、時期判定に関して星の活性が低下するわけ。
+[ja_short start=2.33s dur=6.0s] same=True
+  auto: ロスB数が小さいほど、磁気判定に関して星の活性が低下するわけです。
+  ja:   ロスB数が小さいほど、磁気判定に関して星の活性が低下するわけです。
+[ja_long start=3.97s dur=1.0s] same=False
+  auto: 社会科の重要
+  ja:   社会科の重要。
+[ja_long start=3.97s dur=2.0s] same=True
+  auto: 社会化の重要性を示す。
+  ja:   社会化の重要性を示す。
+[ja_long start=3.97s dur=3.0s] same=True
+  auto: 社会化の重要性を示すために用いられる。
+  ja:   社会化の重要性を示すために用いられる。
+[ja_long start=3.97s dur=4.0s] same=True
+  auto: 社会化の重要性を示すために用いられる最も一般的な
+  ja:   社会化の重要性を示すために用いられる最も一般的な
+[ja_long start=3.97s dur=6.0s] same=True
+  auto: 社会化の重要性を示すために用いられる最も一般的な方法の一つは育児。
+  ja:   社会化の重要性を示すために用いられる最も一般的な方法の一つは育児。
+[en_short start=0.39s dur=1.0s] same=True
+  auto: Congress began.
+  en:   Congress began.
+[en_short start=0.39s dur=2.0s] same=True
+  auto: Congress began funding the obscenity
+  en:   Congress began funding the obscenity
+[en_short start=0.39s dur=3.0s] same=True
+  auto: Congress began funding the Obscenity Initiative.
+  en:   Congress began funding the Obscenity Initiative.
+[en_short start=0.39s dur=4.0s] same=True
+  auto: Congress began funding the Obscenity Initiative in fiscal two thousand.
+  en:   Congress began funding the Obscenity Initiative in fiscal two thousand.
+[en_short start=0.39s dur=6.0s] same=False
+  auto: Congress began funding the Obscenity Initiative in fiscal 2005 and specified that the FBI must
+  en:   Congress began funding the Obscenity Initiative in fiscal 2005 and specified that the FBI must.
+[en_long start=1.16s dur=1.0s] same=True
+  auto: appropriate use of
+  en:   appropriate use of
+[en_long start=1.16s dur=2.0s] same=True
+  auto: appropriate use of blogs.
+  en:   appropriate use of blogs.
+[en_long start=1.16s dur=3.0s] same=True
+  auto: Appropriate use of blogs can empower students.
+  en:   Appropriate use of blogs can empower students.
+[en_long start=1.16s dur=4.0s] same=True
+  auto: Appropriate use of blogs can empower students to become more
+  en:   Appropriate use of blogs can empower students to become more
+[en_long start=1.16s dur=6.0s] same=True
+  auto: Appropriate use of blogs can empower students to become more analytical and critical through active
+  en:   Appropriate use of blogs can empower students to become more analytical and critical through active
+
+=== 3. full-length samples (verbatim, explicit lang) + filler sample (verbatim/clean) ===
+[ja_short] dur=10.02s times=[2.97, 2.96, 2.92] -> ロスビー数が小さいほど、磁気判定に関して星の活性が低下するわけです。
+[ja_long] dur=24.72s times=[4.76, 7.05, 7.32] -> 社会化の重要性を示すために用いられる最も一般的な方法の1つは、育児放棄、不運、または故意の虐待によって成長過程で大人によって社会への適応が阻まれた子供たちの数少ない不幸な事例を取り上げることです。
+[en_short] dur=10.02s times=[3.01, 2.97, 3.06] -> Congress began funding the Obscenity Initiative in fiscal 2005 and specified that the FBI must devote 10 agents to adult pornography.
+[en_long] dur=25.68s times=[6.18, 3.79, 5.92] -> Appropriate use of blogs can empower students to become more analytical and critical. Through actively responding to Internet materials, students can define their positions in the context of others, writing as well outline with their perspectives on particular issues. (RockTiv, 2002)
+[bcn_weather verbatim] 2.71s -> Yesterday it was, uh, 35 degrees in Barcelona, but today the temperature will go go down to minus, uh, 20 degrees.
+[bcn_weather clean] 2.54s -> Yesterday it was 35 degrees in Barcelona, but today the temperature will go down to minus 20 degrees.
+DONE

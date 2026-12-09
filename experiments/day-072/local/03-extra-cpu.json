@@ -1,0 +1,232 @@
+{
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "orig_clips": [
+    {
+      "clip_s": 2.0,
+      "max_rms": 0.03416844532208388,
+      "threshold": 0.0360845132265064,
+      "voiced_s": 0.0,
+      "speech_after_onset_s": 0.0
+    },
+    {
+      "clip_s": 3.5,
+      "max_rms": 0.37733001459388554,
+      "threshold": 0.0360845132265064,
+      "voiced_s": 1.03,
+      "speech_after_onset_s": 1.0699999999999998
+    }
+  ],
+  "aligned_clips": [
+    {
+      "key": "ja_short",
+      "start_s": 2.33,
+      "dur_s": 1.0,
+      "auto": "ロスビー数が小さい。",
+      "explicit": "ロスビー数が小さい。",
+      "same": true
+    },
+    {
+      "key": "ja_short",
+      "start_s": 2.33,
+      "dur_s": 2.0,
+      "auto": "ロスビー数が小さいほど時期判定。",
+      "explicit": "ロスビー数が小さいほど時期判定。",
+      "same": true
+    },
+    {
+      "key": "ja_short",
+      "start_s": 2.33,
+      "dur_s": 3.0,
+      "auto": "ロスビー数が小さいほど、時期判定に関して星の数",
+      "explicit": "ロスビー数が小さいほど、時期判定に関して星の数",
+      "same": true
+    },
+    {
+      "key": "ja_short",
+      "start_s": 2.33,
+      "dur_s": 4.0,
+      "auto": "ロスビー数が小さいほど、時期判定に関して星の活性が低下するわけです。",
+      "explicit": "ロスビー数が小さいほど、時期判定に関して星の活性が低下するわけ。",
+      "same": false
+    },
+    {
+      "key": "ja_short",
+      "start_s": 2.33,
+      "dur_s": 6.0,
+      "auto": "ロスB数が小さいほど、磁気判定に関して星の活性が低下するわけです。",
+      "explicit": "ロスB数が小さいほど、磁気判定に関して星の活性が低下するわけです。",
+      "same": true
+    },
+    {
+      "key": "ja_long",
+      "start_s": 3.97,
+      "dur_s": 1.0,
+      "auto": "社会科の重要",
+      "explicit": "社会科の重要。",
+      "same": false
+    },
+    {
+      "key": "ja_long",
+      "start_s": 3.97,
+      "dur_s": 2.0,
+      "auto": "社会化の重要性を示す。",
+      "explicit": "社会化の重要性を示す。",
+      "same": true
+    },
+    {
+      "key": "ja_long",
+      "start_s": 3.97,
+      "dur_s": 3.0,
+      "auto": "社会化の重要性を示すために用いられる。",
+      "explicit": "社会化の重要性を示すために用いられる。",
+      "same": true
+    },
+    {
+      "key": "ja_long",
+      "start_s": 3.97,
+      "dur_s": 4.0,
+      "auto": "社会化の重要性を示すために用いられる最も一般的な",
+      "explicit": "社会化の重要性を示すために用いられる最も一般的な",
+      "same": true
+    },
+    {
+      "key": "ja_long",
+      "start_s": 3.97,
+      "dur_s": 6.0,
+      "auto": "社会化の重要性を示すために用いられる最も一般的な方法の一つは育児。",
+      "explicit": "社会化の重要性を示すために用いられる最も一般的な方法の一つは育児。",
+      "same": true
+    },
+    {
+      "key": "en_short",
+      "start_s": 0.39,
+      "dur_s": 1.0,
+      "auto": "Congress began.",
+      "explicit": "Congress began.",
+      "same": true
+    },
+    {
+      "key": "en_short",
+      "start_s": 0.39,
+      "dur_s": 2.0,
+      "auto": "Congress began funding the obscenity",
+      "explicit": "Congress began funding the obscenity",
+      "same": true
+    },
+    {
+      "key": "en_short",
+      "start_s": 0.39,
+      "dur_s": 3.0,
+      "auto": "Congress began funding the Obscenity Initiative.",
+      "explicit": "Congress began funding the Obscenity Initiative.",
+      "same": true
+    },
+    {
+      "key": "en_short",
+      "start_s": 0.39,
+      "dur_s": 4.0,
+      "auto": "Congress began funding the Obscenity Initiative in fiscal two thousand.",
+      "explicit": "Congress began funding the Obscenity Initiative in fiscal two thousand.",
+      "same": true
+    },
+    {
+      "key": "en_short",
+      "start_s": 0.39,
+      "dur_s": 6.0,
+      "auto": "Congress began funding the Obscenity Initiative in fiscal 2005 and specified that the FBI must",
+      "explicit": "Congress began funding the Obscenity Initiative in fiscal 2005 and specified that the FBI must.",
+      "same": false
+    },
+    {
+      "key": "en_long",
+      "start_s": 1.16,
+      "dur_s": 1.0,
+      "auto": "appropriate use of",
+      "explicit": "appropriate use of",
+      "same": true
+    },
+    {
+      "key": "en_long",
+      "start_s": 1.16,
+      "dur_s": 2.0,
+      "auto": "appropriate use of blogs.",
+      "explicit": "appropriate use of blogs.",
+      "same": true
+    },
+    {
+      "key": "en_long",
+      "start_s": 1.16,
+      "dur_s": 3.0,
+      "auto": "Appropriate use of blogs can empower students.",
+      "explicit": "Appropriate use of blogs can empower students.",
+      "same": true
+    },
+    {
+      "key": "en_long",
+      "start_s": 1.16,
+      "dur_s": 4.0,
+      "auto": "Appropriate use of blogs can empower students to become more",
+      "explicit": "Appropriate use of blogs can empower students to become more",
+      "same": true
+    },
+    {
+      "key": "en_long",
+      "start_s": 1.16,
+      "dur_s": 6.0,
+      "auto": "Appropriate use of blogs can empower students to become more analytical and critical through active",
+      "explicit": "Appropriate use of blogs can empower students to become more analytical and critical through active",
+      "same": true
+    }
+  ],
+  "full": {
+    "ja_short": {
+      "duration_s": 10.02,
+      "text": "ロスビー数が小さいほど、磁気判定に関して星の活性が低下するわけです。",
+      "times_s": [
+        2.972466468811035,
+        2.9571781158447266,
+        2.917936325073242
+      ]
+    },
+    "ja_long": {
+      "duration_s": 24.72,
+      "text": "社会化の重要性を示すために用いられる最も一般的な方法の1つは、育児放棄、不運、または故意の虐待によって成長過程で大人によって社会への適応が阻まれた子供たちの数少ない不幸な事例を取り上げることです。",
+      "times_s": [
+        4.755731105804443,
+        7.049905300140381,
+        7.318981647491455
+      ]
+    },
+    "en_short": {
+      "duration_s": 10.02,
+      "text": "Congress began funding the Obscenity Initiative in fiscal 2005 and specified that the FBI must devote 10 agents to adult pornography.",
+      "times_s": [
+        3.009956121444702,
+        2.974179744720459,
+        3.062209129333496
+      ]
+    },
+    "en_long": {
+      "duration_s": 25.68,
+      "text": "Appropriate use of blogs can empower students to become more analytical and critical. Through actively responding to Internet materials, students can define their positions in the context of others, writing as well outline with their perspectives on particular issues. (RockTiv, 2002)",
+      "times_s": [
+        6.18297266960144,
+        3.794083595275879,
+        5.9171411991119385
+      ]
+    },
+    "bcn_verbatim": {
+      "text": "Yesterday it was, uh, 35 degrees in Barcelona, but today the temperature will go go down to minus, uh, 20 degrees.",
+      "times_s": [
+        2.714930295944214
+      ]
+    },
+    "bcn_clean": {
+      "text": "Yesterday it was 35 degrees in Barcelona, but today the temperature will go down to minus 20 degrees.",
+      "times_s": [
+        2.5365138053894043
+      ]
+    }
+  }
+}

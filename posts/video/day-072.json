@@ -2,13 +2,13 @@
   "day": 72,
   "project": "Cohere Transcribe 2",
   "slug": "cohere-transcribe-2",
-  "tagline": "Cohere Labs' open-weight speech recognition model, run on CPU only",
+  "tagline": "Cohere Labs' open-weight speech recognition model, run on CPU and GPU",
   "source_url": "huggingface.co/CohereLabs/cohere-transcribe-2.0",
   "license": "Apache-2.0",
   "scenes": [
     {
       "type": "title",
-      "narration": "Day 72: Cohere Transcribe 2, an open-weight speech recognition model from Cohere Labs, run with no GPU at all."
+      "narration": "Day 72: Cohere Transcribe 2, an open-weight speech recognition model from Cohere Labs, run on a CPU and a desktop GPU."
     },
     {
       "type": "overview",
@@ -24,31 +24,110 @@
       "type": "architecture",
       "heading": "How it works",
       "nodes": [
-        {"id": "audio", "label": "Audio clip", "sub": "16kHz mono wav", "pos": [0, 0]},
-        {"id": "processor", "label": "Processor", "sub": "apply_transcription_request", "pos": [1, 0]},
-        {"id": "encoder", "label": "Encoder", "sub": "FastConformer + RoPE", "pos": [0, 1]},
-        {"id": "decoder", "label": "Decoder", "sub": "GQA transformer", "pos": [1, 1]},
-        {"id": "timestamps", "label": "Word timestamps", "sub": "10ms resolution", "pos": [0, 2]},
-        {"id": "transcript", "label": "Transcript", "sub": "verbatim / clean", "pos": [1, 2]}
+        {
+          "id": "audio",
+          "label": "Audio clip",
+          "sub": "16kHz mono wav",
+          "pos": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "processor",
+          "label": "Processor",
+          "sub": "apply_transcription_request",
+          "pos": [
+            1,
+            0
+          ]
+        },
+        {
+          "id": "encoder",
+          "label": "Encoder",
+          "sub": "FastConformer + RoPE",
+          "pos": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "decoder",
+          "label": "Decoder",
+          "sub": "GQA transformer",
+          "pos": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "timestamps",
+          "label": "Word timestamps",
+          "sub": "10ms resolution",
+          "pos": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "transcript",
+          "label": "Transcript",
+          "sub": "verbatim / clean",
+          "pos": [
+            1,
+            2
+          ]
+        }
       ],
       "edges": [
-        {"from": "audio", "to": "processor", "label": "mel spec"},
-        {"from": "processor", "to": "encoder", "label": "features"},
-        {"from": "encoder", "to": "decoder", "label": "cross-attn"},
-        {"from": "encoder", "to": "timestamps", "label": "alignment"},
-        {"from": "decoder", "to": "transcript", "label": "tokens"}
+        {
+          "from": "audio",
+          "to": "processor",
+          "label": "mel spec"
+        },
+        {
+          "from": "processor",
+          "to": "encoder",
+          "label": "features"
+        },
+        {
+          "from": "encoder",
+          "to": "decoder",
+          "label": "cross-attn"
+        },
+        {
+          "from": "encoder",
+          "to": "timestamps",
+          "label": "alignment"
+        },
+        {
+          "from": "decoder",
+          "to": "transcript",
+          "label": "tokens"
+        }
       ],
       "steps": [
         {
-          "focus": ["audio", "processor", "encoder"],
+          "focus": [
+            "audio",
+            "processor",
+            "encoder"
+          ],
           "narration": "Audio first becomes a log-mel spectrogram, then a FastConformer encoder with rotary embeddings extracts acoustic features."
         },
         {
-          "focus": ["encoder", "decoder", "transcript"],
+          "focus": [
+            "encoder",
+            "decoder",
+            "transcript"
+          ],
           "narration": "A transformer decoder with grouped-query attention generates the transcript, in verbatim mode with fillers, or a cleaned-up dictation mode."
         },
         {
-          "focus": ["encoder", "timestamps"],
+          "focus": [
+            "encoder",
+            "timestamps"
+          ],
           "narration": "Two small heads on that same encoder time every word, down to ten-millisecond resolution."
         }
       ]
@@ -56,17 +135,17 @@
     {
       "type": "finding",
       "heading": "What we found",
-      "stat": "4/4",
-      "caption": "Our CPU-only transcripts and word timestamps matched the model's own published reference outputs exactly.",
+      "stat": "17/20",
+      "caption": "Clips cut from the speech onset: auto-detect and explicit language gave identical text in 17 of 20 cases on CPU.",
       "lines": [
-        "language=None   -> stray 'B' inserted",
-        "language=\"ja\"    -> correct output"
+        "0.0-2.0s  (silence)  -> \"\"",
+        "2.33-4.33s (speech)  -> full text"
       ],
-      "narration": "Running entirely on a four-core CPU, our transcripts and word timestamps matched the model's own published reference outputs exactly. But asking it to auto-detect the language on a clear ten-second clip introduced an error that explicit language selection avoided."
+      "narration": "A two-second clip first returned an empty string, which looked like a weakness. But speech starts at 2.43 seconds, so that clip was silence. Cut from the onset, even one-second clips transcribed fine. On an RTX 5060 Ti, ten seconds of audio took 0.64 seconds."
     },
     {
       "type": "outro",
-      "narration": "Source, license and the Japanese write-up are linked below, along with the full code on GitHub."
+      "narration": "Source, license, the Japanese write-up and the full code are linked below."
     }
   ]
 }
