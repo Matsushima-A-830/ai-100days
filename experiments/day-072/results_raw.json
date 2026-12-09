@@ -1,0 +1,989 @@
+{
+  "ja_short": {
+    "path": "audio/ja_jp-1744__row_000641.wav",
+    "duration_s": 10.02,
+    "sr": 16000,
+    "verbatim": {
+      "text": "ロスビー数が小さいほど、磁気判定に関して星の活性が低下するわけです。",
+      "infer_time_s": 2.8993513584136963
+    },
+    "clean": {
+      "text": "ロスビー数が小さいほど、磁気判定に関して星の活性が低下するわけです。",
+      "infer_time_s": 2.9827969074249268
+    },
+    "timestamps": {
+      "infer_time_s": 2.8370838165283203,
+      "chunks": [
+        {
+          "text": "ロ",
+          "timestamp": [
+            2.4,
+            2.57
+          ]
+        },
+        {
+          "text": "ス",
+          "timestamp": [
+            2.57,
+            2.64
+          ]
+        },
+        {
+          "text": "ビ",
+          "timestamp": [
+            2.64,
+            2.8
+          ]
+        },
+        {
+          "text": "ー",
+          "timestamp": [
+            2.8,
+            2.96
+          ]
+        },
+        {
+          "text": "数",
+          "timestamp": [
+            2.96,
+            3.04
+          ]
+        },
+        {
+          "text": "が",
+          "timestamp": [
+            3.04,
+            3.2
+          ]
+        },
+        {
+          "text": "小",
+          "timestamp": [
+            3.2,
+            3.44
+          ]
+        },
+        {
+          "text": "さい",
+          "timestamp": [
+            3.44,
+            3.6
+          ]
+        },
+        {
+          "text": "ほど",
+          "timestamp": [
+            3.6,
+            3.76
+          ]
+        },
+        {
+          "text": "気",
+          "timestamp": [
+            3.92,
+            4.0
+          ]
+        },
+        {
+          "text": "判",
+          "timestamp": [
+            4.0,
+            4.08
+          ]
+        },
+        {
+          "text": "定",
+          "timestamp": [
+            4.24,
+            4.4
+          ]
+        },
+        {
+          "text": "に",
+          "timestamp": [
+            4.4,
+            4.48
+          ]
+        },
+        {
+          "text": "関",
+          "timestamp": [
+            4.48,
+            4.8
+          ]
+        },
+        {
+          "text": "して",
+          "timestamp": [
+            4.8,
+            4.96
+          ]
+        },
+        {
+          "text": "星",
+          "timestamp": [
+            4.96,
+            5.2
+          ]
+        },
+        {
+          "text": "の",
+          "timestamp": [
+            5.2,
+            5.28
+          ]
+        },
+        {
+          "text": "活",
+          "timestamp": [
+            5.28,
+            5.44
+          ]
+        },
+        {
+          "text": "性",
+          "timestamp": [
+            5.44,
+            5.6
+          ]
+        },
+        {
+          "text": "が",
+          "timestamp": [
+            5.6,
+            5.76
+          ]
+        },
+        {
+          "text": "低",
+          "timestamp": [
+            5.76,
+            5.92
+          ]
+        },
+        {
+          "text": "下",
+          "timestamp": [
+            5.92,
+            6.08
+          ]
+        },
+        {
+          "text": "する",
+          "timestamp": [
+            6.08,
+            6.24
+          ]
+        },
+        {
+          "text": "わけ",
+          "timestamp": [
+            6.24,
+            6.48
+          ]
+        },
+        {
+          "text": "です",
+          "timestamp": [
+            6.48,
+            6.8
+          ]
+        }
+      ],
+      "energy_onset_s": 2.43
+    }
+  },
+  "ja_long": {
+    "path": "audio/ja_jp-1961__row_000592.wav",
+    "duration_s": 24.72,
+    "sr": 16000,
+    "verbatim": {
+      "text": "社会化の重要性を示すために用いられる最も一般的な方法の1つは、育児放棄、不運、または故意の虐待によって成長過程で大人によって社会への適応が阻まれた子供たちの数少ない不幸な事例を取り上げることです。",
+      "infer_time_s": 6.1219823360443115
+    },
+    "clean": {
+      "text": "社会化の重要性を示すために用いられる最も一般的な方法の1つは、育児放棄、不運、または故意の虐待によって成長過程で大人によって社会への適応が阻まれた子供たちの数少ない不幸な事例を取り上げることです。",
+      "infer_time_s": 6.780394554138184
+    },
+    "timestamps": {
+      "infer_time_s": 6.881402492523193,
+      "chunks": [
+        {
+          "text": "社",
+          "timestamp": [
+            4.0,
+            4.4
+          ]
+        },
+        {
+          "text": "会",
+          "timestamp": [
+            4.4,
+            4.48
+          ]
+        },
+        {
+          "text": "化",
+          "timestamp": [
+            4.48,
+            4.64
+          ]
+        },
+        {
+          "text": "の",
+          "timestamp": [
+            4.64,
+            4.8
+          ]
+        },
+        {
+          "text": "重",
+          "timestamp": [
+            4.8,
+            5.2
+          ]
+        },
+        {
+          "text": "要",
+          "timestamp": [
+            5.2,
+            5.36
+          ]
+        },
+        {
+          "text": "性",
+          "timestamp": [
+            5.36,
+            5.44
+          ]
+        },
+        {
+          "text": "を",
+          "timestamp": [
+            5.44,
+            5.52
+          ]
+        },
+        {
+          "text": "示",
+          "timestamp": [
+            5.52,
+            5.92
+          ]
+        },
+        {
+          "text": "す",
+          "timestamp": [
+            5.92,
+            6.0
+          ]
+        },
+        {
+          "text": "ため",
+          "timestamp": [
+            6.0,
+            6.16
+          ]
+        },
+        {
+          "text": "に",
+          "timestamp": [
+            6.16,
+            6.24
+          ]
+        },
+        {
+          "text": "用",
+          "timestamp": [
+            6.24,
+            6.32
+          ]
+        },
+        {
+          "text": "い",
+          "timestamp": [
+            6.32,
+            6.64
+          ]
+        },
+        {
+          "text": "ら",
+          "timestamp": [
+            6.64,
+            6.72
+          ]
+        },
+        {
+          "text": "れる",
+          "timestamp": [
+            6.72,
+            7.04
+          ]
+        },
+        {
+          "text": "最",
+          "timestamp": [
+            7.12,
+            7.44
+          ]
+        },
+        {
+          "text": "も",
+          "timestamp": [
+            7.44,
+            7.52
+          ]
+        },
+        {
+          "text": "一",
+          "timestamp": [
+            7.52,
+            7.6
+          ]
+        },
+        {
+          "text": "般",
+          "timestamp": [
+            7.6,
+            7.92
+          ]
+        },
+        {
+          "text": "的",
+          "timestamp": [
+            8.0,
+            8.16
+          ]
+        },
+        {
+          "text": "な",
+          "timestamp": [
+            8.16,
+            8.32
+          ]
+        },
+        {
+          "text": "方",
+          "timestamp": [
+            8.32,
+            8.72
+          ]
+        },
+        {
+          "text": "法",
+          "timestamp": [
+            8.72,
+            8.8
+          ]
+        },
+        {
+          "text": "の",
+          "timestamp": [
+            8.8,
+            8.88
+          ]
+        },
+        {
+          "text": "1",
+          "timestamp": [
+            8.88,
+            9.04
+          ]
+        },
+        {
+          "text": "つ",
+          "timestamp": [
+            9.04,
+            9.2
+          ]
+        },
+        {
+          "text": "は",
+          "timestamp": [
+            9.2,
+            9.44
+          ]
+        },
+        {
+          "text": "育",
+          "timestamp": [
+            9.68,
+            9.92
+          ]
+        },
+        {
+          "text": "児",
+          "timestamp": [
+            9.92,
+            10.0
+          ]
+        },
+        {
+          "text": "放",
+          "timestamp": [
+            10.0,
+            10.48
+          ]
+        },
+        {
+          "text": "不",
+          "timestamp": [
+            10.72,
+            10.88
+          ]
+        },
+        {
+          "text": "運",
+          "timestamp": [
+            10.88,
+            11.12
+          ]
+        },
+        {
+          "text": "ま",
+          "timestamp": [
+            11.53,
+            11.6
+          ]
+        },
+        {
+          "text": "た",
+          "timestamp": [
+            11.6,
+            11.76
+          ]
+        },
+        {
+          "text": "は",
+          "timestamp": [
+            11.76,
+            11.92
+          ]
+        },
+        {
+          "text": "故",
+          "timestamp": [
+            12.0,
+            12.24
+          ]
+        },
+        {
+          "text": "意",
+          "timestamp": [
+            12.24,
+            12.32
+          ]
+        },
+        {
+          "text": "の",
+          "timestamp": [
+            12.32,
+            12.4
+          ]
+        },
+        {
+          "text": "待",
+          "timestamp": [
+            12.8,
+            12.88
+          ]
+        },
+        {
+          "text": "によ",
+          "timestamp": [
+            12.88,
+            12.96
+          ]
+        },
+        {
+          "text": "って",
+          "timestamp": [
+            12.96,
+            13.36
+          ]
+        },
+        {
+          "text": "成",
+          "timestamp": [
+            13.52,
+            14.0
+          ]
+        },
+        {
+          "text": "長",
+          "timestamp": [
+            14.0,
+            14.08
+          ]
+        },
+        {
+          "text": "過",
+          "timestamp": [
+            14.08,
+            14.16
+          ]
+        },
+        {
+          "text": "程",
+          "timestamp": [
+            14.16,
+            14.4
+          ]
+        },
+        {
+          "text": "で",
+          "timestamp": [
+            14.4,
+            14.56
+          ]
+        },
+        {
+          "text": "大",
+          "timestamp": [
+            14.56,
+            14.96
+          ]
+        },
+        {
+          "text": "人",
+          "timestamp": [
+            14.96,
+            15.04
+          ]
+        },
+        {
+          "text": "によ",
+          "timestamp": [
+            15.04,
+            15.2
+          ]
+        },
+        {
+          "text": "って",
+          "timestamp": [
+            15.2,
+            15.52
+          ]
+        },
+        {
+          "text": "社",
+          "timestamp": [
+            15.52,
+            15.68
+          ]
+        },
+        {
+          "text": "会",
+          "timestamp": [
+            15.68,
+            15.92
+          ]
+        },
+        {
+          "text": "へ",
+          "timestamp": [
+            15.92,
+            16.0
+          ]
+        },
+        {
+          "text": "の",
+          "timestamp": [
+            16.0,
+            16.08
+          ]
+        },
+        {
+          "text": "適",
+          "timestamp": [
+            16.08,
+            16.32
+          ]
+        },
+        {
+          "text": "応",
+          "timestamp": [
+            16.56,
+            16.64
+          ]
+        },
+        {
+          "text": "が",
+          "timestamp": [
+            16.64,
+            16.8
+          ]
+        },
+        {
+          "text": "ま",
+          "timestamp": [
+            17.12,
+            17.28
+          ]
+        },
+        {
+          "text": "れた",
+          "timestamp": [
+            17.28,
+            17.44
+          ]
+        },
+        {
+          "text": "子",
+          "timestamp": [
+            17.44,
+            17.61
+          ]
+        },
+        {
+          "text": "供",
+          "timestamp": [
+            17.61,
+            17.84
+          ]
+        },
+        {
+          "text": "たち",
+          "timestamp": [
+            17.84,
+            18.08
+          ]
+        },
+        {
+          "text": "の",
+          "timestamp": [
+            18.08,
+            18.32
+          ]
+        },
+        {
+          "text": "数",
+          "timestamp": [
+            18.72,
+            18.96
+          ]
+        },
+        {
+          "text": "少",
+          "timestamp": [
+            18.96,
+            19.2
+          ]
+        },
+        {
+          "text": "ない",
+          "timestamp": [
+            19.2,
+            19.36
+          ]
+        },
+        {
+          "text": "不",
+          "timestamp": [
+            19.36,
+            19.44
+          ]
+        },
+        {
+          "text": "幸",
+          "timestamp": [
+            19.44,
+            19.76
+          ]
+        },
+        {
+          "text": "な",
+          "timestamp": [
+            19.76,
+            19.84
+          ]
+        },
+        {
+          "text": "事",
+          "timestamp": [
+            19.84,
+            20.08
+          ]
+        },
+        {
+          "text": "例",
+          "timestamp": [
+            20.08,
+            20.16
+          ]
+        },
+        {
+          "text": "を",
+          "timestamp": [
+            20.16,
+            20.24
+          ]
+        },
+        {
+          "text": "取",
+          "timestamp": [
+            20.24,
+            20.48
+          ]
+        },
+        {
+          "text": "り",
+          "timestamp": [
+            20.48,
+            20.72
+          ]
+        },
+        {
+          "text": "上げ",
+          "timestamp": [
+            20.72,
+            20.8
+          ]
+        },
+        {
+          "text": "る",
+          "timestamp": [
+            20.8,
+            20.88
+          ]
+        },
+        {
+          "text": "こと",
+          "timestamp": [
+            20.88,
+            21.04
+          ]
+        },
+        {
+          "text": "です",
+          "timestamp": [
+            21.04,
+            21.6
+          ]
+        }
+      ],
+      "energy_onset_s": 4.07
+    }
+  },
+  "en_short": {
+    "path": "audio/en_us-1671__row_000110.wav",
+    "duration_s": 10.02,
+    "sr": 16000,
+    "verbatim": {
+      "text": "Congress began funding the Obscenity Initiative in fiscal 2005 and specified that the FBI must devote 10 agents to adult pornography.",
+      "infer_time_s": 2.9803829193115234
+    },
+    "clean": {
+      "text": "Congress began funding the Obscenity Initiative in fiscal 2005 and specified that the FBI must devote 10 agents to adult pornography.",
+      "infer_time_s": 3.207872152328491
+    },
+    "timestamps": {
+      "infer_time_s": 2.8298377990722656,
+      "chunks": [
+        {
+          "text": "Congress",
+          "timestamp": [
+            0.46,
+            0.89
+          ]
+        },
+        {
+          "text": "began",
+          "timestamp": [
+            0.89,
+            1.24
+          ]
+        },
+        {
+          "text": "funding",
+          "timestamp": [
+            1.24,
+            1.59
+          ]
+        },
+        {
+          "text": "the",
+          "timestamp": [
+            1.59,
+            1.72
+          ]
+        },
+        {
+          "text": "Obscenity",
+          "timestamp": [
+            1.74,
+            2.57
+          ]
+        },
+        {
+          "text": "Initiative",
+          "timestamp": [
+            2.72,
+            3.42
+          ]
+        },
+        {
+          "text": "in",
+          "timestamp": [
+            3.47,
+            3.6
+          ]
+        },
+        {
+          "text": "fiscal",
+          "timestamp": [
+            3.6,
+            3.98
+          ]
+        },
+        {
+          "text": "2005",
+          "timestamp": [
+            3.98,
+            4.76
+          ]
+        },
+        {
+          "text": "and",
+          "timestamp": [
+            4.81,
+            4.93
+          ]
+        },
+        {
+          "text": "specified",
+          "timestamp": [
+            4.93,
+            5.5
+          ]
+        },
+        {
+          "text": "that",
+          "timestamp": [
+            5.5,
+            5.62
+          ]
+        },
+        {
+          "text": "the",
+          "timestamp": [
+            5.62,
+            5.73
+          ]
+        },
+        {
+          "text": "FBI",
+          "timestamp": [
+            5.73,
+            6.18
+          ]
+        },
+        {
+          "text": "must",
+          "timestamp": [
+            6.18,
+            6.4
+          ]
+        },
+        {
+          "text": "devote",
+          "timestamp": [
+            6.4,
+            6.74
+          ]
+        },
+        {
+          "text": "10",
+          "timestamp": [
+            6.74,
+            6.92
+          ]
+        },
+        {
+          "text": "agents",
+          "timestamp": [
+            6.92,
+            7.35
+          ]
+        },
+        {
+          "text": "to",
+          "timestamp": [
+            7.35,
+            7.51
+          ]
+        },
+        {
+          "text": "adult",
+          "timestamp": [
+            7.51,
+            7.87
+          ]
+        },
+        {
+          "text": "pornography.",
+          "timestamp": [
+            7.87,
+            8.6
+          ]
+        }
+      ],
+      "energy_onset_s": 0.49
+    }
+  },
+  "en_long": {
+    "path": "audio/en_us-1852__row_000300.wav",
+    "duration_s": 25.68,
+    "sr": 16000,
+    "verbatim": {
+      "text": "Appropriate use of blogs can empower students to become more analytical and critical. Through actively responding to Internet materials, students can define their positions in the context of others, writing as well outline with their perspectives on particular issues. (RockTiv, 2002)",
+      "infer_time_s": 5.297770977020264
+    },
+    "clean": {
+      "text": "Appropriate use of blogs can empower students to become more analytical and critical. Through actively responding to Internet materials, students can define their positions in the context of others, writing as well outline with their perspectives on particular issues. (RockTiv, 2002)",
+      "infer_time_s": 5.710120916366577
+    }
+  },
+  "short_clip_lang_detect": [
+    {
+      "clip_s": 2.0,
+      "lang_arg": "auto",
+      "text": "",
+      "infer_time_s": 0.9058365821838379
+    },
+    {
+      "clip_s": 2.0,
+      "lang_arg": "explicit-ja",
+      "text": "",
+      "infer_time_s": 0.6522865295410156
+    },
+    {
+      "clip_s": 3.5,
+      "lang_arg": "auto",
+      "text": "ロスビー数が小さい。",
+      "infer_time_s": 1.343104600906372
+    },
+    {
+      "clip_s": 3.5,
+      "lang_arg": "explicit-ja",
+      "text": "ロスビー数が小さい。",
+      "infer_time_s": 1.0137135982513428
+    },
+    {
+      "clip_s": 10.02,
+      "lang_arg": "auto",
+      "text": "ロスB数が小さいほど磁気判定に関して星の活性が低下するわけです。",
+      "infer_time_s": 2.5868098735809326
+    },
+    {
+      "clip_s": 10.02,
+      "lang_arg": "explicit-ja",
+      "text": "ロスビー数が小さいほど、磁気判定に関して星の活性が低下するわけです。",
+      "infer_time_s": 2.656663656234741
+    }
+  ],
+  "quickstart_sanity": {
+    "text": "Their thermal behavior is not as steady as large caves on Earth that often maintain a fairly constant temperature, but is consistent with these being deep holes in the ground, said Glenn Cushing of the United States Geological Survey Astrogeology Team and of Northern Arizona University located in Flagstaff, Arizona.",
+    "infer_time_s": 6.796783924102783
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "day": 72,
+  "project": "Cohere Transcribe 2",
+  "slug": "cohere-transcribe-2",
+  "tagline": "Cohere Labs' open-weight speech recognition model, run on CPU only",
+  "source_url": "huggingface.co/CohereLabs/cohere-transcribe-2.0",
+  "license": "Apache-2.0",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 72: Cohere Transcribe 2, an open-weight speech recognition model from Cohere Labs, run with no GPU at all."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "2B-parameter Conformer encoder-decoder, 14 languages",
+        "Verbatim mode keeps fillers, clean mode removes them",
+        "Outputs word-level timestamps and detects the language"
+      ],
+      "narration": "This two billion parameter model transcribes 14 languages, times every word, and can keep filler words or clean them out."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {"id": "audio", "label": "Audio clip", "sub": "16kHz mono wav", "pos": [0, 0]},
+        {"id": "processor", "label": "Processor", "sub": "apply_transcription_request", "pos": [1, 0]},
+        {"id": "encoder", "label": "Encoder", "sub": "FastConformer + RoPE", "pos": [0, 1]},
+        {"id": "decoder", "label": "Decoder", "sub": "GQA transformer", "pos": [1, 1]},
+        {"id": "timestamps", "label": "Word timestamps", "sub": "10ms resolution", "pos": [0, 2]},
+        {"id": "transcript", "label": "Transcript", "sub": "verbatim / clean", "pos": [1, 2]}
+      ],
+      "edges": [
+        {"from": "audio", "to": "processor", "label": "mel spec"},
+        {"from": "processor", "to": "encoder", "label": "features"},
+        {"from": "encoder", "to": "decoder", "label": "cross-attn"},
+        {"from": "encoder", "to": "timestamps", "label": "alignment"},
+        {"from": "decoder", "to": "transcript", "label": "tokens"}
+      ],
+      "steps": [
+        {
+          "focus": ["audio", "processor", "encoder"],
+          "narration": "Audio first becomes a log-mel spectrogram, then a FastConformer encoder with rotary embeddings extracts acoustic features."
+        },
+        {
+          "focus": ["encoder", "decoder", "transcript"],
+          "narration": "A transformer decoder with grouped-query attention generates the transcript, in verbatim mode with fillers, or a cleaned-up dictation mode."
+        },
+        {
+          "focus": ["encoder", "timestamps"],
+          "narration": "Two small heads on that same encoder time every word, down to ten-millisecond resolution."
+        }
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "4/4",
+      "caption": "Our CPU-only transcripts and word timestamps matched the model's own published reference outputs exactly.",
+      "lines": [
+        "language=None   -> stray 'B' inserted",
+        "language=\"ja\"    -> correct output"
+      ],
+      "narration": "Running entirely on a four-core CPU, our transcripts and word timestamps matched the model's own published reference outputs exactly. But asking it to auto-detect the language on a clear ten-second clip introduced an error that explicit language selection avoided."
+    },
+    {
+      "type": "outro",
+      "narration": "Source, license and the Japanese write-up are linked below, along with the full code on GitHub."
+    }
+  ]
+}
