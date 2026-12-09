@@ -2817,3 +2817,39 @@
 - 検証難易度: 中〜高。Apache-2.0でローカルOllamaモデルを使えば追加の有料APIキー不要(Claude Code自身のサブスクリプション経由でも動作する可能性がある)。ただし実際の攻撃チェーンを試すには自分で用意した脆弱な検証対象(DVWA等の意図的に脆弱なDocker環境)が別途必要で、安全な検証環境の構築に時間がかかる可能性がある。
 - 見栄え: 高い(「AIエージェントに自律的なレッドチーム攻撃をやらせてみた」はインパクトがあるが、本チャレンジは既にstrix・shannon・PyRIT風ツール・Claude-BugHunter等「自律型AIペネトレーションテスト」系を複数回扱っており新規性は薄め。採用する場合は「16エージェント構成によるマルチステップ攻撃チェーンの自動化」という差別化軸、かつ検証環境・倫理面の明記が必須)。
 - 状態: 未選択
+
+### [2026-12-09] cactus-compute/cactus — テキスト・音声・画像をワンパッケージでローカル実行するエッジAI向けPythonライブラリ
+
+- 出典: https://github.com/cactus-compute/cactus (Apache-2.0。本日2026-12-09のGitHub Trending Pythonで+73star/日、累計15,328star)
+- 概要: `pip install cactus-compute`だけで、ツール呼び出し・構造化データ抽出用の小型LLM「Needle」、7言語対応の音声認識「Whistle」、画像説明用の「Mirage」の3モダリティをローカル実行できるPythonライブラリ。追加で`cactus-mlx`を入れるとApple Silicon上でのLLM実行にも対応する。README記載のクイックスタートは`@cactus.tool`デコレータでPython関数をツール化して`Cactus(tools=[...]).run(...)`を呼ぶだけ、音声は`cactus.transcribe("clip.wav")`、画像は`cactus.Mirage().describe("photo.png")`で動く。
+- 日本語記事件数: Zenn 0件 / Qiita 0件(Whistleコンポーネントへの言及が1件あるがcactus-compute/cactus本体の検証記事ではない) / note 1件(画像認識コンポーネント「Mirage」単体の紹介記事はあるが、cactus本体や音声・ツール呼び出しを含めた検証記事は未検出)
+- 検証難易度: 低。Apache-2.0、APIキー不要、GPU不要(初回実行時にモデル重みをダウンロードしキャッシュするのみ)。pip一発導入でテキスト・音声・画像の3モダリティを同一セッション内で試せるため6時間以内に収まる見込み。
+- 見栄え: 高い。「1つのpipパッケージでツール呼び出し・音声認識・画像説明がすべてローカルCPUで動く」という点を、各モダリティの入力/出力をそのまま並べるだけでBefore/After的に見せやすい。Whistleの対応言語に日本語が含まれない点(英独仏西伊蘭波の7言語)は実際に試して裏取りできる具体的な検証ポイントになる。
+- 状態: 未選択
+
+### [2026-12-09] hindsightai/hindsight — 「記憶するだけでなく学習する」AIエージェント向け長期記憶エンジン
+
+- 出典: https://github.com/hindsightai/hindsight (MIT。本日2026-12-09のGitHub Trending Pythonで+1,563star/日、累計68,280star)
+- 概要: 会話ログや文書を「記憶バンク」に保存するretain・検索するrecall・記憶を分析して要約・教訓に再構成するreflectの3操作で、単なる会話履歴の保持(RAG的な検索)ではなく経験から学習し続けるエージェント記憶を実現するOSS。PostgreSQL+pgvector(DockerクイックスタートならDBも同梱)またはOracle AI Database 23aiをバックエンドに使い、LLMプロバイダはOpenAI/Anthropic等の有料APIキー方式だけでなくOllama・LM Studio・llama.cppなどローカルモデルにも対応する。
+- 日本語記事件数: Zenn 4件 / Qiita 2件 / note 2件(「HindsightをGPUなしローカルで日本語運用するための設定ガイド」等、既に複数の日本語検証記事が出ている)
+- 検証難易度: 中。MITでローカルOllama等を使えば追加の有料APIキー不要。Dockerクイックスタート(`docker run`一発でAPI+Postgres+Web UIが立ち上がる)があるためセットアップ自体は6時間以内に収まる見込みだが、retain→recall→reflectの差を見せるにはある程度の会話ログを事前に用意する必要がある。
+- 見栄え: 中〜高。既にZenn/Qiita/noteで複数の紹介・設定記事が出ているため「導入してみた」だけでは新規性が薄い。1件のZenn記事が指摘する「既定の埋め込みモデルは英語専用で日本語recallに影響する」という具体的な制約を実際に日本語の会話ログで検証し、本当に劣化するかを実測するなど差別化した切り口が必要。
+- 状態: 未選択
+
+### [2026-12-09] jamiepine/voicebox — 9種のTTSエンジン・23言語対応のローカルファースト音声クローン・ディクテーションスタジオ
+
+- 出典: https://github.com/jamiepine/voicebox (コア部分はMIT。配布されるデスクトップ/サーバーバイナリはGPL-3.0コンポーネントを含むためGPL-3.0扱い、デフォルト音声モデルの一つOmniVoiceはCC-BY-NC〈非商用〉。本日2026-12-09のGitHub Trending Pythonで+277star/日、累計62,361star)
+- 概要: 短い音声サンプルから声をクローンし、既定エンジンQwen3-TTSを含む9種のTTSエンジン・23言語で読み上げを生成できる、ElevenLabs/WisprFlowのローカルファースト代替。システム全体で使えるホットキー付きディクテーション機能や、REST API・MCPサーバー経由でAIエージェント自身にクローンした声で話させる機能も持つ。処理はすべて自分のPC上で行われ、音声データは外部送信されない。
+- 日本語記事件数: Zenn 0件(クローン検出の一般論に触れるタンジェントな記事は1件あるがVoicebox自体の検証記事ではない) / Qiita 0件 / note 4件(「ElevenLabsの代替になるか試した」等、既に複数の日本語検証記事が出ている)
+- 検証難易度: 中。インストーラ/Docker Compose(`docker compose up`)なら比較的早いが、ソースビルドはBun・Rust・Python 3.12・Tauri前提が必要でやや重い。GPUは任意(CPUでも動くが遅い)、APIキー不要。音声クローンの検証には自分自身の声の録音サンプルを用意する(著作権・肖像権上、他人や著名人の声は使わない)。
+- 見栄え: 高い。自分の声の原音とクローン後の読み上げ音声をBefore/After的に比較できるが、既にnoteで複数の「ElevenLabs代替として試した」記事が出ているため新規性はやや薄い。採用する場合は「ディクテーション機能」や「MCPサーバー経由でAIエージェントにクローン音声で話させる」など他記事が触れていない切り口が必要。ライセンスが機能ごとに異なる(コアMIT/バイナリGPL-3.0/OmniVoiceモデルCC-BY-NC非商用)点は記事中で必ず明記する。
+- 状態: 未選択
+
+### [2026-12-09] CursorTouch/Windows-MCP — Windows UI Automationベースのコンピュータ操作MCPサーバー
+
+- 出典: https://github.com/CursorTouch/Windows-MCP (MIT。本日2026-12-09のGitHub Trending Pythonで+44star/日、累計12,671star)
+- 概要: スクリーンショットや画像認識モデルに頼らず、Windows UI Automationを使ってクリック・入力・ショートカット・アプリ起動・ファイル操作・PowerShell実行をMCPツールとして公開するサーバー。Claude Code/Claude Desktop/Gemini CLI等のMCPクライアントから`uvx windows-mcp serve`で呼び出せ、ビジョンモデル非依存のため任意のLLMと組み合わせられる。
+- 日本語記事件数: Zenn 1件(2025年10月時点のComputer Use系MCPサーバー調査記事内で言及、当時約3,000star) / Qiita 0件(MCP全般のトラブルシュート記事はあるがWindows-MCP固有の検証記事ではない) / note 3件(個人開発者による導入・活用記事が複数あり)
+- 検証難易度: 高。MIT・APIキー不要でセットアップ自体は`uvx windows-mcp serve`一発と軽いが、**Windows 10/11自体が前提**(本Routineのクラウド実行環境はLinuxのため動作確認不可)。人間のローカルPCがWindowsでない場合は検証自体が成立しないため、採用前にローカル環境がWindowsかどうかの確認が必須。
+- 見栄え: 中。「AIエージェントにWindows PCを直接操作させる」というデモ自体は分かりやすく、Claude Codeから実際にアプリ起動・ファイル整理などを行わせるBefore/After動画は見栄えが良い。ただしOS要件の制約が大きく、既にnoteで個人開発者による導入記事も複数出ているため、採用する場合は検証環境(Windows機)の確保を最優先で確認すること。
+- 状態: 未選択
