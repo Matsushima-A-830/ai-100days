@@ -69,8 +69,9 @@ en_plain   -> results: [{"city": "Lagos", "temp_c": 27, "sky": "clear"}]  // 天
 ja_plain   -> results: [{"city": "Lagos", "temp_c": 27, "sky": "clear"}]  // 同上
 ```
 
-2回目以降の`reasoning`フィールドは "All three tasks completed. Respond with concrete values."
-のように、実際には存在しない複数タスクをこなしたかのような文言になっていた。
+3回目・4回目の`reasoning`フィールドは "All three tasks completed. Respond with concrete values." /
+"All three tasks completed. Respond with summary." のように、実際には存在しない複数タスクをこなしたかのような文言になっていた
+(2回目は "User asked a question, respond with the concrete values from the results.")。
 つまり同一インスタンスを使い回すと、2問目以降のクエリ内容が実質無視され、
 最初のツール呼び出し結果を繰り返し返すだけになった。
 
@@ -133,15 +134,18 @@ FLEURSテスト音声(日本語2本・英語2本、16kHzモノラルWAV)で実�
 | `ja_jp-1744__row_000641.wav` | `"ja"`明示 | `RuntimeError: unknown language ja` で例外 |
 | `ja_jp-1961__row_000592.wav`(日本語25秒) | なし(auto-detect) | `language: "pl"`と誤検出。出力は `"Dziękuję bardzo."`(ポーランド語で「どうもありがとう」) |
 | `ja_jp-1961__row_000592.wav` | `"ja"`明示 | `RuntimeError: unknown language ja` で例外 |
-| `en_us-1671__row_000110.wav`(英語10秒) | なし(auto-detect) | `language: "en"`、`"Congress began funding the Occinity Initiative in fiscal 2005 and specified that the FBI must devote ten agents to adult pornography."`(正しく認識) |
+| `en_us-1671__row_000110.wav`(英語10秒) | なし(auto-detect) | `language: "en"`、`"Congress began funding the Occinity Initiative in fiscal 2005 and specified that the FBI must devote ten agents to adult pornography."`(言語は正しく検出。大意は合っているが"Obscenity"を"Occinity"と誤認識) |
 | `en_us-1671__row_000110.wav` | `"en"`明示 | auto-detectと同一の結果 |
-| `en_us-1852__row_000300.wav`(英語26秒) | なし/`"en"` | いずれも同一の正常なテキストを出力 |
+| `en_us-1852__row_000300.wav`(英語26秒) | なし/`"en"` | いずれも同一のテキストを出力。`"A appropriate use of blogs ... Supers can define their oppositions ... or active 2,000 in two."` と、"students"→"Supers"、"positions"→"oppositions"、末尾の引用部分(Day 072のCohere出力では"(RockTiv, 2002)")→"active 2,000 in two"などの誤認識を含む |
 
 **日本語音声を投げると、対応7言語のいずれかに誤判定され、元の音声内容と無関係な
 文章をそれらしく生成してしまう**(無音や記号化ではなく流暢な文として出力される点が
 特に紛らわしい)。`language="ja"`を明示指定すれば`RuntimeError`で即座に失敗するため、
 対応言語を事前にチェックしていれば安全に弾けることもわかった。英語音声は
-auto-detect・明示指定のいずれでも正しく文字起こしできた。
+auto-detect・明示指定のいずれでも言語を正しく判定し、同一のテキストを出力した。ただし
+Day 072でCohere Transcribe 2が同じ音声に出した文字起こし("Obscenity Initiative"、
+"students can define their positions"など)と比べると、固有名詞や一部の単語に誤認識があり、
+大意は取れるが逐語的に正確とは言えない。
 
 ### 推論速度(`run_timing.py`実測値、10秒クリップ×3トライアル)
 
@@ -179,10 +183,25 @@ auto-detect・明示指定のいずれでも正しく文字起こしできた。
  ]}
 ```
 
-黄色い円・黒いバナー・文字領域の存在そのものは検出できたが、**文字領域を"text"
-としてしか検出せず、実際の文字列("CACTUS DAY 073 TEST")は出力に含まれなかった**。
-`describe()`は物体検出+属性記述(色・形・位置)であり、OCR(文字認識)は行わないと
-確認できた(別メソッド`extract()`でのフォーム抽出は今回未検証)。
+> **訂正(ローカル追試、セクション5)**: 当初ここでは「文字列は出力に含まれず、`describe()`はOCRを行わない」と
+> 書いていたが、これは`objects`フィールドだけを見た誤りだった。`local/mirage_results.json`の同じ実行結果の
+> トップレベルには`text`フィールドがあり、文字列が読み取られていた(下記)。
+
+`objects`では文字領域は"text"という物体として検出されるだけだが、`describe()`の戻り値には
+`objects`とは別に`text`フィールド(OCR結果)があり、実際の文字列を読み取っていた。
+
+```json
+"text": [
+  {"string": "CACTUS DAY073 TEST", "bbox": [94, 771, 800, 856], "score": 0.387},
+  {"string": "O73", "bbox": [500, 782, 639, 848], "score": 0.325}
+],
+"reasoning": "lang: en | yellow circle, black banner, white text on beige | ... | text on banner is read as a label | cannot know the brand or message"
+```
+
+"CACTUS DAY 073 TEST"を、"DAY"と"073"の間のスペースが抜けた形で読み取れている。一方で、
+"073"の部分を"O73"(先頭が英字のO)として重複検出した低スコア(0.325)の候補も含まれていた。
+図形だけの`shapes.png`では`text`は空配列で、`reasoning`にも"no text or numbers to read"と出ていた。
+(別メソッド`extract()`でのフォーム抽出は今回未検証)
 
 ### 推論速度(`run_timing.py`実測値、`shapes.png`×3トライアル)
 
@@ -204,5 +223,73 @@ auto-detect・明示指定のいずれでも正しく文字起こしできた。
 - Needle(ツール呼び出し)も日本語クエリで正しく動かず、文脈を使い回すと前回の
   ツール呼び出し結果を繰り返すだけになったり、ツールがあるのに「ツールが無い」と
   誤判断したりする挙動が見られた。英語クエリでは同じ構成で正しく動いた。
-- Mirage(画像説明)は図形の色・形・位置を正しく検出できたが、画像内の文字列は
-  "text"という領域検出のみで、実際の文字内容(OCR)は出力しなかった。
+- Mirage(画像説明)は図形の色・形・位置を正しく検出し、画像内の文字列も`text`フィールドで
+  "CACTUS DAY073 TEST"と読み取った(スペース1つの欠落と、"O73"という重複候補あり)。
+- 以上の出力は、Ryzen 7 7700のローカルPCでもWhistleの日本語10秒クリップの誤訳文面を除いて同じだった
+  (セクション5)。
+
+## 5. ローカル追試(AMD Ryzen 7 7700 / RAM 30GiB / WSL2)
+
+実行環境: AMD Ryzen 7 7700 8-Core(16スレッド)、RAM 30GiB、WSL2(Linux 6.6)、Python 3.14.7、
+`cactus-compute` v4.3.1。RTX 5060 Tiを搭載しているが、実行中に`nvidia-smi`でGPUを使うプロセスは
+見られず、cactus-computeはCPUで動いていた。README記載のコマンドどおりにvenvを作ってインストールし、
+5本のスクリプトをそのまま実行した。出力は`local/ryzen7700/`に保存した。
+
+### 5.1 Routine環境の出力との比較
+
+速度・`confidence`・`score`などの数値を除いて、JSONの中身を突き合わせた。
+
+```
+== needle_results.json        (差分: confidence 0.001〜0.004程度、peak_ram_mbのみ)
+== needle_results_fresh.json  (差分: confidence 0.002〜0.018程度、peak_ram_mbのみ)
+== whistle_results.json
+  DIFF .ja_short.None.result.text
+    routine: Non sono visto di qualsiasi ecologica, anche in Italia ci si deve fosse una cassetta e il cassetto è la chiesa.
+    local  : Non sono visto di qualsiasi ecologia che ha anche iniciato, se non casseva, telecaso dell'attivismo.
+== mirage_results.json        (差分: score 0.001〜0.003、bbox 1px程度のみ)
+```
+
+- Needle: 1-A・1-Bとも、`type`・`reasoning`・`results`が全クエリで完全一致した。
+  同一インスタンスでの「Lagos結果の繰り返し」、新規インスタンスでの「No tool available」「日本語の指示文を`city`に渡す」も再現した。
+- Whistle: 言語判定(ja_short→`it`、ja_long→`pl`)、`RuntimeError: unknown language ja`、ja_longの"Dziękuję bardzo."、
+  英語2本の出力は完全一致した。**ja_shortの誤訳文面だけが変わり、別のイタリア語の文になった。**
+  ローカルで同じクリップを同一インスタンス3回・新規インスタンス2回文字起こしすると、5回とも同じ文面だったため、
+  同じマシンでは決定的で、マシン(CPU)が変わると文面が変わる、ということになる。
+- Mirage: 物体・色・形・`text`(OCR結果)の文字列は完全一致した。
+
+### 5.2 速度
+
+`run_timing.py`(各3トライアル)の結果。
+
+| 指標 | Routine環境 (Xeon 4コア) | ローカル (Ryzen 7 7700) |
+|---|---|---|
+| Needle ロード | 0.72秒 | 0.40秒 |
+| Needle `run()` 1回 | 0.21〜0.24秒 | 0.09〜0.10秒 |
+| Whistle ロード | 0.14秒 | 0.21秒 |
+| Whistle 10秒音声 | 1.19〜1.38秒 | 0.47〜0.49秒 |
+| Mirage ロード | 0.20秒 | 0.26秒 |
+| Mirage `describe()` 1回 | 1.27〜1.53秒 | 0.49〜0.54秒 |
+
+`run_needle.py`(1-A)でのNeedleはprefill 1,581〜1,979 tok/s、decode 1,088〜1,286 tok/s、peak RAM 147.9MB
+(1-Bは125.8MB)だった。
+
+### 5.3 ダウンロードサイズとオフライン動作
+
+`~/.cache/huggingface/hub`の各モデルディレクトリはシンボリックリンクを辿らないと28K程度に見えるが、
+`du -shL`で実体を数えると以下のとおりで、合計約72MBになり、Routine環境の計測と一致した。
+
+```
+$ du -shL ~/.cache/huggingface/hub/models--Cactus-Compute--*/
+996K  models--Cactus-Compute--cactus/
+21M   models--Cactus-Compute--mirage/
+34M   models--Cactus-Compute--needle3/
+17M   models--Cactus-Compute--whistle/
+```
+
+`HF_HUB_OFFLINE=1`でもWhistleがロード(0.17秒)・文字起こしできた。
+
+```
+$ HF_HUB_OFFLINE=1 CACTUS_TELEMETRY=0 python -c "import cactus,time; t=time.time(); w=cactus.Whistle(); print('offline load',time.time()-t); print(w.transcribe('experiments/day-073/audio/en_us-1671__row_000110.wav')['text'][:80])"
+offline load 0.17129826545715332
+Congress began funding the Occinity Initiative in fiscal 2005 and specified that
+```

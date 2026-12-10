@@ -12,13 +12,15 @@ GitHub TrendingのPythonで急上昇していた[`cactus-compute/cactus`](https:
 
 結論を先に書く。
 
-- **3モダリティとも、CPUのみ・GPU無し・APIキー無しで実際に動いた。** モデル重みの合計ダウンロードサイズは約72MBと小さく、ロード時間は各0.1〜0.7秒、1回の推論も1〜2秒台だった。
+- **3モダリティとも、CPUのみ・GPU無し・APIキー無しで実際に動いた。** モデル重みの合計ダウンロードサイズは約72MBと小さく、ロード時間は各0.1〜0.7秒、1回の推論はXeon 4 vCPUでも0.2〜1.5秒程度だった。
 - **「初回ダウンロード後はオフラインで動く」という主張は実機で確認できた。** `HF_HUB_OFFLINE=1`を付けて再実行しても問題なく動いた。
 - **日本語音声をWhistleに投げると、対応7言語のどれかに誤判定され、元の音声と無関係な文章をそれらしく生成してしまう。** 無音や記号化ではなく、流暢な文として出力されるのが紛らわしい。言語を明示指定すれば`RuntimeError`で安全に失敗することも確認した。
 - Needle(ツール呼び出し)も日本語クエリでは正しく動かず、前回のツール呼び出し結果を繰り返すだけになったり、ツールが登録されているのに「ツールが無い」と誤判断したりする挙動が見られた。
+- Mirage(画像説明)は図形の色・形を正しく検出し、画像内の文字列も`text`フィールドで読み取った。
+- 手元のRyzen 7 7700のPCでも、日本語音声の誤訳の文面以外は同じ出力になり、推論は約2.5倍速かった。
 
 出典: https://github.com/cactus-compute/cactus (Apache-2.0。2026-12-09のGitHub Trending Pythonで+73star/日、累計15,328star)
-検証環境: Intel(R) Xeon(R) Processor @ 2.10GHz、4 vCPU、RAM 15GiB、GPUなし
+検証環境: (1) Intel(R) Xeon(R) Processor @ 2.10GHz、4 vCPU、RAM 15GiB、GPUなし (2) AMD Ryzen 7 7700、RAM 30GiB、WSL2(GPUは搭載しているがcactus-computeはCPUで実行)
 
 ## cactus-computeの概要
 
@@ -43,11 +45,14 @@ Requires: huggingface_hub, Pillow, pydantic
 初回実行後のダウンロード容量を確認した。
 
 ```
-$ du -sh ~/.cache/huggingface/hub
-72M    /root/.cache/huggingface/hub
+$ du -shL ~/.cache/huggingface/hub/models--Cactus-Compute--*/
+996K  models--Cactus-Compute--cactus/
+21M   models--Cactus-Compute--mirage/
+34M   models--Cactus-Compute--needle3/
+17M   models--Cactus-Compute--whistle/
 ```
 
-4モデル(ランタイム本体含む)で合計72MBと、エッジ向けを名乗るだけあって軽量だった。
+シンボリックリンクの先の実体を数えると、4モデル(ランタイム本体含む)で合計約72MBと、エッジ向けを名乗るだけあって軽量だった。
 
 ## Needle: ツール呼び出しを試す
 
@@ -68,7 +73,7 @@ with cactus.Cactus(tools=[get_weather]) as agent:
 実行結果は正しく`get_weather(city="Lagos")`が呼ばれ、`[{"city": "Lagos", "temp_c": 27, "sky": "clear"}]`が返った。
 ロード時間は0.71秒、decode速度は609〜678 tok/s、peak RAMは124.7MBだった。
 
-ここで同じエージェントインスタンスのまま、続けて別のクエリを投げてみた。
+ここで同じエージェントインスタンスのまま、別のクエリを投げてみた。
 
 ```python
 agent.run("東京の天気を教えてください。")
@@ -78,7 +83,7 @@ agent.run("こんにちはと一言だけ返してください。")
 
 3つとも、**最初の"Lagos"のツール呼び出し結果がそのまま返ってきた。**
 "東京の天気"と聞いても"Lagos"のまま、天気と無関係な「一言だけ返してください」という指示でも"Lagos"のままだった。
-`reasoning`フィールドには"All three tasks completed. Respond with concrete values."のように、実際には存在しない複数タスクをこなしたかのような文言が入っていた。
+3つ目と4つ目の`reasoning`フィールドには"All three tasks completed. Respond with concrete values."のように、実際には存在しない複数タスクをこなしたかのような文言が入っていた。
 
 文脈の持ち越しを疑い、クエリごとに新しい`Cactus`インスタンスを作って同じ4クエリを実行し直した。
 
@@ -135,7 +140,9 @@ RuntimeError: unknown language ja
 
 対応外の言語コードを渡すと例外を投げて安全に止まる。
 対応言語を事前にバリデーションしておけば、ハルシネーションした誤字幕を出す事故は防げるとわかった。
-比較のため英語音声(10秒・26秒)も試したが、auto-detect・`language="en"`明示指定のいずれでも正しく文字起こしできた。
+比較のため英語音声(10秒・26秒)も試すと、auto-detect・`language="en"`明示指定のいずれでも言語は"en"と正しく判定され、同じテキストが出た。
+ただし文字起こしそのものは完璧ではなく、"Obscenity Initiative"が"Occinity Initiative"に、"students can define their positions"が"Supers can define their oppositions"になるなど、固有名詞や一部の単語に誤認識があった。
+大意は取れるが、逐語的な正確さはDay 072で試した2BパラメータのCohere Transcribe 2に及ばない。
 ロード時間は0.14秒、10秒クリップの文字起こしは1.19〜1.38秒だった。
 
 ## Mirage: 画像説明を試す
@@ -163,12 +170,51 @@ RuntimeError: unknown language ja
    {"name": "yellow circle", "description": {"color": "yellow", "shape": "circle"}},
    {"name": "black banner",  "description": {"color": "black", "shape": "rectangular"}},
    {"name": "text",          "description": {"color": "white"}}
+ ],
+ "text": [
+   {"string": "CACTUS DAY073 TEST", "score": 0.387},
+   {"string": "O73",                "score": 0.325}
  ]}
 ```
 
-黄色い円と黒いバナーの存在は正しく検出できたが、**文字領域は"text"としか出力されず、実際の文字列("CACTUS DAY 073 TEST")は出てこなかった。**
-`describe()`は物体検出と属性記述(色・形・位置)が主目的で、OCR(文字認識)は行わないということが実際に動かしてわかった(フォームの値を抜き出す`extract()`メソッドは今回未検証)。
+`objects`の中では、文字は"text"という名前の物体として検出されるだけだった。
+筆者は最初この`objects`だけを見て「OCRはしない」と判断していたが、戻り値を見直すと`objects`とは別に`text`フィールドがあり、文字列が読み取られていた。
+"DAY"と"073"の間のスペースが抜けている点と、"073"の部分を"O73"(先頭が英字のO)として重複検出した低スコアの候補が混ざる点を除けば、バナーの文字は読めている。
+図形だけの1枚目では`text`は空配列で、`reasoning`フィールドにも"no text or numbers to read"と出ていた。
+戻り値のキーが`scene`・`objects`・`text`・`relations`など複数に分かれているので、使う側はどのキーを見るかを意識する必要がある(フォームの値を抜き出す`extract()`メソッドは今回未検証)。
 ロード時間は0.20秒、画像説明は1.27〜1.53秒だった。
+
+## ローカルPCで同じスクリプトを実行する
+
+手元のPC(AMD Ryzen 7 7700、RAM 30GiB、WSL2、Python 3.14.7)でも、READMEのコマンドどおりにインストールして5本の検証スクリプトをそのまま実行した。
+RTX 5060 Tiを積んだPCだが、実行中に`nvidia-smi`でGPUを使うプロセスは見られず、cactus-computeはCPUで動いていた。
+
+出力のJSONを、速度や`confidence`・`score`などの数値を除いてXeonマシンの結果と突き合わせると、差分は1か所だけだった。
+
+```
+== whistle_results.json
+  DIFF .ja_short.None.result.text
+    routine: Non sono visto di qualsiasi ecologica, anche in Italia ci si deve fosse una cassetta e il cassetto è la chiesa.
+    local  : Non sono visto di qualsiasi ecologia che ha anche iniciato, se non casseva, telecaso dell'attivismo.
+```
+
+Needleの「Lagosの繰り返し」「No tool available」「日本語の指示文を`city`に渡す」、Whistleの言語誤判定(it/pl)と`RuntimeError`、Mirageの物体とOCR結果は、すべて同じだった。
+変わったのは日本語10秒クリップの誤訳文面だけで、言語判定は同じ"it"のまま、別のイタリア語の文になった。
+手元のPCで同じクリップを同一インスタンスで3回、新規インスタンスで2回文字起こしすると、5回とも同じ文面だった。
+同じマシンなら毎回同じ誤訳が出て、マシンが変わると誤訳の中身が変わる。
+誤訳の文面そのものには意味が無いことが、この差からもわかる。
+
+速度は`run_timing.py`(各3回)で比べた。
+
+| 指標 | Xeon 4 vCPU | Ryzen 7 7700 |
+|---|---|---|
+| Needle `run()` 1回 | 0.21〜0.24秒 | 0.09〜0.10秒 |
+| Whistle 10秒音声 | 1.19〜1.38秒 | 0.47〜0.49秒 |
+| Mirage `describe()` 1回 | 1.27〜1.53秒 | 0.49〜0.54秒 |
+
+ロード時間はどちらも0.1〜0.7秒台で、推論はRyzen 7 7700の方が約2.5倍速かった。
+Ryzen 7 7700ではNeedleのdecode速度が1,088〜1,286 tok/sだった。
+`HF_HUB_OFFLINE=1`を付けた再実行もこちらで動いた。
 
 ## まとめ
 
@@ -176,7 +222,10 @@ RuntimeError: unknown language ja
 合計72MBという軽さと、0.1〜0.7秒のロード時間、オフライン動作も実機で確認できた点は素直に評価できる。
 一方で、日本語の扱いには明確な限界があった。
 Whistleは対応外言語の音声を流暢な誤訳文としてハルシネーションし、Needleも日本語クエリのルーティングに失敗した。
-いずれも言語を明示指定したり、英語で指示したりすれば安定して動くため、「日本語非対応の軽量モデル」という前提を把握して使う分には実用に耐えると感じた。
+Whistleは言語を明示指定すれば対応外の言語を`RuntimeError`で弾けるし、Needleも英語で指示すれば正しく動いた。
+「日本語非対応の軽量モデル」という前提を把握して使う分には実用に耐えると感じた。
+Mirageについては、戻り値の一部のキーだけを見て「できない」と判断しかけた。
+構造化された出力を返すツールは、結論を書く前に戻り値のキーを全部確認するべきだという教訓も残った。
 
 ## 参考
 

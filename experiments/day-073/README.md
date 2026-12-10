@@ -62,3 +62,4 @@ python3 -m venv .venv-day073
 - `local/whistle_results.json`: 日本語・英語音声の文字起こし結果(auto-detect/明示指定)
 - `local/mirage_results.json`: 画像説明結果
 - `local/timing_results.json`: 3モダリティのロード時間・推論時間(各3トライアル)
+- `local/ryzen7700/`: 上記5本をローカルPC(AMD Ryzen 7 7700、WSL2、Python 3.14.7)で再実行した出力(`results.md`セクション5)

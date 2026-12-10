@@ -1,0 +1,107 @@
+{
+  "en_weather": {
+    "query": "What's the weather in Lagos?",
+    "result": {
+      "type": "respond",
+      "success": true,
+      "error": null,
+      "error_code": null,
+      "reason": null,
+      "function_calls": [],
+      "suppressed_calls": [],
+      "reasoning": "User asked a question, respond with the weather value.",
+      "confidence": 0.9927,
+      "prefill_tps": 1979.2,
+      "decode_tps": 1286.1,
+      "peak_ram_mb": 147.9,
+      "results": [
+        {
+          "city": "Lagos",
+          "temp_c": 27,
+          "sky": "clear"
+        }
+      ],
+      "stop_reason": "done"
+    },
+    "elapsed_s": 0.09054732322692871
+  },
+  "ja_weather": {
+    "query": "東京の天気を教えてください。",
+    "result": {
+      "type": "respond",
+      "success": true,
+      "error": null,
+      "error_code": null,
+      "reason": null,
+      "function_calls": [],
+      "suppressed_calls": [],
+      "reasoning": "User asked a question, respond with the concrete values from the results.",
+      "confidence": 0.9862,
+      "prefill_tps": 1601.1,
+      "decode_tps": 1160.3,
+      "peak_ram_mb": 147.9,
+      "results": [
+        {
+          "city": "Lagos",
+          "temp_c": 27,
+          "sky": "clear"
+        }
+      ],
+      "stop_reason": "done"
+    },
+    "elapsed_s": 0.11285924911499023
+  },
+  "en_plain": {
+    "query": "Please just say hello in one short sentence.",
+    "result": {
+      "type": "respond",
+      "success": true,
+      "error": null,
+      "error_code": null,
+      "reason": null,
+      "function_calls": [],
+      "suppressed_calls": [],
+      "reasoning": "All three tasks completed. Respond with concrete values.",
+      "confidence": 0.9653,
+      "prefill_tps": 1581.4,
+      "decode_tps": 1087.6,
+      "peak_ram_mb": 147.9,
+      "results": [
+        {
+          "city": "Lagos",
+          "temp_c": 27,
+          "sky": "clear"
+        }
+      ],
+      "stop_reason": "done"
+    },
+    "elapsed_s": 0.08913159370422363
+  },
+  "ja_plain": {
+    "query": "こんにちはと一言だけ返してください。",
+    "result": {
+      "type": "respond",
+      "success": true,
+      "error": null,
+      "error_code": null,
+      "reason": null,
+      "function_calls": [],
+      "suppressed_calls": [],
+      "reasoning": "All three tasks completed. Respond with summary.",
+      "confidence": 0.9234,
+      "prefill_tps": 1588.1,
+      "decode_tps": 1120.4,
+      "peak_ram_mb": 147.9,
+      "results": [
+        {
+          "city": "Lagos",
+          "temp_c": 27,
+          "sky": "clear"
+        }
+      ],
+      "stop_reason": "done"
+    },
+    "elapsed_s": 0.1298656463623047
+  },
+  "load_time_s": 6.147266149520874
+}
