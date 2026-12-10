@@ -1,0 +1,83 @@
+1
+00:00:00,000 --> 00:00:03,958
+Day 73: cactus-compute, a single Python package for
+
+2
+00:00:03,958 --> 00:00:08,226
+tool-calling, speech recognition and image description,
+
+3
+00:00:08,226 --> 00:00:10,321
+all running locally on CPU.
+
+4
+00:00:10,771 --> 00:00:14,775
+cactus-compute bundles three small models behind one API:
+
+5
+00:00:14,775 --> 00:00:17,725
+Needle for tool calls, Whistle for speech,
+
+6
+00:00:17,725 --> 00:00:19,271
+and Mirage for vision.
+
+7
+00:00:19,271 --> 00:00:23,345
+It runs on CPU and works offline after the first download.
+
+8
+00:00:23,795 --> 00:00:27,431
+A text query goes to Needle, audio goes to Whistle,
+
+9
+00:00:27,431 --> 00:00:29,428
+and an image goes to Mirage,
+
+10
+00:00:29,428 --> 00:00:31,852
+all through the same Cactus class.
+
+11
+00:00:32,302 --> 00:00:36,261
+The first call for each module pulls its model from Hugging
+
+12
+00:00:36,261 --> 00:00:39,616
+Face; together the three weigh about 72 megabytes.
+
+13
+00:00:40,066 --> 00:00:43,335
+After that, everything is cached locally,
+
+14
+00:00:43,335 --> 00:00:47,799
+so later calls run fully offline with no network needed.
+
+15
+00:00:48,249 --> 00:00:51,929
+Whistle's seven supported languages don't include Japanese.
+
+16
+00:00:51,929 --> 00:00:55,735
+Thrown a Japanese clip, auto-detect guessed Italian or Polish
+
+17
+00:00:55,735 --> 00:00:59,540
+and generated fluent, unrelated sentences instead of failing.
+
+18
+00:00:59,540 --> 00:01:02,784
+Naming the language explicitly raised a clear error.
+
+19
+00:01:03,234 --> 00:01:05,680
+If you pick a lightweight local AI toolkit,
+
+20
+00:01:05,680 --> 00:01:08,752
+check its supported languages before you trust what it
+
+21
+00:01:08,752 --> 00:01:09,434
+transcribes.

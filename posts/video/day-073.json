@@ -1,0 +1,75 @@
+{
+  "day": 73,
+  "project": "cactus",
+  "slug": "cactus",
+  "tagline": "One pip package for local tool-calling, speech and vision inference",
+  "source_url": "github.com/cactus-compute/cactus",
+  "license": "Apache-2.0",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 73: cactus-compute, a single Python package for tool-calling, speech recognition and image description, all running locally on CPU."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "One pip install, three local AI modules",
+        "Runs fully on CPU, no GPU or API key",
+        "Models download once, then work offline"
+      ],
+      "narration": "cactus-compute bundles three small models behind one API: Needle for tool calls, Whistle for speech, and Mirage for vision. It runs on CPU and works offline after the first download."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {"id": "input", "label": "User input", "sub": "text / audio / image", "pos": [0, 0], "span": 3},
+        {"id": "needle", "label": "Needle", "sub": "tool-calling LLM", "pos": [0, 1]},
+        {"id": "whistle", "label": "Whistle", "sub": "ASR, 7 languages", "pos": [1, 1]},
+        {"id": "mirage", "label": "Mirage", "sub": "image description", "pos": [2, 1]},
+        {"id": "hub", "label": "Hugging Face Hub", "sub": "weights, ~72MB total", "pos": [0, 2], "span": 3},
+        {"id": "cache", "label": "Local cache", "sub": "offline after first run", "pos": [0, 3], "span": 3}
+      ],
+      "edges": [
+        {"from": "input", "to": "needle", "label": "query"},
+        {"from": "input", "to": "whistle", "label": "audio"},
+        {"from": "input", "to": "mirage", "label": "image"},
+        {"from": "needle", "to": "hub", "label": "download"},
+        {"from": "whistle", "to": "hub", "label": "download"},
+        {"from": "mirage", "to": "hub", "label": "download"},
+        {"from": "hub", "to": "cache", "label": "cache"}
+      ],
+      "steps": [
+        {
+          "focus": ["input", "needle", "whistle", "mirage"],
+          "narration": "A text query goes to Needle, audio goes to Whistle, and an image goes to Mirage, all through the same Cactus class."
+        },
+        {
+          "focus": ["needle", "whistle", "mirage", "hub"],
+          "narration": "The first call for each module pulls its model from Hugging Face; together the three weigh about 72 megabytes."
+        },
+        {
+          "focus": ["hub", "cache"],
+          "narration": "After that, everything is cached locally, so later calls run fully offline with no network needed."
+        }
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "7 → 0",
+      "caption": "Whistle supports seven languages, not Japanese. Fed a Japanese clip anyway, it picked a wrong language and invented fluent, unrelated text.",
+      "lines": [
+        "auto-detect ja -> it",
+        "auto-detect ja -> pl",
+        "lang=\"ja\" -> RuntimeError"
+      ],
+      "narration": "Whistle's seven supported languages don't include Japanese. Thrown a Japanese clip, auto-detect guessed Italian or Polish and generated fluent, unrelated sentences instead of failing. Naming the language explicitly raised a clear error."
+    },
+    {
+      "type": "outro",
+      "narration": "If you pick a lightweight local AI toolkit, check its supported languages before you trust what it transcribes."
+    }
+  ]
+}

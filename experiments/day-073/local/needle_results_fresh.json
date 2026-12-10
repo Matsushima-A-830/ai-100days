@@ -1,0 +1,94 @@
+{
+  "en_weather": {
+    "query": "What's the weather in Lagos?",
+    "result": {
+      "type": "respond",
+      "success": true,
+      "error": null,
+      "error_code": null,
+      "reason": null,
+      "function_calls": [],
+      "suppressed_calls": [],
+      "reasoning": "User asked a question, respond with the weather value.",
+      "confidence": 0.993,
+      "prefill_tps": 691.2,
+      "decode_tps": 651.2,
+      "peak_ram_mb": 124.5,
+      "results": [
+        {
+          "city": "Lagos",
+          "temp_c": 27,
+          "sky": "clear"
+        }
+      ],
+      "stop_reason": "done"
+    },
+    "elapsed_s": 0.20513176918029785
+  },
+  "ja_weather": {
+    "query": "東京の天気を教えてください。",
+    "result": {
+      "type": "call",
+      "success": true,
+      "error": null,
+      "error_code": null,
+      "reason": null,
+      "function_calls": [],
+      "suppressed_calls": [],
+      "reasoning": "No tool available for weather queries.",
+      "confidence": 0.9145,
+      "prefill_tps": 668.9,
+      "decode_tps": 712.0,
+      "peak_ram_mb": 124.5,
+      "results": [],
+      "stop_reason": "done"
+    },
+    "elapsed_s": 0.0956878662109375
+  },
+  "en_plain": {
+    "query": "Please just say hello in one short sentence.",
+    "result": {
+      "type": "call",
+      "success": true,
+      "error": null,
+      "error_code": null,
+      "reason": null,
+      "function_calls": [],
+      "suppressed_calls": [],
+      "reasoning": "'one short sentence' -> short sentence. No tool available for sending text.",
+      "confidence": 0.6105,
+      "prefill_tps": 688.2,
+      "decode_tps": 691.0,
+      "peak_ram_mb": 124.5,
+      "results": [],
+      "stop_reason": "done"
+    },
+    "elapsed_s": 0.06217813491821289
+  },
+  "ja_plain": {
+    "query": "こんにちはと一言だけ返してください。",
+    "result": {
+      "type": "respond",
+      "success": true,
+      "error": null,
+      "error_code": null,
+      "reason": null,
+      "function_calls": [],
+      "suppressed_calls": [],
+      "reasoning": "Result temp 27°C clear -> respond with that value",
+      "confidence": 0.6885,
+      "prefill_tps": 520.8,
+      "decode_tps": 657.6,
+      "peak_ram_mb": 124.5,
+      "results": [
+        {
+          "city": "こんにちはと一言だけ返してください。",
+          "temp_c": 27,
+          "sky": "clear"
+        }
+      ],
+      "stop_reason": "done"
+    },
+    "elapsed_s": 0.5730581283569336
+  }
+}
