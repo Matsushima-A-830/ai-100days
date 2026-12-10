@@ -1,0 +1,71 @@
+{
+  "ja_short": {
+    "None": {
+      "result": {
+        "text": "Non sono visto di qualsiasi ecologica, anche in Italia ci si deve fosse una cassetta e il cassetto è la chiesa.",
+        "language": "it",
+        "ttft_ms": 1029.1,
+        "decode_tps": 276.0
+      },
+      "elapsed_s": 1.2425765991210938
+    },
+    "ja": {
+      "error": "RuntimeError('unknown language ja')"
+    }
+  },
+  "ja_long": {
+    "None": {
+      "result": {
+        "text": "Dziękuję bardzo.",
+        "language": "pl",
+        "ttft_ms": 2345.7,
+        "decode_tps": 245.7
+      },
+      "elapsed_s": 2.525977849960327
+    },
+    "ja": {
+      "error": "RuntimeError('unknown language ja')"
+    }
+  },
+  "en_short": {
+    "None": {
+      "result": {
+        "text": "Congress began funding the Occinity Initiative in fiscal 2005 and specified that the FBI must devote ten agents to adult pornography.",
+        "language": "en",
+        "ttft_ms": 983.1,
+        "decode_tps": 277.1
+      },
+      "elapsed_s": 1.155360460281372
+    },
+    "en": {
+      "result": {
+        "text": "Congress began funding the Occinity Initiative in fiscal 2005 and specified that the FBI must devote ten agents to adult pornography.",
+        "language": "en",
+        "ttft_ms": 985.3,
+        "decode_tps": 270.4
+      },
+      "elapsed_s": 1.1601028442382812
+    }
+  },
+  "en_long": {
+    "None": {
+      "result": {
+        "text": "A appropriate use of blogs can empower students to become more analytical and critical through actively responding to internet materials. Supers can define their oppositions in the context of others, writing as well outline with their perspectives on particular issues, or active 2,000 in two.",
+        "language": "en",
+        "ttft_ms": 2433.7,
+        "decode_tps": 216.3
+      },
+      "elapsed_s": 2.8088366985321045
+    },
+    "en": {
+      "result": {
+        "text": "A appropriate use of blogs can empower students to become more analytical and critical through actively responding to internet materials. Supers can define their oppositions in the context of others, writing as well outline with their perspectives on particular issues, or active 2,000 in two.",
+        "language": "en",
+        "ttft_ms": 2475.3,
+        "decode_tps": 226.1
+      },
+      "elapsed_s": 2.8491904735565186
+    }
+  },
+  "load_time_s": 2.311873197555542
+}
