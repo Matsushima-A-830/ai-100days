@@ -1,0 +1,75 @@
+1
+00:00:00,000 --> 00:00:03,957
+Day 74: graphify, a tool that turns your codebase into a
+
+2
+00:00:03,957 --> 00:00:07,349
+knowledge graph that AI coding agents can query.
+
+3
+00:00:07,799 --> 00:00:10,838
+graphify parses code locally with Tree-sitter,
+
+4
+00:00:10,838 --> 00:00:13,216
+with no API key and no vector store.
+
+5
+00:00:13,216 --> 00:00:17,180
+Agents then ask the graph instead of grepping through files.
+
+6
+00:00:17,630 --> 00:00:20,231
+Code goes through a Tree-sitter extractor.
+
+7
+00:00:20,231 --> 00:00:22,955
+Calls, imports and inheritance become edges,
+
+8
+00:00:22,955 --> 00:00:25,060
+each tagged extracted or inferred.
+
+9
+00:00:25,510 --> 00:00:27,633
+Docs are optional and need an LLM.
+
+10
+00:00:27,633 --> 00:00:31,315
+graphify can reuse your local Claude Code command for this.
+
+11
+00:00:31,765 --> 00:00:36,258
+Agents query the graph through short CLI commands or an MCP
+
+12
+00:00:36,258 --> 00:00:38,314
+server with thirteen tools.
+
+13
+00:00:38,314 --> 00:00:40,217
+The HTML viewer draws it.
+
+14
+00:00:40,667 --> 00:00:44,599
+Offline, it graphed a hundred twenty two thousand lines in
+
+15
+00:00:44,599 --> 00:00:48,531
+nine seconds, with twenty five of twenty eight known calls
+
+16
+00:00:48,531 --> 00:00:50,226
+right and no false edges.
+
+17
+00:00:50,226 --> 00:00:52,870
+One missed call made it report no path.
+
+18
+00:00:53,320 --> 00:00:57,089
+Graphs save tokens, but check the answer against grep before
+
+19
+00:00:57,089 --> 00:00:57,905
+you trust it.
