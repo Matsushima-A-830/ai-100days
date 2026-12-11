@@ -51,6 +51,11 @@ unshare -rn $G/python ../mcp_client.py $G/graphify-mcp graphify-out/graph.json
 # 4) ドキュメントの意味解析(Claude Code CLIをLLMとして使う。出力先は別ディレクトリ)
 $G/graphify extract . --backend claude-cli --out /tmp/day074-sem
 
+# 4b) Claude Codeスキル経由(~/.claude/skills/graphify と ~/.claude/CLAUDE.md が作られる)
+$G/graphify install --platform claude
+cd ../skill_run && claude   # 起動後に /graphify . と入力
+cd ../sample_shop
+
 # 5) 大きめのコードベース(graphify自身のソース)で grep との比較
 cp -r $G/../lib/python3.12/site-packages/graphify /tmp/day074-big/graphify
 cd /tmp/day074-big && $G/graphify extract . --code-only && GRAPHIFY_BACKEND=none $G/graphify cluster-only .
@@ -63,6 +68,7 @@ $G/python /path/to/experiments/day-074/measure_tokens.py /tmp/day074-big $G/grap
 - `sample_shop/` — 検証用に自作した小さなPythonプロジェクト(12 .pyファイル+設計メモ1件、169行)。依存関係の正解を手で列挙できる規模にした
 - `sample_shop/graphify-out/` — コードのみモードの出力(`graph.json` / `GRAPH_REPORT.md` / `graph.html`)
 - `semantic_run1/`, `semantic_run2/` — `--backend claude-cli` で設計メモも含めて抽出したグラフとトークン消費量(2回実行)
+- `skill_run/` — Claude Code上で `/graphify .`(スキル経由)を実行したときの入力コピーと出力(`graphify-out/`)
 - `big_graph_GRAPH_REPORT.md` — graphify自身のソース(Python 112ファイル、約12.2万行)をグラフ化したレポート
 - `dump_edges.py` — graph.jsonのエッジ一覧を出力
 - `mcp_client.py` — graphify-mcp に stdio で接続し、ツール一覧と3つのツール呼び出しを試すクライアント

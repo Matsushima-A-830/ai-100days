@@ -552,7 +552,84 @@ $ graphify affected calculate_total
 
 → 2回とも、ドキュメント側の13ノードはコード側と非連結で、`affected calculate_total` はドキュメント側のノードだけを返した。
 ノード名の表記(大文字小文字など)はLLM出力なので回ごとに揺れた。
-なお、Claude Code上で `/graphify .`(スキル経由)を実行する経路は、`~/.claude` 配下にスキルを書き込むため今回は試していない。CLIの `extract --backend claude-cli` での結果である。
+### 9-2. Claude Code上で `/graphify .`(スキル経由)を実行した場合
+
+同じサンプルのコピー(`skill_run/`)で、Claude Codeのスキル経由でも試した。
+
+```
+$ graphify install --platform claude
+  skill installed  ->  /home/matsu/.claude/skills/graphify/SKILL.md
+  CLAUDE.md        ->  created at /home/matsu/.claude/CLAUDE.md
+```
+
+→ スキル本体(SKILL.md、52KB)に加えて、**ユーザー全体に効く `~/.claude/CLAUDE.md` が新規作成された**(内容は「`/graphify` と打たれたらスキルを使え」という3行)。
+
+スキルのStep 1(インタプリタ解決)は `uv tool run --from graphifyy python` を最優先で使う。このPCではuvのキャッシュにあった古い版が選ばれた:
+
+```
+$ cat graphify-out/.graphify_python
+/home/matsu/.cache/uv/archive-v0/Ng4ZtiXuzi4ISWvtdv2QU/bin/python
+$ $(cat graphify-out/.graphify_python) -c "import importlib.metadata as m; print(m.version('graphifyy'))"
+0.9.110
+```
+
+→ SKILL.mdは0.9.129のものなのに、実行されるPythonパッケージは0.9.110という食い違いが起きた。本検証では他の結果と揃えるため、`.graphify_python` を0.9.129のvenvに書き換えて続行した。
+
+スキルの流れ: ファイル検出 → AST抽出(ホスト側でPythonを実行)→ ドキュメントは**ホストのClaude Codeが `general-purpose` サブエージェントを起動して**意味解析(`references/extraction-spec.md` のプロンプトを渡す)→ マージ → クラスタリング → コミュニティ名はホストのClaude自身が付ける → HTML出力。
+
+```
+Detected 13 files            (code 12, document 1, ~523 words)
+AST: 46 nodes, 126 edges
+Cache: 0 files hit, 1 files need extraction
+(サブエージェント1体: 40,391 tokens, tool uses 2, 32.9秒)
+Coverage OK - every file a subagent reported was read to its last line
+Merged: 59 nodes, 142 edges (46 AST + 13 semantic)
+Graph: 62 nodes, 121 edges, 11 communities
+```
+
+サブエージェントの報告には、自分から次の注意が含まれていた:
+「The `Repository`, `SqliteRepository`, `InMemoryRepository`, `calculate_total` and `notify` nodes come from mentions in this doc, not from code. If the code extraction makes nodes for the same symbols, they will have different IDs, so expect possible duplicates when the graphs are merged.」
+
+`GRAPH_REPORT.md` の冒頭(全文は `skill_run/graphify-out/GRAPH_REPORT.md`):
+
+```
+## Corpus Check
+- Corpus is ~523 words - fits in a single context window. You may not need a graph.
+## Summary
+- 62 nodes · 121 edges · 11 communities (3 shown, 8 thin omitted)
+- Extraction: 88% EXTRACTED · 12% INFERRED · 0% AMBIGUOUS · INFERRED: 14 edges (avg confidence: 0.87)
+- Token cost: 0 input · 0 output
+```
+
+※ `Token cost: 0` はサブエージェントの使用量をチャンクJSONに書き戻す手順(SKILL.md Step B3)で、入力/出力の内訳が取得できず0のままにしたため。実際の使用量は上記の40,391トークン。
+
+連結性とクエリ:
+
+```
+components: [45, 13, 2, 1, 1]
+doc node ids: ['docs_design_calculate_total', 'docs_design_inmemoryrepository', ..., 'docs_design_repository', ...]
+doc<->code edges: []
+
+$ graphify callers calculate_total
+ambiguous: 'calculate_total' matches 2 definitions; disambiguate with Class.method or FILE:NAME:
+  docs/design.md:6  Tax (10%) is applied after the discount. The pricing rules live in `calculate_total`.
+  shop/services/pricing.py:17  def calculate_total(order: Order, customer: Customer) -> int:
+
+$ graphify affected calculate_total
+Affected nodes for calculate_total
+Depth: 2
+- Order flow [calls] docs/design.md:L10-16
+
+$ graphify chain checkout_demo apply_tax
+no call path from 'checkout_demo' to 'apply_tax'
+```
+
+→ スキル経由でもCLI経由(9節)と同じく、ドキュメント由来の13ノードはコード側と非連結になり、`affected calculate_total` はドキュメント側のノードだけを返した。
+コミュニティ分割でも、13ノードは丸ごと1つのコミュニティ(「Design Notes Concepts」)になった。
+
+原因の考察: extraction-spec.md のノードID規則は「`{ファイルの相対パス(拡張子なし)}_{シンボル名}`」で、AST側とIDを一致させて重複を防ぐためのもの。
+しかしドキュメント内で言及されたシンボルにこの規則を当てはめると、stemはドキュメント自身のパス(`docs/design.md` → `docs_design`)になるため、`docs_design_calculate_total` とコード側の `shop_services_pricing_calculate_total` は構造的に一致しない。
+CLI経路・スキル経路の計3回すべてで同じ結果になったのは、LLMの揺れではなくこのID規則による可能性が高い。
 
 ## 10. まとめ(数字)
 
@@ -565,4 +642,5 @@ $ graphify affected calculate_total
 | `cluster-only` の既定挙動 | APIキーが無いと `claude -p` を自動で呼びに行く(オフライン時はフォールバックして完了) |
 | `graph.html` | 閲覧時にunpkg CDNが必要。オフラインではグラフ領域が空白 |
 | 読み込み量(callers) | grep出力の約1/2〜1/3、ヒットファイル丸読みの数百分の1 |
-| 意味解析(516バイトのMarkdown 1件) | 入力21,663〜28,612トークン。ドキュメント由来ノードがコードと非連結になり、`affected` の結果が変わった(2回中2回) |
+| 意味解析(516バイトのMarkdown 1件) | CLI経路: 入力21,663〜28,612トークン、スキル経路: サブエージェント40,391トークン。3回すべてでドキュメント由来ノードがコードと非連結になり、`affected` の結果が変わった |
+| スキルのインストール | `~/.claude/CLAUDE.md` を新規作成。インタプリタ解決でuvキャッシュの古い0.9.110が選ばれた |

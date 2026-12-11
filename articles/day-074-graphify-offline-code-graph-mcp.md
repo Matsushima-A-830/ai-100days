@@ -15,7 +15,7 @@ GitHub TrendingのPythonで上位の常連になっている[`Graphify-Labs/grap
 1. コードだけのグラフ化が本当にネットワーク無しで完結するか
 2. 抽出された依存関係は正しいか(正解が分かっている自作サンプルで突き合わせる)
 3. MCPサーバー経由で問い合わせできるか
-4. ドキュメントの意味解析を、新しいAPIキー無しでClaude Code CLIに任せるとどうなるか
+4. ドキュメントの意味解析を、新しいAPIキー無しでClaude Codeに任せるとどうなるか(CLIと`/graphify .`スキルの両方)
 5. grepで探すのと比べて、エージェントが読む量はどれだけ変わるか
 
 結論を先に書く。
@@ -25,7 +25,7 @@ GitHub TrendingのPythonで上位の常連になっている[`Graphify-Labs/grap
 - ただし欠落した1件のせいで、`graphify chain`は実在する呼び出し経路を「無い」と答えた。
 - **MCPサーバーは`graphifyy[mcp]`を入れれば13ツールがオフラインで動いた。** 素の`pip install graphifyy`では`mcp`が入らず起動しない。
 - APIキーが無いと`cluster-only`が既定で手元の`claude -p`を自動で呼びに行く。`graph.html`の閲覧はunpkg CDNに依存しており、オフラインではグラフが表示されない。
-- **ドキュメントの意味解析を足すと、設計メモ由来のノードがコード側と1本もつながらない「島」になり、`graphify affected`の結果が変わった。** 2回実行して2回とも同じだった。
+- **ドキュメントの意味解析を足すと、設計メモ由来のノードがコード側と1本もつながらない「島」になり、`graphify affected`の結果が変わった。** CLI経由2回、Claude Code上の`/graphify .`経由1回の計3回とも同じだった。
 
 出典: https://github.com/Graphify-Labs/graphify (PyPIパッケージ名は`graphifyy`。2026-12-10時点でGitHub Trending Python、159,491star)
 検証環境: AMD Ryzen 7 7700、RAM 30GiB、WSL2(Linux 6.6, x86_64)、Python 3.12.3、graphifyy 0.9.129。GPUは使っていない。
@@ -393,7 +393,63 @@ Depth: 2
 `callers`は曖昧さを検出して候補を示したが、`affected`は警告なしにドキュメント側のノードを選んだ。
 コードだけのグラフでは返っていた実際の影響範囲(`place_order()`やテスト)が、ドキュメントを足したことで出なくなった。
 同じ入力でもう一度`--force`で実行したところ、入力21,663トークンで、ノード名の大文字小文字が変わった以外は同じ結果(13ノードが非連結、`affected`はドキュメント側だけを返す)になった。
-なお、Claude Code上で`/graphify .`とスキル経由で実行する経路は、`~/.claude`配下にスキルを書き込む必要があるため今回は試しておらず、ここで書いたのはCLIの`extract --backend claude-cli`での結果だ。
+## Claude Code上で`/graphify .`を実行する
+
+READMEが推している本来の使い方は、Claude Codeにスキルを入れて`/graphify .`と打つ方法だ。
+同じサンプルのコピーで、こちらの経路も試した。
+
+```
+$ graphify install --platform claude
+  skill installed  ->  /home/matsu/.claude/skills/graphify/SKILL.md
+  CLAUDE.md        ->  created at /home/matsu/.claude/CLAUDE.md
+```
+
+スキル本体に加えて、ユーザー全体に効く`~/.claude/CLAUDE.md`が新規作成された。
+中身は「`/graphify`と打たれたらスキルを使え」という3行だけだが、全プロジェクトのClaude Codeセッションに読み込まれるファイルなので、入れる前に知っておきたい。
+
+スキルは最初にgraphifyを動かすPythonを探し、`uv tool run --from graphifyy`を最優先で使う。
+筆者の環境では、uvのキャッシュに残っていた古い版が選ばれた。
+
+```
+$ cat graphify-out/.graphify_python
+/home/matsu/.cache/uv/archive-v0/Ng4ZtiXuzi4ISWvtdv2QU/bin/python
+$ $(cat graphify-out/.graphify_python) -c "import importlib.metadata as m; print(m.version('graphifyy'))"
+0.9.110
+```
+
+スキルの手順書は0.9.129のものなのに、実際に動くパッケージは0.9.110という食い違いになる。
+本記事では他の結果と揃えるため、このファイルを0.9.129の環境に書き換えて続行した。
+
+スキル経路では、ドキュメントの意味解析をClaude Code自身がサブエージェントを起動して行う。
+1ファイルにサブエージェント1体が起動し、40,391トークン・32.9秒を使った。
+
+```
+Detected 13 files            (code 12, document 1, ~523 words)
+AST: 46 nodes, 126 edges
+Coverage OK - every file a subagent reported was read to its last line
+Merged: 59 nodes, 142 edges (46 AST + 13 semantic)
+Graph: 62 nodes, 121 edges, 11 communities
+```
+
+面白かったのは、サブエージェントが作業報告の中で自ら「ドキュメント内で言及された`Repository`や`calculate_total`は、コード側と別IDになるので、マージ時に重複しうる」と警告してきたことだ。
+実際にその通りになった。
+
+```
+components: [45, 13, 2, 1, 1]
+doc<->code edges: []
+
+$ graphify affected calculate_total
+Affected nodes for calculate_total
+Depth: 2
+- Order flow [calls] docs/design.md:L10-16
+```
+
+スキル経由でもCLI経由と同じく、ドキュメント由来の13ノードはコードと非連結で、`affected`はドキュメント側だけを返した。
+原因はLLMの揺れではなく、IDの付け方にあると考えている。
+スキルが渡すプロンプトのノードID規則は「`{ファイルの相対パス}_{シンボル名}`」で、これはAST側とIDを揃えて重複を防ぐためのものだ。
+しかしドキュメント内で言及されたシンボルにこの規則を当てはめると、パスの部分はドキュメント自身のもの(`docs_design_`)になる。
+`docs_design_calculate_total`とコード側の`shop_services_pricing_calculate_total`は、規則に忠実に従うほど一致しない。
+CLI経由2回・スキル経由1回の計3回すべてで同じ結果になったのも、この構造で説明がつく。
 
 ## まとめ
 
@@ -408,7 +464,8 @@ graphifyのコード解析部分は、正確さの面で期待以上だった。
 - 小さなプロジェクトでは自然言語の`query`の方がソース全体より大きい
 - `cluster-only`はAPIキーが無いと`claude -p`を自動で呼ぶ
 - `graph.html`の閲覧にはCDNが必要
-- ドキュメントの意味解析を足すと、コードと非連結な重複ノードができて`affected`の答えが変わることがある
+- ドキュメントの意味解析を足すと、コードと非連結な重複ノードができて`affected`の答えが変わることがある(CLIでもスキルでも)
+- スキルのインストールで`~/.claude/CLAUDE.md`が作られ、スキルはuvのキャッシュにある古い版を選ぶことがある
 
 AIエージェントにコードを読ませる道具として、「グラフが答えたこと」をそのまま信じるのではなく、`rg agrees`のような突き合わせ結果まで含めて読ませる使い方が合っていると感じた。
 
