@@ -2853,3 +2853,48 @@
 - 検証難易度: 高。MIT・APIキー不要でセットアップ自体は`uvx windows-mcp serve`一発と軽いが、**Windows 10/11自体が前提**(本Routineのクラウド実行環境はLinuxのため動作確認不可)。人間のローカルPCがWindowsでない場合は検証自体が成立しないため、採用前にローカル環境がWindowsかどうかの確認が必須。
 - 見栄え: 中。「AIエージェントにWindows PCを直接操作させる」というデモ自体は分かりやすく、Claude Codeから実際にアプリ起動・ファイル整理などを行わせるBefore/After動画は見栄えが良い。ただしOS要件の制約が大きく、既にnoteで個人開発者による導入記事も複数出ているため、採用する場合は検証環境(Windows機)の確保を最優先で確認すること。
 - 状態: 未選択
+
+### [2026-12-10] google/artemis — 自然言語指示でAndroid端末を自動操作するGoogle発OSSエージェント
+
+- 出典: https://github.com/google/artemis (Apache-2.0。GoogleのPixel-Test-Engineering(PTE) Fusionチームが公開。本日2026-12-10時点のGitHub Trending Pythonで18,895star・本日+119star)
+- 概要: 自然言語の指示だけでAndroid実機・エミュレータを自動操作するエージェント。アクセシビリティツリーの読み取りとスクリーンショットのビジョン解析を組み合わせたLangGraphベースの設計で、反応型で高速な「Flash」モードと、マルチエージェント構成で計画・検証を行う「Pro」モードを持つ。Web Console・CLI・Python SDK・MCPサーバーの4通りで利用でき、MCP経由でClaude Code等のエージェントからテスト端末を直接操作できる。AndroidWorldベンチマークで99%超の完了率を主張(ベンダー発表値、第三者検証ではない)。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索した範囲では3媒体いずれも未検出。book.st-hakky.comに日本語の導入解説記事が1件あるが、著者自身による検証記事ではない)
+- 検証難易度: 中。コード自体はApache-2.0で無料だが、Android実機(USBデバッグ有効)またはエミュレータが前提で、Python 3.12以降が必要。マルチモーダルモデルはGemini/Claude/GPT-4o/Qwen-VLに対応しており、Claude Code自身(本Routineが既に使っているセッション)をMCP経由で呼び出せば新たな有料APIキーを追加せずに検証できる見込み。Routine実行環境でAndroidエミュレータが起動できるかは未知数で、ローカル検証へのエスカレーションが必要になる可能性がある。
+- 見栄え: 高い。「日本語の指示文だけでAndroidアプリを横断的に操作させる」という動画向きのデモが作りやすい。フランスのスタートアップMinitap社の既存OSS〈mobile-use〉由来コードのクレジット表記を巡る経緯も話題性がある。
+- 状態: 未選択
+
+### [2026-12-10] Graphify-Labs/graphify — コードベース・ドキュメントをAIコーディングアシスタント向けのローカルナレッジグラフに変換するツール
+
+- 出典: https://github.com/Graphify-Labs/graphify (MIT and Apache-2.0のデュアルライセンス。本日2026-12-10時点のGitHub Trending Pythonで159,491star・本日+464star)
+- 概要: Claude Code・Cursor・Codex・Gemini CLI等のAIコーディングアシスタント上で`/graphify .`と打つだけで、コードベース(加えてSQLスキーマ・設定ファイル・PDF・画像等)をTree-sitterによるローカル静的解析でグラフ化し、`graph.html`(インタラクティブなHTMLグラフ)・`GRAPH_REPORT.md`(アーキテクチャレポート)・`graph.json`を出力するツール。埋め込み(ベクトルストア)を使わず、各エッジを`EXTRACTED`(確定情報)と`INFERRED`(推論情報)に分けて記録する設計。MCPサーバーとしても公開でき、PRレビュー等にも使える。
+- 日本語記事件数: Zenn 0件(検索した範囲では未検出) / Qiita 2件(導入手順を整理した記事1件〈未検証と明記〉、M1 Max環境でのApple Silicon固有の失敗〈x86_64 tree-sitterの罠〉を記録した実録記事1件〈Zennからの転載と明記〉) / note 0件。実際の検証に基づく失敗ログ記事が既にQiita/Zennに存在するため、採用する場合は差別化〈Apple Silicon以外の環境での検証、PRレビュー連携の実演等〉を明記した方がよい。
+- 検証難易度: 低。コードのみのグラフ化はオフラインで完結しAPIキー不要(ドキュメント・PDF・画像の意味解析のみ任意でLLM呼び出しが必要だが、Claude Code自身で代替可能)。GPU不要。PyPIパッケージ名が`graphifyy`〈yが2つ〉である点に注意(プレーンな`graphify`名はPyPI上で別の無関係パッケージに取られている)。
+- 見栄え: 中〜高。本リポジトリ自体がClaude Code Routineで運用されているという自己言及的な文脈に合い、「AIエージェントがファイルを探す非効率をどれだけ減らせるか」をBefore/Afterのトークン消費量で示せる。ただし既存の日本語検証記事と似た切り口になりやすい点がネック。
+- 状態: 未選択
+
+### [2026-12-10] pingdotgg/t3code — 既存のClaude Code/Codexサブスクリプションをスマホからも操作できるコーディングエージェント用コントロールプレーン
+
+- 出典: https://github.com/pingdotgg/t3code (ソースコードはMIT。T3 Tools, Inc.の商標・ブランド名は別扱い。本日2026-12-10時点のGitHub Trending TypeScriptで95,751star・本日+1,243star)
+- 概要: Claude Code・Codex・OpenCode等(ACP対応の任意のエージェント)を自分のマシン上で動かし、デスクトップ・Web・iOS/Androidアプリから同じスレッドを見られるようにする「コントロールプレーン」。1台のサーバーがエージェントを実行し、各スレッドは独立したgit worktreeで作業、差分レビュー後にcommit・push・PR作成までできる。「トークンの再販はせず、既にログイン済みのエージェントをそのまま操作する」設計のため、新たな有料APIキーは不要。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索した範囲では3媒体いずれも未検出)
+- 検証難易度: 中。ソースコードはMITで無料だが、TypeScript/pnpm/Vite/Rust(Cargo)構成のモノレポで、デスクトップ・モバイルクライアントを含むためビルド・セットアップに時間がかかる可能性がある。既存のClaude Code CLIログイン(`claude auth login`)を使う前提で、新規の有料APIキーは不要。Routine実行環境はヘッドレスなため、モバイル/デスクトップGUI部分の確認はローカルPCでの検証にエスカレーションが必要になる見込み。
+- 見栄え: 高い。「本チャレンジ自体を動かしているClaude Codeを、さらに別のツールから操作する」という入れ子構造がそのままデモの軸になる。類似コンセプトの`stablyai/orca`(同日GitHub Trending TypeScriptで172,493star・本日+3,294star)も合わせて触れる価値がある。
+- 状態: 未選択
+
+### [2026-12-10] Spec2Repo — 自然言語の振る舞い仕様から丸ごとリポジトリを生成させるコーディングエージェント向けベンチマーク(論文、コード未公開)
+
+- 出典: https://huggingface.co/papers/2612.13254 (Hugging Face Daily Papers、2026-12-09公開。arXiv本体とプロジェクトページ`openenvision.github.io/Spec2Repo`は本セッションのネットワーク制限でアクセス不可だったため、Hugging Face側のミラーページで確認)
+- 概要: 空のワークスペースと自然言語の振る舞い仕様だけからコーディングエージェントに丸ごとソフトウェアリポジトリを生成させ、公開インターフェース越しにしか検証しない16,597件のテスト(5言語・150タスク・1,962件の「能力」に分類)で評価するベンチマーク。フロンティアモデル6種×エージェント足場2種で評価した結果、最良モデルでも能力の73.2%しか通らず、問題全体を完全に解けたのは8.7%のみ。エージェントが仕様の読み方をそのまま自分のテストにも反映してしまい、実装が正しいからではなく自分のテストが通った時点で止まってしまう、という失敗パターンを報告している。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索した範囲では未検出)
+- 検証難易度: 高。Hugging Faceのページ・プロジェクトページのいずれにもGitHubリポジトリやデータセットの公開リンクが見当たらず、現時点ではコード・データとも非公開と見られる。6時間以内の再現検証は不可能なため、公開された場合に改めて記録するのが現実的。
+- 見栄え: 中。「エージェントは自分の書いたテストが通った時点で満足してしまう」という知見自体は分かりやすいが、コード未公開のため当面は採用不可。
+- 状態: 未選択(コード未公開のため当面保留)
+
+### [2026-12-10] Nanbeige/Nanbeige4.3-3B — Looped Transformer構成のコンパクトなエージェント向けオープンウェイトモデル(3B)
+
+- 出典: https://huggingface.co/Nanbeige/Nanbeige4.3-3B (Apache-2.0。本日2026-12-10時点のHugging Face Modelsトレンディングに掲載)
+- 概要: Nanbeige4.2-3Bをベースに、Looped Transformer(重み共有層をループさせる)構成を採用したコンパクトなエージェント向けモデル(BF16で約4B、非埋め込み3B、コンテキスト長最大524,288トークン)。33BのNanbeige4.3-33Bを教師モデルとしたOn-Policy Distillationで学習されており、開発元はTerminal-Bench 2.1で68.57、SWE-bench Proで67.85、GPQA Diamondで89.40、AIME 2026で95.08を報告し、4B以下の既存モデルを41ベンチマーク中で上回ると主張している。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(姉妹モデルのNanbeige4.3-33Bを紹介する日本語記事〈eesel.ai〉は見つかったが、3B蒸留版そのものを検証した日本語記事は検索した範囲では未検出)
+- 検証難易度: 低。Apache-2.0でAPIキー不要。3B級のためCPUでも動作が見込めるが、Routine/ローカルPCの実メモリ次第で量子化〈GGUF〉の選択が必要になる可能性がある。GPU必須ではない。
+- 見栄え: 中。Day 064「looped-transformers-chain-following」・Day 065「looptitan-weight-sharing-vs-optimizer」でLooped Transformerの研究的側面を既に扱っているため、今回は「研究ではなく実際にリリースされた製品モデルがLooped Transformerをどう使っているか」という切り口で差別化が必要。チーム・ツール呼び出しの実動作確認がデモ向き。
+- 状態: 未選択
