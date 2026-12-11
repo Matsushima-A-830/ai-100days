@@ -1,0 +1,185 @@
+{
+  "day": 74,
+  "project": "graphify",
+  "slug": "graphify",
+  "tagline": "Turns a codebase into a knowledge graph your coding agent can query",
+  "source_url": "github.com/Graphify-Labs/graphify",
+  "license": "Apache-2.0",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 74: graphify, a tool that turns your codebase into a knowledge graph that AI coding agents can query."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "Parses code locally with Tree-sitter",
+        "No API key, no GPU, no vector store",
+        "Answers queries via CLI or an MCP server"
+      ],
+      "narration": "graphify parses code locally with Tree-sitter, with no API key and no vector store. Agents then ask the graph instead of grepping through files."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {
+          "id": "src",
+          "label": "Source code",
+          "sub": "your repo",
+          "pos": [
+            0,
+            0
+          ],
+          "span": 2
+        },
+        {
+          "id": "docs",
+          "label": "Docs",
+          "sub": "Markdown, PDF",
+          "pos": [
+            2,
+            0
+          ]
+        },
+        {
+          "id": "ast",
+          "label": "AST extractor",
+          "sub": "tree-sitter",
+          "pos": [
+            0,
+            1
+          ],
+          "span": 2
+        },
+        {
+          "id": "llm",
+          "label": "LLM pass",
+          "sub": "claude-cli",
+          "pos": [
+            2,
+            1
+          ]
+        },
+        {
+          "id": "graph",
+          "label": "Knowledge graph",
+          "sub": "graph.json",
+          "pos": [
+            0,
+            2
+          ],
+          "span": 3
+        },
+        {
+          "id": "cli",
+          "label": "CLI queries",
+          "sub": "callers / chain",
+          "pos": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "mcp",
+          "label": "MCP server",
+          "sub": "graphify-mcp",
+          "pos": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "html",
+          "label": "Viewer",
+          "sub": "graph.html",
+          "pos": [
+            2,
+            3
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "from": "src",
+          "to": "ast",
+          "label": "parse"
+        },
+        {
+          "from": "docs",
+          "to": "llm",
+          "label": "optional"
+        },
+        {
+          "from": "ast",
+          "to": "graph",
+          "label": "edges"
+        },
+        {
+          "from": "llm",
+          "to": "graph",
+          "label": "concepts"
+        },
+        {
+          "from": "graph",
+          "to": "cli",
+          "label": "query"
+        },
+        {
+          "from": "graph",
+          "to": "mcp",
+          "label": "tools"
+        },
+        {
+          "from": "graph",
+          "to": "html",
+          "label": "render"
+        }
+      ],
+      "steps": [
+        {
+          "focus": [
+            "src",
+            "ast",
+            "graph"
+          ],
+          "narration": "Code goes through a Tree-sitter extractor. Calls, imports and inheritance become edges, each tagged extracted or inferred."
+        },
+        {
+          "focus": [
+            "docs",
+            "llm",
+            "graph"
+          ],
+          "narration": "Docs are optional and need an LLM. graphify can reuse your local Claude Code command for this."
+        },
+        {
+          "focus": [
+            "graph",
+            "cli",
+            "mcp",
+            "html"
+          ],
+          "narration": "Agents query the graph through short CLI commands or an MCP server with thirteen tools. The HTML viewer draws it."
+        }
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "25/28",
+      "caption": "Offline, it got 25 of 28 known call edges right with zero false ones. Adding a design doc split off duplicate nodes.",
+      "lines": [
+        "122k lines graphed in 9.38 s",
+        "chain checkout_demo apply_tax",
+        "-> no call path (one edge missed)"
+      ],
+      "narration": "Offline, it graphed a hundred twenty two thousand lines in nine seconds, with twenty five of twenty eight known calls right and no false edges. One missed call made it report no path."
+    },
+    {
+      "type": "outro",
+      "narration": "Graphs save tokens, but check the answer against grep before you trust it."
+    }
+  ]
+}
