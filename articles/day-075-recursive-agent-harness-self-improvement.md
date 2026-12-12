@@ -29,8 +29,6 @@ Google Researchが公開した[harness2](https://github.com/google-research/harn
 
 本チャレンジでこれまで扱ってきたponytailやcompound-engineering-pluginのような「Claude Codeの振る舞いを変えるプラグイン/スキルを人間が書く」系のツールとは一段違う切り口で、「振る舞いを変える仕組み自体を自動で探索・改善する」というメタな層を狙っている。
 
-本リポジトリ自体もCLAUDE.mdという「ハーネス」でClaude Code Routineの振る舞いを規定しており、今回の検証対象と構造的に相似している自己言及的な話題だが、実際にCLAUDE.md自体を書き換える実験は(リポジトリ運用ルールの範囲外のため)行っていない。
-
 ## 検証したこと: モデル呼び出し無しのローカルデモ
 
 [検証コミット](https://github.com/google-research/harness2/commit/6868817518876de8fd170c6a8354daca273b6191)でREADMEの指示通りに導入した。
