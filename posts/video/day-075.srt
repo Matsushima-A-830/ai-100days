@@ -1,0 +1,95 @@
+1
+00:00:00,000 --> 00:00:01,705
+Day 75: Harness squared,
+
+2
+00:00:01,705 --> 00:00:05,684
+Google Research's framework for recursively improving an
+
+3
+00:00:05,684 --> 00:00:09,520
+agent's harness, without touching the model's weights.
+
+4
+00:00:09,970 --> 00:00:12,454
+Harness squared never touches the model.
+
+5
+00:00:12,454 --> 00:00:16,119
+It edits the harness around it: the system prompt, scripts,
+
+6
+00:00:16,119 --> 00:00:19,038
+memory, through a propose, probe, compose loop.
+
+7
+00:00:19,488 --> 00:00:23,512
+We ran its local demo: a base harness whose script only summed
+
+8
+00:00:23,512 --> 00:00:25,394
+positive amounts in a ledger.
+
+9
+00:00:25,394 --> 00:00:27,991
+The editor proposes an edited candidate,
+
+10
+00:00:27,991 --> 00:00:30,912
+and it actually gets executed, not simulated.
+
+11
+00:00:31,362 --> 00:00:33,963
+Compose compares the real outputs and
+
+12
+00:00:33,963 --> 00:00:38,181
+adopts whichever candidate's total matches the ledger's true
+
+13
+00:00:38,181 --> 00:00:38,955
+signed sum.
+
+14
+00:00:39,405 --> 00:00:42,897
+The fix and why it worked are written into a persistent
+
+15
+00:00:42,897 --> 00:00:45,628
+improvement harness the next task can read.
+
+16
+00:00:46,078 --> 00:00:49,298
+On both ledgers, the base harness ignored debits and
+
+17
+00:00:49,298 --> 00:00:50,847
+returned the wrong total.
+
+18
+00:00:50,847 --> 00:00:54,315
+After one loop, the adopted harness returned the correct
+
+19
+00:00:54,315 --> 00:00:54,996
+signed sum.
+
+20
+00:00:54,996 --> 00:00:57,783
+This demo's editor is a deterministic script,
+
+21
+00:00:57,783 --> 00:01:01,437
+not live model reasoning, so this shows the pipeline works,
+
+22
+00:01:01,437 --> 00:01:04,038
+not that a model found the bug on its own.
+
+23
+00:01:04,488 --> 00:01:08,239
+Code, license and the full log are in the Zenn article and
+
+24
+00:01:08,239 --> 00:01:08,691
+GitHub.

@@ -1,0 +1,73 @@
+{
+  "day": 75,
+  "project": "Harness²",
+  "slug": "harness2",
+  "tagline": "Google Research's framework for recursively improving an agent's harness, not its weights",
+  "source_url": "github.com/google-research/harness2",
+  "license": "Apache-2.0",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 75: Harness squared, Google Research's framework for recursively improving an agent's harness, without touching the model's weights."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "Edits the system prompt, scripts, memory and other harness parts",
+        "Propose, probe, compose: a loop that tests edits before adopting them",
+        "Keeps every model weight fixed"
+      ],
+      "narration": "Harness squared never touches the model. It edits the harness around it: the system prompt, scripts, memory, through a propose, probe, compose loop."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {"id": "base", "label": "Base harness", "sub": "scripts/summarize.py", "pos": [0, 0], "span": 2},
+        {"id": "editor", "label": "Editor", "sub": "DemoProposer", "pos": [0, 1]},
+        {"id": "probe", "label": "Probe run", "sub": "real subprocess exec", "pos": [1, 2]},
+        {"id": "compose", "label": "Compose", "sub": "select by result", "pos": [0, 3]},
+        {"id": "adopted", "label": "Adopted harness", "sub": "fixed summarize.py", "pos": [1, 4]},
+        {"id": "memory", "label": "Improvement harness", "sub": "EXPERIENCE.md", "pos": [0, 5], "span": 2}
+      ],
+      "edges": [
+        {"from": "base", "to": "editor", "label": "propose"},
+        {"from": "editor", "to": "probe", "label": "candidate"},
+        {"from": "probe", "to": "compose", "label": "evidence"},
+        {"from": "compose", "to": "adopted", "label": "adopt"},
+        {"from": "adopted", "to": "memory", "label": "lesson"}
+      ],
+      "steps": [
+        {
+          "focus": ["base", "editor", "probe"],
+          "narration": "We ran its local demo: a base harness whose script only summed positive amounts in a ledger. The editor proposes an edited candidate, and it actually gets executed, not simulated."
+        },
+        {
+          "focus": ["probe", "compose", "adopted"],
+          "narration": "Compose compares the real outputs and adopts whichever candidate's total matches the ledger's true signed sum."
+        },
+        {
+          "focus": ["adopted", "memory"],
+          "narration": "The fix and why it worked are written into a persistent improvement harness the next task can read."
+        }
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "85.15",
+      "caption": "Ledger-1's correct signed total. The base harness returned 105.25 by summing only positive rows; one propose-probe-compose pass adopted the fix.",
+      "lines": [
+        "base      Total: 105.25 (wrong)",
+        "adopted   Total: 85.15  (correct)",
+        "28 real runs, 32 editor calls, 1.76s"
+      ],
+      "narration": "On both ledgers, the base harness ignored debits and returned the wrong total. After one loop, the adopted harness returned the correct signed sum. This demo's editor is a deterministic script, not live model reasoning, so this shows the pipeline works, not that a model found the bug on its own."
+    },
+    {
+      "type": "outro",
+      "narration": "Code, license and the full log are in the Zenn article and GitHub."
+    }
+  ]
+}
