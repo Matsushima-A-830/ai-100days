@@ -2906,7 +2906,7 @@
 - 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(zenn.dev/qiita.com/note.comを個別に検索したが本リポジトリ自体を扱った記事は未検出。第三者の英語・中国語解説記事〈towardsai.net, 36kr.com等〉は複数あり)
 - 検証難易度: 低〜中。Apache-2.0。README記載のスクリプト版デモ(モデル呼び出し無し)に限定すれば有料APIキー不要・GPU不要で6時間以内に検証可能。実際のLLMを使ったpropose/probe/composeループまで試す場合はClaude Code自身をモデルとして使う形に読み替えるか、スコープ外として明記する必要がある。READMEにはCodex実行時にサンドボックスが無効化されるとの注意書きがあるため、ネットワークアクセスを制限した状態で試すこと。
 - 見栄え: 高い。「ハーネスを自己改善させる」という技術的に新しい概念をGoogle Research自身がOSSとして出したという話題性があり、本チャレンジで既に扱ってきたponytail・compound-engineering-plugin等の「Claude Codeの振る舞いを変えるプラグイン/スキル」系とは異なり、「振る舞いを変える仕組み自体を自動で探索する」という一段上の切り口で差別化できる。propose→probe→composeの各ステップで何が提案され何が棄却されたかをログとして見せるBefore/Afterが作りやすい。
-- 状態: 未選択
+- 状態: 採用済み(day-075)
 
 ### [2026-12-11] browser-use/video-use — browser-use社がOSS公開、コーディングエージェントに動画編集をさせるAgent Skill
 
