@@ -66,7 +66,7 @@ harness2-demo --output runs/demo --k 2
 
 実行結果・Before/Afterの詳細・各候補の`answer.txt`は`results.md`と`evidence/`を参照。
 `evidence/`には`runs/demo/`配下から抜き出した実際の出力ファイル
-(demo.json、base/composed後の`summarize.py`とその差分、各候補の`answer.txt`、
+(demo.json(初回実行)・demo-resume.json(再実行時のレジューム出力)、base/composed後の`summarize.py`とその差分、各候補の`answer.txt`、
 蓄積された改善メモ`EXPERIENCE.md`)を保存している。
 ダウンロードしたリポジトリ本体(`google-research/harness2`のソース、約77MB)と
 作成した仮想環境(`.venv`)は検証用の一時物のためコミットしていない。

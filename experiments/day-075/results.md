@@ -184,3 +184,26 @@ today.mdが許容する「難しい場合はスコープ外として明記して
   本チャレンジの「有料APIキー不要」方針の範囲外と判断し、実施しなかった。
 - Routine環境固有の制約による失敗は無かった(ネットワーク制限・ブラウザ不在等の問題には
   遭遇しなかった)。
+
+## ローカル検証(人間のPC: WSL2 / Linux 6.6、Python 3.12、uv)
+
+READMEの再現手順どおり、同じコミット`6868817`をcloneして`uv pip install -e '.[render]'`で導入した。
+`harness2-demo`はネットワークを切った状態(`unshare -rn`)で実行した。
+
+```
+$ time unshare -rn harness2-demo --output runs/demo --k 2
+  [accounting] 1/2 ok           ledger-1
+  [accounting] 2/2 ok           ledger-2
+Local demo: 2 tasks completed; 0 failed. .../runs/demo/demo.json
+
+real	0m2.121s
+```
+
+- `demo.json`: `done 2 / failed 0 / execution_count 28 / editor_calls 32`、`library_entries_before`は ledger-1 が`0`、ledger-2 が`1`。Routineでの結果と同じだった。
+- `answer.txt`はすべて一致した。base は 105.25 / 35.50、inv・dom・agg(並列モード)と c(直列モード)は 85.15 / 20.25。
+- `EXPERIENCE.md`(ledger-1/2)、base・採用後の`summarize.py`は、`evidence/`のファイルとバイト単位で一致した。
+- オフラインでも完走したので、ネットワークへのアクセスが無いことも確認できた。
+- `proposer.py`の`claude_cli`チャネルが`CLAUDE_CODE_USE_VERTEX=1`と`ANTHROPIC_VERTEX_PROJECT_ID`を設定すること(95〜105行目)は、ソースを読んで確認した。`demo.py`の固定文字列置換(161行目)と、READMEの"deterministic editors"(93行目)も同様に確認した。
+- 同じコマンドを再実行すると、両タスクとも`skipped`になり`execution_count 0 / editor_calls 0`になった。レジュームの動作もRoutineの結果と一致した。
+
+訂正: これまでの`evidence/demo.json`は、この再実行(レジューム)時の出力(`skipped`、`0 / 0`)だった。本文中の「28回 / 32回」とは食い違っていたため、初回実行の出力に差し替えた。レジューム時の出力は`evidence/demo-resume.json`として別に残した。
