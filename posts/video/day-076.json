@@ -24,48 +24,141 @@
       "type": "architecture",
       "heading": "How it works",
       "nodes": [
-        {"id": "cli", "label": "seb-cli", "sub": "pip install search-engine-bench-cli", "pos": [0, 0], "span": 2},
-        {"id": "checkout", "label": "Task checkout", "sub": "47 containerized tasks", "pos": [0, 1]},
-        {"id": "harbor", "label": "Harbor runner", "sub": "local rootful Docker", "pos": [0, 2]},
-        {"id": "agent", "label": "Coding agent", "sub": "Claude Code / Codex", "pos": [0, 3]},
-        {"id": "devdata", "label": "Public dev data", "sub": "visible to the agent", "pos": [1, 3]},
-        {"id": "verifier", "label": "Verifier", "sub": "hidden held-out queries", "pos": [0, 4]},
-        {"id": "score", "label": "Score@1", "sub": "OpenRouter judge models", "pos": [1, 4]}
+        {
+          "id": "cli",
+          "label": "seb-cli",
+          "sub": "pip install search-engine-bench-cli",
+          "pos": [
+            0,
+            0
+          ],
+          "span": 2
+        },
+        {
+          "id": "checkout",
+          "label": "Task checkout",
+          "sub": "47 containerized tasks",
+          "pos": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "harbor",
+          "label": "Harbor runner",
+          "sub": "local rootful Docker",
+          "pos": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "agent",
+          "label": "Coding agent",
+          "sub": "Codex + local gemma4 e4b",
+          "pos": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "devdata",
+          "label": "Public dev data",
+          "sub": "visible to the agent",
+          "pos": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "verifier",
+          "label": "Verifier",
+          "sub": "hidden held-out queries",
+          "pos": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "score",
+          "label": "Score@1",
+          "sub": "LLM judge on most tasks",
+          "pos": [
+            1,
+            4
+          ]
+        }
       ],
       "edges": [
-        {"from": "cli", "to": "checkout", "label": "select task"},
-        {"from": "checkout", "to": "harbor", "label": "launch"},
-        {"from": "harbor", "to": "agent", "label": "sandbox"},
-        {"from": "agent", "to": "devdata", "label": "builds with"},
-        {"from": "agent", "to": "verifier", "label": "submits"},
-        {"from": "verifier", "to": "score", "label": "grades"}
+        {
+          "from": "cli",
+          "to": "checkout",
+          "label": "select task"
+        },
+        {
+          "from": "checkout",
+          "to": "harbor",
+          "label": "launch"
+        },
+        {
+          "from": "harbor",
+          "to": "agent",
+          "label": "sandbox"
+        },
+        {
+          "from": "agent",
+          "to": "devdata",
+          "label": "builds with"
+        },
+        {
+          "from": "agent",
+          "to": "verifier",
+          "label": "submits"
+        },
+        {
+          "from": "verifier",
+          "to": "score",
+          "label": "grades"
+        }
       ],
       "steps": [
         {
-          "focus": ["cli", "checkout", "harbor"],
-          "narration": "The CLI picks one of 47 tasks and launches it inside a container through Harbor. We ran this part ourselves: it needs no API key, just Docker."
+          "focus": [
+            "cli",
+            "checkout",
+            "harbor"
+          ],
+          "narration": "The CLI picks one of 47 tasks and launches it in a Docker container through Harbor, with network access locked down."
         },
         {
-          "focus": ["harbor", "agent", "devdata"],
+          "focus": [
+            "harbor",
+            "agent",
+            "devdata"
+          ],
           "narration": "Inside the sandbox, the coding agent writes a real search pipeline, training script, or RAG system, using only the public dev data it can see."
         },
         {
-          "focus": ["agent", "verifier", "score"],
-          "narration": "A verifier then runs hidden queries the agent never saw, and a separate judge model scores the result."
+          "focus": [
+            "agent",
+            "verifier",
+            "score"
+          ],
+          "narration": "A verifier runs hidden queries the agent never saw. The Rust BM25 task is scored mechanically, with no API key."
         }
       ]
     },
     {
       "type": "finding",
       "heading": "What we found",
-      "stat": "52.7%",
-      "caption": "Highest Score@1 across 658 runs, from Claude Fable 5.2 with Claude Code. Every open-weight model stayed under 30%.",
+      "stat": "2m46s",
+      "caption": "We gave a local gemma4 e4b agent two hours on the Rust BM25 task. It quit after 2 minutes 46 seconds with the code unchanged. Reward: 0.0.",
       "lines": [
-        "tasks total:     47",
-        "cpu-only tasks:  24",
-        "gpu tasks:       23"
+        "apply_patch failed:  8 of 8",
+        "cargo: command not found",
+        "status: invalid_submission"
       ],
-      "narration": "We installed seb-cli and confirmed the task breakdown ourselves: 47 tasks, 24 needing only CPU. The paper reports a best score of 52.7 percent, and every open-weight model scored under 30 percent."
+      "narration": "We gave that task to a local gemma4 e4b model through Codex. All eight file edits failed, and it quit within three minutes, scoring zero."
     },
     {
       "type": "outro",

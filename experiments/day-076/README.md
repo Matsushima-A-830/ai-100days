@@ -24,44 +24,49 @@ export SEB_REPO=$(pwd)/Search-Engine-Bench
 
 結果は `results.md` に実際の出力として記録済み。
 
-## ローカル検証が必要な部分(Routine環境の制約)
+## ローカル検証(2026-12-13 実施済み)
 
-このRoutine実行環境(クラウドコンテナ)には `docker` CLIはあるが、Dockerデーモンが
-起動していない(`/var/run/docker.sock`が存在しない)。`seb-cli run`・`seb-cli doctor`は
-rootfulなローカルDockerを前提としており、この環境では一切のタスク実行ができない。
-
-ローカルPC(Docker Desktop等でDockerデーモンが動く環境)で再現する場合の手順:
+結果は `results.md` の「ローカル検証」節、ログと補助ファイルは `local-run/` にある。
+以下はWSL2(Docker Engine、Docker Desktopではない)で `rust-bm25-search` をOllamaのモデルで動かした手順。
+公式のサポート対象はネイティブLinuxで、WSL2ではゲートウェイの修正が必要になる(非公式な実行になる)。
 
 ```bash
 python3 -m venv .venv-seb
-.venv-seb/bin/pip install search-engine-bench-cli
-
+.venv-seb/bin/pip install search-engine-bench-cli "harbor==0.23.0"   # 0.28.0では採点が失敗する
 git clone https://github.com/VectorSpaceLab/Search-Engine-Bench.git
 export SEB_REPO=$(pwd)/Search-Engine-Bench
+.venv-seb/bin/seb-cli --repo "$SEB_REPO" doctor
 
-.venv-seb/bin/seb-cli --repo "$SEB_REPO" doctor    # Dockerが正しく見えるか確認
+# (WSL2のみ) ゲートウェイのnftルールを修正した派生イメージを作る
+cd "$SEB_REPO" && git apply /path/to/experiments/day-076/local-run/egress-gateway-wsl2.patch && cd -
+mkdir egress-wsl && cp "$SEB_REPO/environments/egress/gateway.py" egress-wsl/
+SHA=$(sha256sum egress-wsl/gateway.py | cut -d' ' -f1)
+sed "s/<sha256 of patched gateway.py>/$SHA/" experiments/day-076/local-run/egress-wsl.Dockerfile > egress-wsl/Dockerfile
+docker build -t searchswe-egress:wsl-local2 egress-wsl
 
-# CPUのみ・GPU不要なタスクの一覧を確認(例: reasoning-query-rewriting など)
-.venv-seb/bin/seb-cli --repo "$SEB_REPO" list --hardware cpu
+# Ollamaへの経路: host.docker.internal を返すDNSと、docker0 -> 127.0.0.1 の中継
+docker create --name seb-ollama-dns -p 172.17.0.1:53:53/udp python:3.12-slim python -u /dns.py
+docker cp experiments/day-076/local-run/dns.py seb-ollama-dns:/dns.py && docker start seb-ollama-dns
+python3 experiments/day-076/local-run/relay.py &     # 172.17.0.1:11434 -> 127.0.0.1:11434
 
-# Claude Codeの既存サブスクリプションをエージェント役にする場合は `native` ルートを使う
-# (docs/evaluation/agents.md の "Claude Code and Codex subscriptions" 参照)
-.venv-seb/bin/seb-cli --repo "$SEB_REPO" run reasoning-query-rewriting \
-  --agent claude-code --provider native --dry-run
+# コンテキスト長を広げたモデル(既定4096ではCodexの指示文が切り詰められる)
+ollama create gemma4-e4b-32k -f experiments/day-076/local-run/Modelfile.gemma4-e4b-32k
 
-# 本番実行(要注意: 採点パイプラインはタスクを問わず
-# OPENROUTER_API_KEY による固定47モデルの提出キー許可リストを要求する設計のため、
-# 「有料APIキー必須の候補を選ばない」方針に抵触する。ローカルで試す場合も
-# この制約自体は変わらないため、実行前に方針上許容できるかを確認すること)
-.venv-seb/bin/seb-cli --repo "$SEB_REPO" run reasoning-query-rewriting \
-  --agent claude-code --provider native --yes
+cat > "$SEB_REPO/.env" <<'ENV'
+AGENT_OPENAI_BASE_URL=http://host.docker.internal:11434/v1
+AGENT_OPENAI_API_KEY=ollama
+CONTAINER_DNS=172.17.0.1
+EGRESS_IMAGE=searchswe-egress:wsl-local2
+ENV
+
+# エージェント時間を2時間にする場合(公式は10800秒。seb-cliにオプションが無いためtask.tomlを手元で変更)
+sed -i '0,/^timeout_sec = 10800.0/s//timeout_sec = 7200.0/' "$SEB_REPO/tasks/rust-bm25-search/task.toml"
+
+.venv-seb/bin/seb-cli --repo "$SEB_REPO" run rust-bm25-search \
+  --agent codex --provider direct --model gemma4-e4b-32k --reasoning-effort default --yes
 ```
 
-`seb-cli doctor`がエラーなく通ることを確認した上で、まずは`--dry-run`で設定内容を確認してから
-本番実行するのが安全。
+Claude Codeのサブスクリプションをエージェントにする場合は `docs/evaluation/agents.md` の
+「Claude Code and Codex subscriptions」の手順に従う(`rust-bm25-search` はこの場合も有料APIキー不要)。
 
-## 再現したら
-
-- `seb-cli doctor` / `run`の出力を `results.md` に追記し、「ローカル検証待ち」の行を更新する。
-- 採点にOpenRouterキーが必須という制約上、本チャレンジの方針(有料APIキー必須の候補を選ばない)を
-  踏まえて実行するかどうかを判断する。実行した場合はAPIキーをこのリポジトリのファイルには書き込まない。
+片付け: `docker rm -f seb-ollama-dns`、中継プロセスの停止、`ollama rm gemma4-e4b-32k`。

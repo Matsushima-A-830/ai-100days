@@ -176,30 +176,30 @@
   </div>
 
   <div class="heading">
-    <h1>コーディングエージェントに検索エンジンを作らせたら、最高でも52.7%</h1>
-    <p><span class="src">Search-Engine-Bench</span>(47タスク、Apache-2.0)のCLI `seb-cli` を実際に動かし、タスク構成とエージェント対応を確認した。肝心のタスク実行はDocker環境の都合でローカル検証待ち。</p>
+    <h1>ローカルLLMに検索エンジンを作らせたら、2時間の枠を2分46秒で打ち切った</h1>
+    <p><span class="src">Search-Engine-Bench</span>(47タスク、Apache-2.0)の rust-bm25-search(Rustで884万件のBM25検索を一から作る)を、Ollamaのgemma4 e4b + Codexで実際に解かせた。採点はLLMもAPIキーも使わない。</p>
   </div>
 
   <div class="stat-row">
-    <div class="stat-number">52.7%</div>
-    <div class="stat-caption">論文が報告する<strong>最高スコア</strong>(Score@1、Claude Fable 5.2 + Claude Code構成)。これが唯一50%を超えた構成で、オープンウェイトモデル8種は全て<strong>30%未満</strong>だった。</div>
+    <div class="stat-number">2m46s</div>
+    <div class="stat-caption">エージェントに与えた<strong>2時間</strong>のうち実際に動いた時間。ファイル編集が一度も成功しないまま自分から作業を終え、採点結果は <strong>reward 0.0</strong>(invalid_submission)だった。</div>
   </div>
 
   <section class="block compare">
-    <div class="block-label">seb-cli / Docker不要なコマンドと必要なコマンド</div>
+    <div class="block-label">ベンチマーク基盤とエージェント、それぞれの結果</div>
     <div class="compare-grid">
       <div class="compare-panel good">
-        <div class="compare-title">✓ info / list / agents / submission-models</div>
-        <pre class="compare-output">Tasks: 47; compatible: True
-CPUのみ: 24件 / GPU指定: 23件(実測)
-claude-code: openrouter, direct, native</pre>
+        <div class="compare-title">✓ seb-cli doctor / run / 採点</div>
+        <pre class="compare-output">docker: 29.10.0
+rust-bm25-search: completed
+採点 約40秒(LLM judge・APIキー不要)</pre>
       </div>
       <div class="compare-panel bad">
-        <div class="compare-title">✗ doctor / run</div>
-        <pre class="compare-output">Error: Docker check failed
-(info --format {{json .}}).
-Start Docker Engine and check
-your socket permissions.</pre>
+        <div class="compare-title">✗ gemma4 e4b(エージェント)</div>
+        <pre class="compare-output">Error: apply_patch accepts
+exactly one argument.(8回)
+cargo: command not found
+→ reward 0.0</pre>
       </div>
     </div>
   </section>
@@ -209,19 +209,19 @@ your socket permissions.</pre>
     <div class="terminal">
       <div class="term-row">
         <span class="term-tag">$</span>
-        <span class="toks">pip install search-engine-bench-cli &amp;&amp; seb-cli --repo ./Search-Engine-Bench info</span>
+        <span class="toks">seb-cli run rust-bm25-search --agent codex --provider direct --model gemma4-e4b-32k</span>
       </div>
       <div class="term-row">
-        <span class="term-tag">$</span>
-        <span class="toks">seb-cli submission-models</span>
+        <span class="term-tag">tokens</span>
+        <span class="toks">input 288,334 / output 12,306 / commands 17</span>
       </div>
-      <div class="term-foot">採点パイプラインは<b>タスクを問わずOPENROUTER_API_KEY必須</b>(固定47モデル許可リスト)と出力に明記されていた。</div>
+      <div class="term-foot">最終メッセージは<b>「I have laid out the full implementation in src/main.rs」</b>。実際の src/main.rs は雛形のままだった。</div>
     </div>
   </section>
 
   <div class="caveat">
     <span class="mark">⚠</span>
-    <p>今回確認できたのはCLIの導入・タスク一覧・エージェント対応などDocker不要な範囲のみ。実際にエージェントにタスクを解かせる`seb-cli run`は試していない。「動いた」と書いているのはこのCLI導入・情報表示コマンドのみで、ベンチマーク本体の実行結果ではない。</p>
+    <p>WSL2で実行するため、ゲートウェイのnftルールを書き換えたイメージを使い、Harborを0.23.0に固定した。エージェントの制限時間も2時間(公式は3時間)に変えているため、公式条件とは異なる非公式な実行である。</p>
   </div>
 
   <footer>
