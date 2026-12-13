@@ -1,0 +1,91 @@
+1
+00:00:00,000 --> 00:00:02,173
+Day 76: Search-Engine-Bench,
+
+2
+00:00:02,173 --> 00:00:06,751
+a benchmark that asks coding agents to build search engines
+
+3
+00:00:06,751 --> 00:00:07,605
+themselves.
+
+4
+00:00:08,055 --> 00:00:12,248
+Search-Engine-Bench gives coding agents 47 containerized tasks
+
+5
+00:00:12,248 --> 00:00:15,088
+covering search pipelines, model training,
+
+6
+00:00:15,088 --> 00:00:17,455
+and retrieval-augmented generation.
+
+7
+00:00:17,455 --> 00:00:20,295
+Each task ships public data to build with,
+
+8
+00:00:20,295 --> 00:00:23,136
+plus hidden queries used only for scoring.
+
+9
+00:00:23,586 --> 00:00:26,279
+The CLI picks one of 47 tasks and
+
+10
+00:00:26,279 --> 00:00:30,032
+launches it inside a container through Harbor.
+
+11
+00:00:30,032 --> 00:00:35,010
+We ran this part ourselves: it needs no API key, just Docker.
+
+12
+00:00:35,460 --> 00:00:39,653
+Inside the sandbox, the coding agent writes a real search
+
+13
+00:00:39,653 --> 00:00:42,669
+pipeline, training script, or RAG system,
+
+14
+00:00:42,669 --> 00:00:45,758
+using only the public dev data it can see.
+
+15
+00:00:46,208 --> 00:00:49,684
+A verifier then runs hidden queries the agent never saw,
+
+16
+00:00:49,684 --> 00:00:52,478
+and a separate judge model scores the result.
+
+17
+00:00:52,928 --> 00:00:54,875
+We installed seb-cli and
+
+18
+00:00:54,875 --> 00:00:58,851
+confirmed the task breakdown ourselves: 47 tasks,
+
+19
+00:00:58,851 --> 00:01:00,474
+24 needing only CPU.
+
+20
+00:01:00,474 --> 00:01:04,288
+The paper reports a best score of 52.7 percent,
+
+21
+00:01:04,288 --> 00:01:08,508
+and every open-weight model scored under 30 percent.
+
+22
+00:01:08,958 --> 00:01:11,665
+Full writeup in Japanese on Zenn, link and
+
+23
+00:01:11,665 --> 00:01:13,405
+license in the description.
