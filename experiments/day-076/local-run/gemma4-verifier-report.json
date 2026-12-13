@@ -1,0 +1,10 @@
+{
+  "status": "invalid_submission",
+  "reward": 0.0,
+  "weights": {
+    "quality": 1.0,
+    "time": 1.0,
+    "disk": 1.0
+  },
+  "error": "index exited with status 2"
+}

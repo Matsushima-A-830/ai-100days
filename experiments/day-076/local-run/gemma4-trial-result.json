@@ -1,0 +1,33 @@
+{
+  "started_at": "2026-12-13T11:15:59.624612Z",
+  "finished_at": "2026-12-13T11:20:17.180564Z",
+  "agent_execution": {
+    "started_at": "2026-12-13T11:16:33.931172Z",
+    "finished_at": "2026-12-13T11:19:20.092092Z"
+  },
+  "verifier": {
+    "started_at": "2026-12-13T11:19:36.963665Z",
+    "finished_at": "2026-12-13T11:20:17.180546Z"
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 0.0
+    }
+  },
+  "agent_result": {
+    "n_input_tokens": 288334,
+    "n_cache_tokens": 265896,
+    "n_output_tokens": 12306,
+    "cost_usd": null,
+    "model_usage": {
+      "gemma4-e4b-32k": {
+        "n_input_tokens": 288334,
+        "n_cache_tokens": 265896,
+        "n_output_tokens": 12306,
+        "cost_usd": null
+      }
+    },
+    "rollout_details": null,
+    "metadata": null
+  }
+}

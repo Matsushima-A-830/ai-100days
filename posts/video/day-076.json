@@ -1,0 +1,168 @@
+{
+  "day": 76,
+  "project": "Search-Engine\nBench",
+  "slug": "search-engine-bench",
+  "tagline": "A benchmark that asks coding agents to build search engines themselves",
+  "source_url": "github.com/VectorSpaceLab/Search-Engine-Bench",
+  "license": "Apache-2.0",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 76: Search-Engine-Bench, a benchmark that asks coding agents to build search engines themselves."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "47 containerized tasks: search pipelines, model training, RAG",
+        "Each task has public dev data and hidden held-out queries",
+        "14 agent setups were scored across 658 runs"
+      ],
+      "narration": "Search-Engine-Bench gives coding agents 47 containerized tasks covering search pipelines, model training, and retrieval-augmented generation. Each task ships public data to build with, plus hidden queries used only for scoring."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {
+          "id": "cli",
+          "label": "seb-cli",
+          "sub": "pip install search-engine-bench-cli",
+          "pos": [
+            0,
+            0
+          ],
+          "span": 2
+        },
+        {
+          "id": "checkout",
+          "label": "Task checkout",
+          "sub": "47 containerized tasks",
+          "pos": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "harbor",
+          "label": "Harbor runner",
+          "sub": "local rootful Docker",
+          "pos": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "agent",
+          "label": "Coding agent",
+          "sub": "Codex + local gemma4 e4b",
+          "pos": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "devdata",
+          "label": "Public dev data",
+          "sub": "visible to the agent",
+          "pos": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "verifier",
+          "label": "Verifier",
+          "sub": "hidden held-out queries",
+          "pos": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "score",
+          "label": "Score@1",
+          "sub": "LLM judge on most tasks",
+          "pos": [
+            1,
+            4
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "from": "cli",
+          "to": "checkout",
+          "label": "select task"
+        },
+        {
+          "from": "checkout",
+          "to": "harbor",
+          "label": "launch"
+        },
+        {
+          "from": "harbor",
+          "to": "agent",
+          "label": "sandbox"
+        },
+        {
+          "from": "agent",
+          "to": "devdata",
+          "label": "builds with"
+        },
+        {
+          "from": "agent",
+          "to": "verifier",
+          "label": "submits"
+        },
+        {
+          "from": "verifier",
+          "to": "score",
+          "label": "grades"
+        }
+      ],
+      "steps": [
+        {
+          "focus": [
+            "cli",
+            "checkout",
+            "harbor"
+          ],
+          "narration": "The CLI picks one of 47 tasks and launches it in a Docker container through Harbor, with network access locked down."
+        },
+        {
+          "focus": [
+            "harbor",
+            "agent",
+            "devdata"
+          ],
+          "narration": "Inside the sandbox, the coding agent writes a real search pipeline, training script, or RAG system, using only the public dev data it can see."
+        },
+        {
+          "focus": [
+            "agent",
+            "verifier",
+            "score"
+          ],
+          "narration": "A verifier runs hidden queries the agent never saw. The Rust BM25 task is scored mechanically, with no API key."
+        }
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "2m46s",
+      "caption": "We gave a local gemma4 e4b agent two hours on the Rust BM25 task. It quit after 2 minutes 46 seconds with the code unchanged. Reward: 0.0.",
+      "lines": [
+        "apply_patch failed:  8 of 8",
+        "cargo: command not found",
+        "status: invalid_submission"
+      ],
+      "narration": "We gave that task to a local gemma4 e4b model through Codex. All eight file edits failed, and it quit within three minutes, scoring zero."
+    },
+    {
+      "type": "outro",
+      "narration": "Full writeup in Japanese on Zenn, link and license in the description."
+    }
+  ]
+}

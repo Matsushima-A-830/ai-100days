@@ -1,0 +1,23 @@
+diff --git a/environments/egress/gateway.py b/environments/egress/gateway.py
+index 4973ce3..89feabe 100644
+--- a/environments/egress/gateway.py
++++ b/environments/egress/gateway.py
+@@ -125,7 +125,7 @@ def install_rules(settings, *, public=False):
+     redirect = f"""meta mark {MARK} return
+   udp dport 53 redirect to :1053
+   tcp dport 53 redirect to :1053
+-  fib daddr type local return
++  oifname "lo" return
+   meta l4proto tcp redirect to :12345"""
+     if public:
+         redirect = ""
+@@ -142,7 +142,8 @@ table inet searchswe_egress {{
+  chain egress {{ type filter hook output priority 0; policy drop;
+   {outgoing}
+   ip daddr 127.0.0.11 drop comment "embedded_dns_requires_worker"
+-  fib daddr type local counter accept comment "local_packets"
++  oifname "lo" accept
++  ip daddr 127.0.0.0/8 counter accept comment "local_packets"
+   counter drop comment "dropped_packets"
+  }}
+  chain input {{ type filter hook input priority 0; policy drop;
