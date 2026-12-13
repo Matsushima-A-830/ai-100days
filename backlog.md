@@ -2934,3 +2934,39 @@
 - 検証難易度: 中。router-v0.2.24以降はApache-2.0(それ以前のタグはElastic License 2.0のため、検証時は最新タグを使うこと)。`--local`オプションでセルフホストすれば、新たに有料APIキーを追加登録せず、Claude Code自身が使っている既存の認証をそのままAnthropicへフォワードする経路で動作する可能性があるため、まずその経路(新規APIキー不要)で6時間以内に検証できるか確認し、できない場合はスコープ外として明記する。GPU不要。
 - 見栄え: 中〜高。「同じタスクを複数モデルに投げた場合の応答と、ルーター経由で自動選択された場合の応答・コストをBefore/Afterで比較する」というデモが作りやすい。本チャレンジで既に扱ってきた「Claude Codeの振る舞いを変えるプラグイン」系とは異なり、「どのモデルを使うか」という選択自体を自動化する切り口で差別化できる。
 - 状態: 未選択
+
+### [2026-12-12] Ar9av/obsidian-wiki — Obsidian Vaultを育てる「AIエージェント自身が維持するWiki」フレームワーク
+
+- 出典: https://github.com/Ar9av/obsidian-wiki (MIT。本日2026-12-12のGitHub Trending Pythonで+18star/日、累計約3,000star)
+- 概要: Andrej Karpathyの提唱する「LLM Wiki」パターン(都度の検索・要約ではなく知識を一度コンパイルして育て続ける)に基づき、Claude Code/Cursor/Codex等のエージェントがMarkdown形式の「skill」(ingest・query・lint・dedup等、計30〜40種・ソースにより数が食い違う)を読み実行することで、Obsidian Vault内のノートを自動で作成・統合・リンクしていくフレームワーク。ローカルWebビューア・Python APIも同梱。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(zenn.dev/qiita.com/note.comで検索したが未検出。英語・韓国語・中国語のスキルディレクトリ掲載は複数あるが日本語の検証記事は無い)
+- 検証難易度: 低。`pip install obsidian-wiki`→`obsidian-wiki setup --vault <path>`でセットアップ自体は完了し、GPU不要。Python APIでのノート保存・検索は有料APIキー不要。ただし付属の「Ask」機能(自然言語での質問応答)はClaude契約またはAnthropic APIキーが必要なため、検証はAskを使わずwiki-setup/ingest/query等のコアskillとPython APIの範囲に絞る方針。エージェント本体はClaude Code自身(本Routineが使っているセッション)を使えば追加キー不要。
+- 見栄え: 高い。本リポジトリ自体が`tools/sync-to-obsidian.ps1`でObsidian Vaultに成果を蓄積する運用をしているため、「AIエージェントがObsidian Vaultを自動で育てる」というテーマは自己言及的な切り口になる。サンプルドキュメント群を読み込ませて生成されたWikiページ(Before: 生ドキュメント / After: リンク構造を持つWikiページ)をスクリーンショットで見せやすい。
+- 状態: 未選択
+
+### [2026-12-12] koala73/worldmonitor — 単独開発者による65以上の外部データソース統合オープンソース・グローバル情勢ダッシュボード
+
+- 出典: https://github.com/koala73/worldmonitor (AGPL-3.0-only。商用利用の別ライセンスオプションもあり。本日2026-12-12のGitHub Trending TypeScriptで+608star/日、累計約93,000star)
+- 概要: ニュース・地政学シグナル・インフラ状況・金融(株式/コモディティ/暗号資産)を1つのダッシュボードに集約するWebアプリ(3Dグローブ/2D WebGLマップ/ターミナルダッシュボード/CLI/MCPサーバーの複数形態で提供)。31か国分の「国家不安定性指数」をAIで合成するほか、技術・金融・コモディティ・ポジティブニュースの4つの専門版バリアントも同一コードベースから提供している。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(zenn.dev/qiita.com/note.comで検索したが未検出。韓国語のWikiDocsブログ記事と日本語の個人ブログ〈Knightli〉はあるがZenn/Qiita/note上の検証記事では無い)
+- 検証難易度: 低〜中。README記載では環境変数無し(有料APIキー不要)で起動可能で、ローカルAI機能はOllama使用時のみ有効化される(未導入ならニュースフィード・地図表示のみで動作)。Node.js 24必須(Node 18では`npm install`が失敗する点に注意)。GPU不要。`npx worldmonitor`のターミナル版か、Dockerワンライナー(`curl ... | bash`)での自前ホストのいずれかで6時間以内に検証可能。AGPL-3.0のため、検証はソースコードの改変・再配布ではなく動作確認と出力結果の確認に留め、記事では自分の検証結果を主役にすることを明記する。
+- 見栄え: 非常に高い。3Dグローブ・ターミナルダッシュボードいずれも画面として見栄えが良く、X投稿用シェアカードの素材に向く。「個人開発者が65以上のデータソースを統合」というニュース性もある一方、地政学トピックを扱うため、出典データの信頼性・AI合成結果の限界(誤情報のリスク)を記事中で明記する必要がある。
+- 状態: 未選択
+
+### [2026-12-12] awslabs/aidlc-workflows — AWS公式、ハーネス非依存のAI駆動開発ライフサイクル(AI-DLC)ワークフロー集
+
+- 出典: https://github.com/awslabs/aidlc-workflows (MIT-0。本日2026-12-12のGitHub Trending TypeScriptで+17star/日)
+- 概要: AWS Labs公式の「AI-DLC」(5フェーズ・33ステージ・14エージェント・11ワークフロープロファイル)を、Claude Code/Kiro CLI/Kiro IDE/Codex CLI/Cursor/opencode/GitHub Copilotなど複数のハーネスで共通に動かせるようにした、人間の承認ゲート・根拠付きレビュー・監査ログを持つ構造化ワークフロー集。v2でTypeScriptによるネイティブ実装に全面刷新され、LLM依存の進行判定を決定的なエンジンに置き換えたと説明されている。
+- 日本語記事件数: Zenn 4件程度(st_little, levtech, dip_techblog, bakuchiku_house 等によるKiro/Claude Code導入記事) / Qiita 2件(ikeisuke, daikumatan によるAI-DLC自体の紹介記事) / note 0件。**既にZenn/Qiitaで複数の日本語検証記事が出ているため優先度を下げる。** ただし単一ワークフロープロファイルを実際に手元のClaude Codeで動かし切る詳細な検証記事はまだ少ないため、切り口次第では採用余地あり。
+- 検証難易度: 低。インストーラ(curl/PowerShellのワンライナー)導入後は`aidlc config --harness claude`→`aidlc doctor`→`/aidlc <タスク>`で動作し、モデルプロバイダ設定はハーネス側(Claude Codeなら既存の認証)に委ねられるため新規の有料APIキー不要。GPU不要。
+- 見栄え: 中。「5フェーズ33ステージ」という規模のため全体を1日で検証するのは難しく、1つのワークフロープロファイル・1つの小さな承認ゲートに絞ったBefore/After(AI-DLC無しでの実装 vs AI-DLCの承認ゲート付きでの実装)に限定すれば6時間以内に収まる見込み。既に日本語記事が複数あるため、採用する場合は「実際にClaude Codeで1ワークフローを最後まで動かし、承認ゲートでの人間判断ログを公開する」等、既存記事が踏み込んでいない切り口が必要。
+- 状態: 未選択
+
+### [2026-12-12] VectorSpaceLab/Search-Engine-Bench — 「コーディングエージェントは検索エンジンを自律構築できるか」を測るベンチマーク(論文+コード)
+
+- 出典: https://huggingface.co/papers/2612.16984 (論文「Can Coding Agents Build Search Engines?」) / コード: https://github.com/VectorSpaceLab/Search-Engine-Bench (Apache-2.0。2026-12-11のHugging Face Daily Papersに掲載)
+- 概要: 検索パイプライン構築・検索モデル学習・RAGの3種、計47のコンテナ化タスクからなるベンチマーク。各タスクは公開の検証用データ(開発用)と非公開の保留クエリ(採点用)を持ち、Codex CLI/Claude Codeハーネス経由で14種のエージェント構成・658実行を評価した結果、最高でも52.7%、オープンウェイトモデルは全て30%未満という「エージェントは動くコードは書けるがタスク固有設計・品質とレイテンシのトレードオフ・検証フィードバックの活用・未知クエリへの汎化に苦戦する」という結果を報告している。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(zenn.dev/qiita.com/note.comで検索したが未検出)
+- 検証難易度: 高。47タスクのうち23がGPUタスク(評価時はNVIDIA A100 40GB使用)、既定の提出ゲートウェイはOpenRouter経由で有料API想定(論文では1モデルの評価に最大$1,339のAPI費用がかかったと報告)。一方で47タスク中24はCPUのみ、21はオフラインタスクとされており、**本チャレンジの方針(有料APIキー必須の候補を選ばない)に沿うには、まずCPU・オフライン条件を満たす単一タスクが実在し、Claude Code自身をエージェント役にしてOpenRouter等の外部ゲートウェイを経由せず6時間以内に完結できるかを検証開始前に確認する必要がある。**確認できない場合は候補から外すか、スコープを「ベンチマークのタスク定義・採点設計を読んで要約する」程度に縮小する。
+- 見栄え: 中〜高。「AIエージェントにAIエージェント自身が書くようなコード(検索エンジン)を書かせてみる」という自己言及的な切り口は本チャレンジに合うが、検証難易度が高くCPU/オフライン条件での実施可否が不透明なため、採用する場合は難易度の見積もりを慎重に行うこと。
+- 状態: 未選択
