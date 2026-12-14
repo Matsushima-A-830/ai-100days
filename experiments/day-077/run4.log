@@ -1,0 +1,109 @@
+One or more tasks have async_execution=True, but the synchronous entry point (.start()/.run()) runs them sequentially -- use `await team.astart()` for parallel fan-out.
+Applied rules: /home/user/ai-100days/CLAUDE.md (~6,948 tokens of default prompt context, pass rules=False to turn off)
+╭─ Agent Info ─────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  👤 Agent: TriageAgent                                                       │
+│  Role: Support ticket triage specialist                                      │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+Agent TriageAgent: output_pydantic=DecisionModel was requested but the response could not be parsed into the model; returning raw string.
+╭─ Agent Info ─────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  👤 Agent: TriageAgent                                                       │
+│  Role: Support ticket triage specialist                                      │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+Agent TriageAgent: output_pydantic=DecisionModel was requested but the response could not be parsed into the model; returning raw string.
+╭─ Agent Info ─────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  👤 Agent: TriageAgent                                                       │
+│  Role: Support ticket triage specialist                                      │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+Agent TriageAgent: output_pydantic=DecisionModel was requested but the response could not be parsed into the model; returning raw string.
+╭─ Agent Info ─────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  👤 Agent: BillingAgent                                                      │
+│  Role: Billing support specialist                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ Agent Info ─────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  👤 Agent: BillingAgent                                                      │
+│  Role: Billing support specialist                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ Agent Info ─────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  👤 Agent: BillingAgent                                                      │
+│  Role: Billing support specialist                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+Failed to create subtasks for loop task refine_loop_task: [Errno 2] No such file or directory: 'tasks.csv'
+Traceback (most recent call last):
+  File "/home/user/ai-100days/experiments/day-077/.venv-praisonai/lib/python3.13/site-packages/praisonaiagents/process/process.py", line 257, in _create_loop_subtasks
+    with open(loop_task.input_file, "r", encoding="utf-8") as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'tasks.csv'
+Failed to read file tasks for loop task refine_loop_task: 2 validation errors for TaskOutput
+description
+  Field required [type=missing, input_value={'raw': "Failed to read i...sks.csv'", 'task_id': 3}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+agent
+  Field required [type=missing, input_value={'raw': "Failed to read i...sks.csv'", 'task_id': 3}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+Failed to create subtasks for loop task refine_loop_task: [Errno 2] No such file or directory: 'tasks.csv'
+Traceback (most recent call last):
+  File "/home/user/ai-100days/experiments/day-077/.venv-praisonai/lib/python3.13/site-packages/praisonaiagents/process/process.py", line 257, in _create_loop_subtasks
+    with open(loop_task.input_file, "r", encoding="utf-8") as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'tasks.csv'
+WORKFLOW FAILED: ValidationError: 2 validation errors for TaskOutput
+description
+  Field required [type=missing, input_value={'raw': "Failed to read i...sks.csv'", 'task_id': 3}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+agent
+  Field required [type=missing, input_value={'raw': "Failed to read i...sks.csv'", 'task_id': 3}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+Traceback (most recent call last):
+  File "/home/user/ai-100days/experiments/day-077/workflow.py", line 139, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/ai-100days/experiments/day-077/workflow.py", line 129, in main
+    result = workflow.start()
+  File "/home/user/ai-100days/experiments/day-077/.venv-praisonai/lib/python3.13/site-packages/praisonaiagents/agents/agents.py", line 2790, in start
+    result = self._start_impl(content=content, return_dict=return_dict,
+                              output=output, **kwargs)
+  File "/home/user/ai-100days/experiments/day-077/.venv-praisonai/lib/python3.13/site-packages/praisonaiagents/agents/agents.py", line 2976, in _start_impl
+    self.run_all_tasks()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/user/ai-100days/experiments/day-077/.venv-praisonai/lib/python3.13/site-packages/praisonaiagents/agents/agents.py", line 2660, in run_all_tasks
+    for task_id in process.workflow():
+                   ~~~~~~~~~~~~~~~~^^
+  File "/home/user/ai-100days/experiments/day-077/.venv-praisonai/lib/python3.13/site-packages/praisonaiagents/process/process.py", line 1604, in workflow
+    self._create_loop_subtasks(current_task)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/user/ai-100days/experiments/day-077/.venv-praisonai/lib/python3.13/site-packages/praisonaiagents/process/process.py", line 387, in _create_loop_subtasks
+    loop_task.result = TaskOutput(
+                       ~~~~~~~~~~^
+        raw=f"Failed to read input file: {e}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        task_id=loop_task.id
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/user/ai-100days/experiments/day-077/.venv-praisonai/lib/python3.13/site-packages/pydantic/main.py", line 280, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+pydantic_core._pydantic_core.ValidationError: 2 validation errors for TaskOutput
+description
+  Field required [type=missing, input_value={'raw': "Failed to read i...sks.csv'", 'task_id': 3}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+agent
+  Field required [type=missing, input_value={'raw': "Failed to read i...sks.csv'", 'task_id': 3}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing

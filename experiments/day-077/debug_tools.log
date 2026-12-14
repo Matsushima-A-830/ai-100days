@@ -1,0 +1,5 @@
+RESULT: &lt;external_tool_result&gt;
+Tool successfully executed: File at path /tmp/important_report.csv has been deleted.
+&lt;/external_tool_result&gt;
+
+The file /tmp/important_report.csv has been deleted.

@@ -1,0 +1,66 @@
+Failed to create subtasks for loop task refine_loop_task: [Errno 2] No such file or directory: 'tasks.csv'
+Traceback (most recent call last):
+  File "/home/matsu/workspace/ai-100days/experiments/day-077/.venv-praisonai/lib/python3.14/site-packages/praisonaiagents/process/process.py", line 257, in _create_loop_subtasks
+    with open(loop_task.input_file, "r", encoding="utf-8") as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'tasks.csv'
+Failed to read file tasks: 2 validation errors for TaskOutput
+description
+  Field required [type=missing, input_value={'raw': "Failed to read i...sks.csv'", 'task_id': 0}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+agent
+  Field required [type=missing, input_value={'raw': "Failed to read i...sks.csv'", 'task_id': 0}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+Failed to create subtasks for loop task refine_loop_task: [Errno 2] No such file or directory: 'tasks.csv'
+Traceback (most recent call last):
+  File "/home/matsu/workspace/ai-100days/experiments/day-077/.venv-praisonai/lib/python3.14/site-packages/praisonaiagents/process/process.py", line 257, in _create_loop_subtasks
+    with open(loop_task.input_file, "r", encoding="utf-8") as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'tasks.csv'
+Traceback (most recent call last):
+  File "<string>", line 8, in <module>
+    asyncio.run(team.astart())
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/linuxbrew/.linuxbrew/opt/python@3.14/lib/python3.14/asyncio/runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/home/linuxbrew/.linuxbrew/opt/python@3.14/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/linuxbrew/.linuxbrew/opt/python@3.14/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/home/matsu/workspace/ai-100days/experiments/day-077/.venv-praisonai/lib/python3.14/site-packages/praisonaiagents/agents/agents.py", line 2430, in astart
+    result = await self._astart_impl(content=content, return_dict=return_dict, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matsu/workspace/ai-100days/experiments/day-077/.venv-praisonai/lib/python3.14/site-packages/praisonaiagents/agents/agents.py", line 2453, in _astart_impl
+    await self.arun_all_tasks()
+  File "/home/matsu/workspace/ai-100days/experiments/day-077/.venv-praisonai/lib/python3.14/site-packages/praisonaiagents/agents/agents.py", line 2123, in arun_all_tasks
+    return await self._arun_all_tasks()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matsu/workspace/ai-100days/experiments/day-077/.venv-praisonai/lib/python3.14/site-packages/praisonaiagents/agents/agents.py", line 2136, in _arun_all_tasks
+    async for task_id in process.aworkflow():
+    ...<27 lines>...
+            await loop.run_in_executor(None, copy_context_to_callable(lambda tid=task_id: self.run_task(tid)))
+  File "/home/matsu/workspace/ai-100days/experiments/day-077/.venv-praisonai/lib/python3.14/site-packages/praisonaiagents/process/process.py", line 917, in aworkflow
+    self._create_loop_subtasks(current_task)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/matsu/workspace/ai-100days/experiments/day-077/.venv-praisonai/lib/python3.14/site-packages/praisonaiagents/process/process.py", line 387, in _create_loop_subtasks
+    loop_task.result = TaskOutput(
+                       ~~~~~~~~~~^
+        raw=f"Failed to read input file: {e}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        task_id=loop_task.id
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/matsu/workspace/ai-100days/experiments/day-077/.venv-praisonai/lib/python3.14/site-packages/pydantic/main.py", line 280, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+pydantic_core._pydantic_core.ValidationError: 2 validation errors for TaskOutput
+description
+  Field required [type=missing, input_value={'raw': "Failed to read i...sks.csv'", 'task_id': 0}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+agent
+  Field required [type=missing, input_value={'raw': "Failed to read i...sks.csv'", 'task_id': 0}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+exit=1

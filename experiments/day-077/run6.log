@@ -1,0 +1,124 @@
+Applied rules: /home/user/ai-100days/CLAUDE.md (~6,948 tokens of default prompt context, pass rules=False to turn off)
+╭────────────────────────────────── ⚠ Error ───────────────────────────────────╮
+│ Error in LLM chat: litellm.ContextWindowExceededError:                       │
+│ litellm.BadRequestError: ContextWindowExceededError: OpenAIException - This  │
+│ model's maximum context length is 4096 tokens. However, you requested 4943   │
+│ tokens (4943 in the messages, None in the completion). Please reduce the     │
+│ length of the messages or completion.                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+/home/user/ai-100days/experiments/day-077/.venv-praisonai/lib/python3.13/site-packages/praisonaiagents/agent/chat_mixin.py:5177: FutureWarning: Agent 'SentimentAgent': the LLM call failed (LLMContextLengthExceededException); returning None. The exception is kept on agent._last_error. A future major release may raise instead.
+  result = await self._achat_impl(
+╭────────────────────────────────── ⚠ Error ───────────────────────────────────╮
+│ Error in LLM chat: litellm.ContextWindowExceededError:                       │
+│ litellm.BadRequestError: ContextWindowExceededError: OpenAIException - This  │
+│ model's maximum context length is 4096 tokens. However, you requested 4943   │
+│ tokens (4943 in the messages, None in the completion). Please reduce the     │
+│ length of the messages or completion.                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭────────────────────────────────── ⚠ Error ───────────────────────────────────╮
+│ Error in LLM chat: litellm.ContextWindowExceededError:                       │
+│ litellm.BadRequestError: ContextWindowExceededError: OpenAIException - This  │
+│ model's maximum context length is 4096 tokens. However, you requested 4943   │
+│ tokens (4943 in the messages, None in the completion). Please reduce the     │
+│ length of the messages or completion.                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭────────────────────────────────── ⚠ Error ───────────────────────────────────╮
+│ Error in LLM chat: litellm.ContextWindowExceededError:                       │
+│ litellm.BadRequestError: ContextWindowExceededError: OpenAIException - This  │
+│ model's maximum context length is 4096 tokens. However, you requested 4940   │
+│ tokens (4940 in the messages, None in the completion). Please reduce the     │
+│ length of the messages or completion.                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+/home/user/ai-100days/experiments/day-077/.venv-praisonai/lib/python3.13/site-packages/praisonaiagents/agent/chat_mixin.py:5177: FutureWarning: Agent 'UrgencyAgent': the LLM call failed (LLMContextLengthExceededException); returning None. The exception is kept on agent._last_error. A future major release may raise instead.
+  result = await self._achat_impl(
+╭────────────────────────────────── ⚠ Error ───────────────────────────────────╮
+│ Error in LLM chat: litellm.ContextWindowExceededError:                       │
+│ litellm.BadRequestError: ContextWindowExceededError: OpenAIException - This  │
+│ model's maximum context length is 4096 tokens. However, you requested 4940   │
+│ tokens (4940 in the messages, None in the completion). Please reduce the     │
+│ length of the messages or completion.                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭────────────────────────────────── ⚠ Error ───────────────────────────────────╮
+│ Error in LLM chat: litellm.ContextWindowExceededError:                       │
+│ litellm.BadRequestError: ContextWindowExceededError: OpenAIException - This  │
+│ model's maximum context length is 4096 tokens. However, you requested 4940   │
+│ tokens (4940 in the messages, None in the completion). Please reduce the     │
+│ length of the messages or completion.                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Agent Info ─────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  👤 Agent: BillingAgent                                                      │
+│  Role: Billing support specialist                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ Agent Info ─────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  👤 Agent: BillingAgent                                                      │
+│  Role: Billing support specialist                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ Agent Info ─────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  👤 Agent: BillingAgent                                                      │
+│  Role: Billing support specialist                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ Agent Info ─────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  👤 Agent: TechnicalAgent                                                    │
+│  Role: Technical support specialist                                          │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ Agent Info ─────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  👤 Agent: TechnicalAgent                                                    │
+│  Role: Technical support specialist                                          │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ Agent Info ─────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  👤 Agent: TechnicalAgent                                                    │
+│  Role: Technical support specialist                                          │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ Agent Info ─────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  👤 Agent: RefinerAgent                                                      │
+│  Role: Reply editor                                                          │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ Agent Info ─────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  👤 Agent: RefinerAgent                                                      │
+│  Role: Reply editor                                                          │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ Agent Info ─────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  👤 Agent: RefinerAgent                                                      │
+│  Role: Reply editor                                                          │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+
+============================================================
+WORKFLOW FINISHED in 4.3s
+============================================================
+{'task_status': {0: 'failed', 1: 'failed', 2: 'failed', 3: 'failed', 4: 'failed', 5: 'failed', 6: 'failed'}, 'task_results': {0: None, 1: None, 2: None, 3: None, 4: None, 5: None, 6: None}}
+
+--- per-task status/output ---
+[sentiment_task] status=failed output=None
+[urgency_task] status=failed output=None
+[triage_task] status=failed output=None
+[billing_task] status=failed output=None
+[technical_task] status=failed output=None
+[review_task] status=failed output=None
+[refine_task] status=failed output=None
