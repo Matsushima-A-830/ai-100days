@@ -1,0 +1,66 @@
+{
+  "day": 77,
+  "project": "PraisonAI",
+  "slug": "praisonai-offline",
+  "tagline": "An open-source multi-agent framework, tested fully offline with local models",
+  "source_url": "github.com/MervinPraison/PraisonAI",
+  "license": "MIT",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 77: PraisonAI, an open-source multi-agent framework, tested with zero cloud API keys using only local models."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "Routes a ticket to a specialist agent",
+        "Runs independent analysis tasks in parallel",
+        "Loops a draft through review until it passes"
+      ],
+      "narration": "PraisonAI builds multi-agent workflows: routing tickets to specialists, running tasks in parallel, and looping a draft through review until it passes."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {"id": "ticket", "label": "Support ticket", "sub": "sample complaint text", "pos": [0, 0], "span": 2},
+        {"id": "parallel", "label": "Parallel analysis", "sub": "sentiment + urgency agents", "pos": [0, 1], "span": 2},
+        {"id": "triage", "label": "Triage (decision)", "sub": "Qwen2.5 via llama.cpp server", "pos": [0, 2], "span": 2},
+        {"id": "billing", "label": "Billing agent", "sub": "drafts a reply", "pos": [0, 3]},
+        {"id": "technical", "label": "Technical agent", "sub": "drafts a reply", "pos": [1, 3]},
+        {"id": "review", "label": "Review loop", "sub": "pass or revise, max 10 cycles", "pos": [0, 4], "span": 2}
+      ],
+      "edges": [
+        {"from": "ticket", "to": "parallel", "label": "analyze"},
+        {"from": "parallel", "to": "triage", "label": "labels"},
+        {"from": "triage", "to": "billing", "label": "billing"},
+        {"from": "triage", "to": "technical", "label": "technical"},
+        {"from": "billing", "to": "review", "label": "draft"},
+        {"from": "technical", "to": "review", "label": "draft"}
+      ],
+      "steps": [
+        {"focus": ["ticket", "parallel"], "narration": "Two agents analyze sentiment and urgency in parallel, with no cloud API involved."},
+        {"focus": ["triage"], "narration": "A triage agent routes the ticket to billing or technical, using structured JSON output."},
+        {"focus": ["billing", "technical"], "narration": "Only the matching specialist drafts a reply."},
+        {"focus": ["review"], "narration": "A reviewer checks the draft and loops it back for revision until it passes."}
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "1.5B -> 3B",
+      "caption": "Same prompt, same workflow. The routing step failed three times on a 1.5B model, then succeeded on a 3B model.",
+      "lines": [
+        "1.5B: {\"properties\":{\"response\"...}}",
+        "        -> echoed the schema, failed",
+        "3B:   {\"response\":\"technical\"}"
+      ],
+      "narration": "The 1.5 billion parameter model failed three times, echoing back the JSON schema itself instead of a real answer. The 3 billion parameter model got it right. We also found the agent never actually called a delete-file tool it claimed to run, so the approval gate couldn't be verified."
+    },
+    {
+      "type": "outro",
+      "narration": "Full logs, the raw API checks, and the Japanese write-up are linked below."
+    }
+  ]
+}

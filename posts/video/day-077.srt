@@ -1,0 +1,79 @@
+1
+00:00:00,000 --> 00:00:04,899
+Day 77: PraisonAI, an open-source multi-agent framework,
+
+2
+00:00:04,899 --> 00:00:09,799
+tested with zero cloud API keys using only local models.
+
+3
+00:00:10,249 --> 00:00:12,840
+PraisonAI builds multi-agent workflows:
+
+4
+00:00:12,840 --> 00:00:16,694
+routing tickets to specialists, running tasks in parallel,
+
+5
+00:00:16,694 --> 00:00:20,082
+and looping a draft through review until it passes.
+
+6
+00:00:20,532 --> 00:00:24,547
+Two agents analyze sentiment and urgency in parallel,
+
+7
+00:00:24,547 --> 00:00:26,593
+with no cloud API involved.
+
+8
+00:00:27,043 --> 00:00:30,629
+A triage agent routes the ticket to billing or technical,
+
+9
+00:00:30,629 --> 00:00:32,453
+using structured JSON output.
+
+10
+00:00:32,903 --> 00:00:35,678
+Only the matching specialist drafts a reply.
+
+11
+00:00:36,128 --> 00:00:38,112
+A reviewer checks the draft and
+
+12
+00:00:38,112 --> 00:00:40,865
+loops it back for revision until it passes.
+
+13
+00:00:41,315 --> 00:00:44,687
+The 1.5 billion parameter model failed three times,
+
+14
+00:00:44,687 --> 00:00:48,721
+echoing back the JSON schema itself instead of a real answer.
+
+15
+00:00:48,721 --> 00:00:51,564
+The 3 billion parameter model got it right.
+
+16
+00:00:51,564 --> 00:00:55,465
+We also found the agent never actually called a delete-file
+
+17
+00:00:55,465 --> 00:00:59,168
+tool it claimed to run, so the approval gate couldn't be
+
+18
+00:00:59,168 --> 00:00:59,763
+verified.
+
+19
+00:01:00,213 --> 00:01:02,269
+Full logs, the raw API checks,
+
+20
+00:01:02,269 --> 00:01:05,217
+and the Japanese write-up are linked below.
