@@ -25,12 +25,19 @@ os.environ.setdefault("OPENAI_API_BASE", "http://127.0.0.1:8008/v1")
 
 from praisonaiagents import Agent, Task, PraisonAIAgents  # noqa: E402
 
-LOCAL_MODEL = "openai/local"
-LOCAL_BASE_URL = "http://127.0.0.1:8008/v1"
+# ローカル検証用: 環境変数で接続先とモデルを切り替えられる(既定はRoutineで使ったllama-cpp-pythonサーバー)
+# 例: LOCAL_BASE_URL=http://127.0.0.1:11434/v1 LOCAL_MODEL=openai/qwen2.5:3b-instruct (Ollama)
+LOCAL_MODEL = os.environ.get("LOCAL_MODEL", "openai/local")
+LOCAL_BASE_URL = os.environ.get("LOCAL_BASE_URL", "http://127.0.0.1:8008/v1")
+
+
+# ローカル検証用: PRAISON_RULES=0 でCLAUDE.md等のルールファイル自動注入を無効化(rules=False)
+EXTRA_AGENT_KWARGS = {"rules": False} if os.environ.get("PRAISON_RULES") == "0" else {}
 
 
 def make_agent(name, role, goal, backstory):
     return Agent(
+        **EXTRA_AGENT_KWARGS,
         name=name,
         role=role,
         goal=goal,

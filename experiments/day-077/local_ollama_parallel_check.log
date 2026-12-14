@@ -1,0 +1,13 @@
+variant A (workflow) 9.0s
+  [sentiment_task] status=completed output='Negative'
+  [urgency_task] status=not started output=None
+  [summary_task] status=completed output='One line summary requested for analysis.'
+variant B (sequential) 0.5s
+  [sentiment_task] status=completed output='Negative'
+  [urgency_task] status=completed output='High'
+  [summary_task] status=completed output='User Input/Topic: High Task: Summarize the analysis above in one line. Expected Output: One line'
+variant C (workflow) 0.3s
+  [sentiment_task] status=completed output='Negative'
+  [urgency_task] status=completed output='High'
+  [summary_task] status=completed output='Urgency for task is high.'
+exit=0

@@ -26,7 +26,7 @@ curl: (56) CONNECT tunnel failed, response 403
 
 `github.com/ollama/ollama/releases/latest` も同様にブロックされた(これもRoutine環境のネットワーク
 ポリシーによるもので、ツール自体の性質とは無関係)。**→ Routine環境の制約により、Ollama本体の導入は
-未検証・ローカル検証待ち。** 人間の手元PCでの再現コマンド:
+未検証 → 2026-12-14 ローカル検証済み(末尾の「ローカル検証」節)。** 人間の手元PCでの再現コマンド:
 
 ```bash
 curl -fsSL https://ollama.com/install.sh | sh
@@ -272,3 +272,173 @@ Pythonの `delete_file` 関数は一度も呼ばれなかった**(関数内に�
 検証自体は6時間の枠に十分収まったが、「ローカルモデルだけで複数エージェントのワークフローを
 実用的に回す」には、1.5B〜3B程度のCPU推論では現実的な速度が出ないという点も、今回の検証で
 得られた実用上の知見の一つ。
+
+---
+
+## ローカル検証(2026-12-14、人間のローカルPC・Ollama)
+
+### 環境
+
+- WSL2(Linux 6.6)、GPU RTX 5060 Ti 16GB、Python 3.14.7
+- Ollama 0.35.1。モデルは `qwen2.5:1.5b-instruct` / `qwen2.5:3b-instruct`(Q4_K_M)
+- `praisonaiagents==1.9.0` / `litellm==1.105.7`(Routineと同じバージョンに固定。2026-12-14時点の最新は1.9.1 / 1.113.4)
+- `workflow.py` / `approval_gate.py` に、接続先・モデル・ルール注入を環境変数で切り替えるスイッチを追加した
+  (`LOCAL_BASE_URL` / `LOCAL_MODEL` / `PRAISON_RULES=0`。未指定時の挙動はRoutine時点と同じ)。
+- リポジトリ直下から実行した(Routineと同じく `Applied rules: .../ai-100days/CLAUDE.md (~6,948 tokens ...)` が出る条件)。
+- コンテキスト長は、Ollamaの既定(4096)と、`num_ctx 16384` にしたモデル(`qwen2.5-1.5b-16k` / `qwen2.5-3b-16k`、Modelfileで作成)の2通り。
+- PraisonAIが実際に送るリクエストを確かめるため、Ollamaの前に要求の要約だけを記録する中継を挟んだ回がある(下の「送られたリクエスト」)。
+
+```
+$ LOCAL_BASE_URL=http://127.0.0.1:11434/v1 LOCAL_MODEL=openai/qwen2.5:3b-instruct \
+    experiments/day-077/.venv-praisonai/bin/python experiments/day-077/workflow.py
+```
+
+### 1. 前提の確認: Ollamaの生APIは `json_schema` とツール呼び出しに対応している
+
+```
+$ curl .../v1/chat/completions -d '{"model":"qwen2.5:1.5b-instruct", ..., "response_format":{"type":"json_schema", ...}}'
+{ "response": "Technical", "decision": "The issue is related to a change to the router's firmware, ..." }
+
+$ curl .../v1/chat/completions -d '{"model":"qwen2.5:1.5b-instruct", ..., "tools":[{"function":{"name":"delete_file", ...}}], "tool_choice":"auto"}'
+tool_calls: [{'id': 'call_uygxo3wh', ..., 'function': {'name': 'delete_file', 'arguments': '{"path":"/tmp/important_report.csv"}'}}]
+```
+
+3Bでも同様に、`json_schema` は受け付けられ、`tool_calls` も返った。
+
+### 2. 送られたリクエスト: PraisonAIは `response_format` を送っていない
+
+中継で記録した要約(`workflow.py`、1.5B・3B、各6〜11リクエスト)では、**全リクエストで `response_format` が無かった**。
+decisionタスクのリクエストは、システムプロンプト末尾に
+
+```
+Return ONLY a JSON object that matches this Pydantic model: {"properties": {"response": {...}, "decision": {"enum": ["billing", "technical"], ...}}, "required": ["response", "decision"], "title": "DecisionModel", "type": "object"}
+```
+
+を、ユーザーメッセージ末尾に `Return ONLY a valid JSON object. No other text or explanation.` を付けるだけだった。
+つまりPRで想定していた「Ollamaはネイティブに `json_schema` をサポートしているので問題3の結果が変わるかもしれない」は、
+PraisonAI(この構成)がその機能を使っていないため当てはまらない。
+Routine時点の「litellmが `json_schema` 非対応を検知してプロンプト埋め込みにフォールバックした」という説明も、
+少なくともOllama経由では、最初からプロンプト埋め込みだった。
+システムプロンプトの長さは、ルール注入ありで8,742〜9,116文字、`rules=False` で570〜944文字だった。
+
+### 3. 既定のコンテキスト長では、Ollamaはエラーにせず黙って切り詰める
+
+llama-cpp-pythonのサーバーは4096トークンを超えると `ContextWindowExceededError` を返したが、
+Ollama(既定4096)は同じリクエストをエラーにせず、先頭と末尾を残して切り詰めて応答した。1.5Bの1回の実行で、6リクエストすべてが次のようになった。
+
+```
+level=WARN source=llama_server.go:320 msg="truncating input prompt" limit=2050 prompt=5087 keep=4 new=2050
+```
+
+(`prompt=` は4,941〜5,087トークン)。PraisonAI側には何のエラーも出ない。
+
+### 4. workflow.py を条件ごとに3回ずつ実行(`local-runs/workflow_*_run{1,2,3}.log`)
+
+| モデル | コンテキスト | ルール注入 | triage(decision)成功 | review の最終状態 | refine 実行 | refine出力がCLAUDE.md由来 | 1回の所要時間 |
+|---|---|---|---|---|---|---|---|
+| 1.5B | 既定(4096、切り詰め) | あり | 0/3 | completed 3 | 0/3 | - | 3.8〜6.7秒 |
+| 3B | 既定(4096、切り詰め) | あり | 3/3 | completed 3 | 1/3 | 1/1 | 4.1〜11.3秒 |
+| 1.5B | 16384 | あり | 3/3 | completed 2 / failed 1 | 0/3 | - | 3.9〜10.7秒 |
+| 3B | 16384 | あり | 3/3 | completed 2 / failed 1 | 3/3 | **3/3** | 9.3〜19.6秒 |
+| 1.5B | 16384 | なし(`rules=False`) | 0/3 | completed 2 / not started 1 | 2/3 | 0/2 | 2.9〜4.7秒 |
+| 3B | 16384 | なし(`rules=False`) | 3/3 | failed 3 | 0/3 | - | 3.2〜4.9秒 |
+
+- `urgency_task` は全18回で `not started`(下の5で原因を特定)。
+- 1.5Bのtriageが失敗した回でも、生の出力 `technical` がそのまま条件のキーに一致し、`technical_task` には進んだ
+  (`output_pydantic=DecisionModel was requested but the response could not be parsed into the model; returning raw string.`)。
+- 1.5Bの失敗時の出力は、`technical` の1語、`{"decision": "technical"}`、スキーマ定義のオウム返し(`{"properties": {"response": {"title": "Response", "type": "string"}, ...`)が混在した。
+- 3B・`rules=False` のreviewは3回とも、`{"properties": {"response": "pass", "decision": "pass"}, "required": [...], ...}` のように
+  判断の中身は入っているがスキーマの枠ごと返す形で、バリデーションに失敗した。
+- 3B・ルール注入ありでrefineが動いた4回(既定コンテキスト1回+16384の3回)の出力は、すべてチケットへの返信ではなくCLAUDE.md由来だった。
+
+```
+An improved reply: An improved reply will be made by cutting the PR branch and creating a Pull Request to main.
+今日のネタは選ばない。ローカルで実行し結果を反映する。
+An improved reply: Follow Claude Code memory instructions for ai-100days, a daily AI related news/OSS/thesis tracking and publishing repository. ...
+An improved reply: Routine operations will remain as they are, but for backlogs that need to be processed concurrently, ...
+```
+
+単発で中継経由に実行した `local_ollama_workflow_qwen2.5-3b-16k.log` では、reviewが3回 `revise` を返してrefineが3回走り、
+4回目にreviewerが `{"response": "The reply is polite and concrete, under 60 words.", "decision": "pass"}` を返して終了した。
+3回のrefine出力はいずれもCLAUDE.mdの英語要約で、**ワークフロー全体の最終出力もCLAUDE.mdの要約**だった。
+ループ(decisionの自己ループ)自体は、`revise` → refine → review → … → `pass` で停止という設計どおりに動いた。
+
+- 実行時間: GPU上では1回のワークフローが2.9〜26.8秒で終わった(Routine環境のCPUでは591.5秒)。
+
+### 5. 問題4(`urgency_task` が起動しない)の原因
+
+`praisonaiagents/process/process.py` の `aworkflow()` は、開始タスク(`is_start`、無ければ先頭のタスク)から
+`next_tasks` / `condition` を1本ずつたどる(`current_task` は常に1つ)。`agents/agents.py` の `_arun_all_tasks` は、
+この経路で出てきたタスクのうち `async_execution=True` のものをまとめて `asyncio.gather` する。
+`workflow.py` では開始タスクが `sentiment_task` で、どのタスクの `next_tasks` も `urgency_task` を指していないため、
+経路に一度も現れない。`parallel_check.py` で確かめた(`local_ollama_parallel_check.log`)。
+
+```
+variant A (workflow) 9.0s          # sentiment / urgency を並べただけ
+  [sentiment_task] status=completed output='Negative'
+  [urgency_task] status=not started output=None
+  [summary_task] status=completed output='One line summary requested for analysis.'
+variant B (sequential) 0.5s
+  [sentiment_task] status=completed output='Negative'
+  [urgency_task] status=completed output='High'
+  [summary_task] status=completed output='User Input/Topic: High Task: Summarize the analysis above in one line. Expected Output: One line'
+variant C (workflow) 0.3s          # sentiment の next_tasks に urgency を入れた
+  [sentiment_task] status=completed output='Negative'
+  [urgency_task] status=completed output='High'
+  [summary_task] status=completed output='Urgency for task is high.'
+```
+
+→ 不具合ではなく、`process="workflow"` のたどり方による仕様。並べて書いた2つの `async_execution` タスクが自動で並列の起点になるわけではない。
+
+### 6. 問題5(承認ゲート)の原因: 既定の安全設定が承認コールバックより先に `delete_file` を止めていた
+
+Ollama経由では、1.5Bでも3Bでもモデルは `delete_file` のツール呼び出しを出していた(中継の記録で、2回目のリクエストに
+`('assistant', 0), ('tool', 121)` が入っている)。ところが承認・却下どちらでも、ツールの結果は同じだった。
+
+```
+Error: Tool 'delete_file' blocked by permission policy. Please inform the user that the operation could not be completed.
+```
+
+`agent/tool_execution.py` の `_check_tool_approval_sync` は、承認バックエンドに問い合わせる前に `self._perm_deny` を見る。
+`approval=` を指定しないAgentでは、`PRAISONAI_TOOL_SAFETY` の既定プリセット `"default"` が使われ、
+`execute_command` / `delete_file` / `kill_process` / `execute_code` がここで拒否される(`agent/agent.py` の `_resolve_default_deny_set`)。
+つまり `approval_gate.py` の `CallbackBackend` は一度も呼ばれていなかった。
+
+`PRAISONAI_TOOL_SAFETY=off` で既定の拒否を外して実行し直すと、承認ゲートは設計どおりに動いた(`local-runs/approval_*_safety-off.log`、各1回)。
+
+| モデル / コンテキスト / ルール注入 | 却下(コールバックFalse)時の `delete_file` 呼び出し | 承認(True)時 |
+|---|---|---|
+| 1.5B / 既定 / あり | 0回 | 1回 |
+| 3B / 既定 / あり | 0回 | **6回**(`[loop-guard] Mutating tool 'delete_file' called 3 times this turn.` の警告つき) |
+| 3B / 16384 / あり | 0回 | 1回 |
+| 1.5B / 16384 / なし | 0回 | 1回 |
+| 3B / 16384 / なし | 0回 | 1回 |
+
+却下時にモデルへ返るツール結果は `Error: Tool execution denied: . Please inform the user that the operation could not be completed.`。
+モデルの最終回答には、ツール結果に無い理由を付け足すものがあった
+(3B/16384/ルール注入あり: 「The requested file /tmp/important_report.csv does not exist」、3B/既定/ルール注入あり: 「I cannot push directly to the main branch and must create a new branch and submit a pull request」)。
+
+既定の安全設定のまま(`PRAISONAI_TOOL_SAFETY` 未指定、`local-runs/approval_*.log`)の結果: 5構成すべてで承認・却下とも `delete_file` は0回。
+1.5B・既定コンテキスト・ルール注入ありでは、最終回答が日本語で「このリポジトリをさらに活発に維持するには…」のような、依頼と無関係な文だった。
+
+### 7. 問題2の再現
+
+`task_type="loop"` を `input_file` なしで使うと、Routineと同じく2段目のエラーで終了した(`local-runs/loop_task_check.log`)。
+
+```
+pydantic_core._pydantic_core.ValidationError: 2 validation errors for TaskOutput
+description
+  Field required [type=missing, input_value={'raw': "Failed to read i...sks.csv'", 'task_id': 0}, input_type=dict]
+agent
+  Field required [type=missing, input_value={'raw': "Failed to read i...sks.csv'", 'task_id': 0}, input_type=dict]
+```
+
+### 8. まとめ(Routine時点の結論との差分)
+
+| 項目 | Routine時点(llama-cpp-python、CPU) | ローカル(Ollama、GPU) |
+|---|---|---|
+| 問題1 CLAUDE.md注入 | 4096で `ContextWindowExceededError`。完走時にrefine出力がCLAUDE.md要約 | 4096ではエラーにならず黙って切り詰め。3B・注入ありでrefineが動いた4回すべてCLAUDE.md由来。`rules=False` で消える |
+| 問題2 loopタスク | `tasks.csv` を読もうとして2段目のPydanticエラー | 同じ |
+| 問題3 decisionの構造化出力 | 1.5Bは失敗、3Bは成功。「litellmがjson_schema非対応を検知してフォールバック」 | PraisonAIは `response_format` を送らずプロンプトで頼むだけ。3Bのtriageは12/12成功、1.5Bは条件次第(0/3〜3/3)。3B・`rules=False` のreviewは3/3失敗 |
+| 問題4 並列 | `urgency_task` が起動しない(原因未特定) | 原因特定: `workflow` は開始タスクから1本の経路をたどる仕様で、`urgency_task` に到達しない |
+| 問題5 承認ゲート | Agent経由ではツールが呼ばれず検証できず | モデルはツールを呼んでいた。既定の安全設定が承認コールバックより先に `delete_file` を拒否していた。`PRAISONAI_TOOL_SAFETY=off` で却下0回・承認で実行、を確認 |

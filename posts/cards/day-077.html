@@ -195,13 +195,13 @@
   </div>
 
   <div class="heading">
-    <h1>PraisonAIのルーティング、1.5Bは失敗・3Bは成功</h1>
-    <p><span class="src">PraisonAI</span>(MIT)をクラウドAPIキー無し、ローカルGGUFモデルだけで検証。同じプロンプト・同じワークフローのまま、Qwen2.5のモデルサイズだけを変えてdecisionタスク(ルーティング)の構造化出力を比較した。</p>
+    <h1>PraisonAI、ルーティングはモデル次第・承認ゲートは既定設定次第</h1>
+    <p><span class="src">PraisonAI</span>(MIT)をクラウドAPIキー無し、ローカルモデル(Qwen2.5、llama.cpp / Ollama)だけで検証。同じプロンプト・同じワークフローのまま、モデルサイズを変えてdecisionタスク(ルーティング)と人間承認ゲートを確かめた。</p>
   </div>
 
   <div class="stat-row">
     <div class="stat-number">1.5B → 3B</div>
-    <div class="stat-caption">decisionタスクが<strong>3回連続失敗 → 2回目で成功</strong>に変わった、モデルサイズの境界</div>
+    <div class="stat-caption">Ollamaで3条件×3回: ルーティング成功は<strong>1.5Bが3/9回、3Bが9/9回</strong></div>
   </div>
 
   <section class="block compare">
@@ -214,7 +214,7 @@
 "title":"DecisionModel","type":"object"}
 
 → JSONスキーマの定義をオウム返し
-  (3回とも失敗、後続タスクは not started)</pre>
+  (CPU環境で3回とも失敗、Ollamaでも3/9回)</pre>
       </div>
       <div class="compare-panel good">
         <div class="compare-title">✓ Qwen2.5-3B-Instruct</div>
@@ -222,7 +222,7 @@
 "decision":"technical"}
 
 → スキーマ通りのJSONで成功
-  (billing/technicalへの振り分けが機能)</pre>
+  (Ollamaで9/9回、振り分けが機能)</pre>
       </div>
     </div>
   </section>
@@ -231,20 +231,20 @@
     <div class="block-label">人間承認ゲートの検証(delete_fileツール)</div>
     <div class="terminal">
       <div class="term-row">
-        <span class="term-tag">REJECT</span>
-        <span class="toks">承認コールバック→False。エージェントは説明文のみ返す。</span>
+        <span class="term-tag">既定</span>
+        <span class="toks">承認・却下とも delete_file 0回(blocked by policy)</span>
       </div>
       <div class="term-row">
-        <span class="term-tag">APPROVE</span>
-        <span class="toks">承認コールバック→True。それでも同じ結果。</span>
+        <span class="term-tag">OFF</span>
+        <span class="toks">TOOL_SAFETY=off: 却下→0回 / 承認→実行(5構成)</span>
       </div>
-      <div class="term-foot">どちらの場合も <b>DELETED_FILES = []</b>(実際のPython関数は一度も呼ばれず)。承認/却下の違いを確認できなかった。</div>
+      <div class="term-foot"><b>PRAISONAI_TOOL_SAFETY</b> の既定プリセットが、承認コールバックより先に delete_file を拒否していた。</div>
     </div>
   </section>
 
   <div class="caveat">
     <span class="mark">⚠</span>
-    <p>承認ゲートの「拒否したら実行が止まるか」は、Agent経由ではtool_callsそのものが発火せず検証できなかった。生APIへの直接リクエストではtool_callsが返ることは別途確認済み(詳細はexperiments/day-077/results.md)。</p>
+    <p>既定の拒否を外した場合、3B・コンテキスト長4096の回は1回の承認で同じファイルを6回削除した。却下後に3Bが「ファイルが存在しない」など根拠の無い理由を付け足す例もあった(詳細はexperiments/day-077/results.md)。</p>
   </div>
 
   <footer>

@@ -37,22 +37,27 @@ experiments/day-077/.venv-praisonai/bin/python experiments/day-077/approval_gate
 モデルファイル(`experiments/day-077/models/`)と venv(`.venv-praisonai/`)は `.gitignore` で
 リポジトリに含めていない。上記コマンドで誰でも再取得できる。
 
-## Ollamaでのローカル検証をお願いしたい点(人間向け)
+## Ollamaでのローカル検証(2026-12-14 実施済み)
 
-本Routine実行環境では `ollama.com` へのネットワークアクセスがブロックされており、今回の検証は
-Ollamaの代わりに `llama-cpp-python` のOpenAI互換サーバーで代用した(詳細は `results.md` の
-「ローカル推論バックエンドについて」節)。手元PCで以下を試し、結果が同じかどうか教えてほしい:
+手元PC(RTX 5060 Ti 16GB、Ollama 0.35.1)で同じスクリプトを実行した。結果は `results.md` 末尾の「ローカル検証」節、
+各実行ログは `local-runs/` にある。スクリプトは環境変数で接続先・モデル・ルール注入を切り替えられる
+(未指定時の挙動は元のまま)。
 
 ```bash
-ollama pull qwen2.5:3b
-# workflow.py / approval_gate.py の LOCAL_BASE_URL を http://127.0.0.1:11434/v1 に変更して再実行
+ollama pull qwen2.5:1.5b-instruct && ollama pull qwen2.5:3b-instruct
+# コンテキスト長16384のモデルを作る場合(Modelfile: FROM qwen2.5:3b-instruct / PARAMETER num_ctx 16384)
+ollama create qwen2.5-3b-16k -f Modelfile
+
+# リポジトリ直下で実行(CLAUDE.mdの自動注入はカレントディレクトリに依存する)
+LOCAL_BASE_URL=http://127.0.0.1:11434/v1 LOCAL_MODEL=openai/qwen2.5:3b-instruct \
+  experiments/day-077/.venv-praisonai/bin/python experiments/day-077/workflow.py
+# CLAUDE.md等の自動注入を切る
+PRAISON_RULES=0 LOCAL_BASE_URL=... LOCAL_MODEL=... experiments/day-077/.venv-praisonai/bin/python experiments/day-077/workflow.py
+# 承認ゲート。既定の安全設定(PRAISONAI_TOOL_SAFETY=default)は承認より先にdelete_fileを拒否するので外して試す
+PRAISONAI_TOOL_SAFETY=off LOCAL_BASE_URL=... LOCAL_MODEL=... experiments/day-077/.venv-praisonai/bin/python experiments/day-077/approval_gate.py
+# process="workflow" で async_execution タスクが起動しない理由の確認
+LOCAL_BASE_URL=... LOCAL_MODEL=... experiments/day-077/.venv-praisonai/bin/python experiments/day-077/parallel_check.py
 ```
-
-特に次の2点はOllama実機だとネイティブに `response_format: json_schema` をサポートしている分、
-結果が変わる可能性がある:
-
-- `results.md` の「見つかった問題3」(decisionタスクの構造化出力が1.5Bモデルで壊れる現象)。
-- `results.md` の「見つかった問題5」(承認ゲート検証で関数呼び出しが発火しなかった現象)。
 
 ## ライセンス
 

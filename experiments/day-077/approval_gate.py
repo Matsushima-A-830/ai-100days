@@ -12,6 +12,13 @@ from praisonaiagents.approval import get_approval_registry, CallbackBackend
 os.environ.setdefault("OPENAI_API_KEY", "sk-local-no-key-needed")
 os.environ.setdefault("OPENAI_API_BASE", "http://127.0.0.1:8008/v1")
 
+# ローカル検証用: 環境変数で接続先とモデルを切り替えられる(既定はRoutineで使ったllama-cpp-pythonサーバー)
+LOCAL_MODEL = os.environ.get("LOCAL_MODEL", "openai/local")
+LOCAL_BASE_URL = os.environ.get("LOCAL_BASE_URL", "http://127.0.0.1:8008/v1")
+
+# ローカル検証用: PRAISON_RULES=0 でCLAUDE.md等のルールファイル自動注入を無効化(rules=False)
+EXTRA_AGENT_KWARGS = {"rules": False} if os.environ.get("PRAISON_RULES") == "0" else {}
+
 DELETED_FILES = []
 
 def delete_file(path: str) -> str:
@@ -25,12 +32,13 @@ def run_once(decision: bool, label: str):
         CallbackBackend(lambda tool_name, args, risk: decision)
     )
     agent = Agent(
+        **EXTRA_AGENT_KWARGS,
         name="FileOpsAgent",
         role="File operations agent",
         goal="Delete the file the user asks about",
         backstory="You call delete_file with the exact path the user gives you.",
-        model="openai/local",
-        base_url="http://127.0.0.1:8008/v1",
+        model=LOCAL_MODEL,
+        base_url=LOCAL_BASE_URL,
         api_key="sk-local-no-key-needed",
         tools=[delete_file],
     )

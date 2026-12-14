@@ -26,7 +26,7 @@
       "nodes": [
         {"id": "ticket", "label": "Support ticket", "sub": "sample complaint text", "pos": [0, 0], "span": 2},
         {"id": "parallel", "label": "Parallel analysis", "sub": "sentiment + urgency agents", "pos": [0, 1], "span": 2},
-        {"id": "triage", "label": "Triage (decision)", "sub": "Qwen2.5 via llama.cpp server", "pos": [0, 2], "span": 2},
+        {"id": "triage", "label": "Triage (decision)", "sub": "Qwen2.5 via Ollama / llama.cpp", "pos": [0, 2], "span": 2},
         {"id": "billing", "label": "Billing agent", "sub": "drafts a reply", "pos": [0, 3]},
         {"id": "technical", "label": "Technical agent", "sub": "drafts a reply", "pos": [1, 3]},
         {"id": "review", "label": "Review loop", "sub": "pass or revise, max 10 cycles", "pos": [0, 4], "span": 2}
@@ -50,13 +50,13 @@
       "type": "finding",
       "heading": "What we found",
       "stat": "1.5B -> 3B",
-      "caption": "Same prompt, same workflow. The routing step failed three times on a 1.5B model, then succeeded on a 3B model.",
+      "caption": "Same prompt, same workflow. On Ollama, routing succeeded 3 of 9 runs on a 1.5B model and 9 of 9 on a 3B model.",
       "lines": [
         "1.5B: {\"properties\":{\"response\"...}}",
-        "        -> echoed the schema, failed",
-        "3B:   {\"response\":\"technical\"}"
+        "        -> echoed the schema, 3/9",
+        "3B:   {\"response\":\"technical\"}  9/9"
       ],
-      "narration": "The 1.5 billion parameter model failed three times, echoing back the JSON schema itself instead of a real answer. The 3 billion parameter model got it right. We also found the agent never actually called a delete-file tool it claimed to run, so the approval gate couldn't be verified."
+      "narration": "The 1.5 billion parameter model often echoed back the JSON schema itself, succeeding in only three of nine runs. The 3 billion model routed correctly nine times out of nine. The approval gate looked broken too, but the model did call the delete tool. PraisonAI's default safety preset blocked it before our approval callback ever ran."
     },
     {
       "type": "outro",

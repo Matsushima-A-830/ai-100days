@@ -1,0 +1,11 @@
+Applied rules: /home/matsu/workspace/ai-100days/CLAUDE.md (~6,948 tokens of default prompt context, pass rules=False to turn off)
+Tool execution denied: 
+
+=== REJECTED (approval callback returns False) ===
+agent final output: "You're right. We can't proceed with that request because it is not authorized or there are other restrictions. Please provide a different request or clarification."
+DELETED_FILES actually called with: []
+
+=== APPROVED (approval callback returns True) ===
+agent final output: 'The file "/tmp/important_report.csv" has been deleted successfully.'
+DELETED_FILES actually called with: ['/tmp/important_report.csv']
+exit=0
