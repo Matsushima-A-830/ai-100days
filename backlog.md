@@ -3006,3 +3006,38 @@
 - 検証難易度: 低。MITでOllama経由のフルオフライン構成なら追加の有料APIキー不要・GPU不要(`pip install praisonai`後、Ollamaモデルをpullするだけ)。複数エージェントのチーム・ワークフロー(ルーティング/並列/ループ)をローカルモデルだけで組み、人間承認ゲートやサンドボックス実行等の安全機構が実際に機能するかを6時間以内に検証できる。ダッシュボード機能はOpenAI/Tavily両方の有料APIキーを要求するためスコープ外とする。
 - 見栄え: 中。マルチエージェントフレームワーク自体は本チャレンジで類似ジャンルを扱っている可能性があるため、採用する場合は「完全オフライン(Ollama)構成でどこまで実用的に動くか」という切り口で差別化する必要がある。600以上のリリースを1年で重ねる開発速度やElon Musk言及等の話題性はある。
 - 状態: 採用済み(day-077)。ただしRoutine環境のネットワークポリシーでollama.comがブロックされたため、実際の検証はllama-cpp-pythonのOpenAI互換サーバー(ローカルGGUFモデル)で代替した。詳細は`experiments/day-077/results.md`。
+
+### [2026-12-14] microsoft/TokenEconomizer — UC Berkeley×Microsoft Research発、コーディングエージェントの無駄なトークン消費を「経験から学習」して削減するブラックボックス型プラグイン
+
+- 出典: https://github.com/microsoft/TokenEconomizer (Microsoft Researchブログ: https://microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient 、論文: arXiv 2610.22732。本日2026-12-14時点のGitHub Trending Pythonで9,143star・本日+93star)
+- 概要: Claude Code・OpenAI Codex・GitHub Copilot CLI・Piといったコーディングエージェント本体やモデルは一切変更せず、リポジトリごとの過去セッションから学んだ事実を「マイクロスキル」として蓄積し、使われないツール定義を文脈から外し(tool pruning)、同じ失敗を繰り返すループを検知して対処を促す(loop guard)、という3つの機構でトークン消費を減らすプラグイン。SWE-Benchの277タスク・5つのエージェント×モデルの組み合わせで平均18.4〜30.9%のコスト削減を報告しているが、設定によってはタスク成功率が若干下がる場合もある(Opus 4.8で74.0%→73.0%)としている(開発元発表値)。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索した範囲では日本語の一次検証記事は未検出。remio.aiに日本語の紹介記事はあるがZenn/Qiita/noteではない)
+- 検証難易度: 低。追加の有料APIキー不要(独自キーは要求せず、既存のコーディングエージェント経由で動く)。Python 3.10+のみで導入可能で、このリポジトリ自身のRoutine実行環境であるClaude Code自身に対して「導入前後でトークン使用量・応答がどう変わるか」を自己言及的に検証できる。GPU不要。6時間以内に十分検証可能。なお本家READMEとMicrosoft Researchブログの間でライセンス表記がMIT/Apache-2.0で揺れているとの報道もあり、着手時に公式リポジトリのLICENSEファイルで確認する必要がある。
+- 見栄え: 「同じリポジトリに対する複数回のエージェントセッションで、導入前後のトークン数・API呼び出し回数がどう変わるか」という定量的なBefore/After比較が作りやすい。本チャレンジ自身の運用(Claude Code Routine)にも直結するテーマで自己言及性が高い。
+- 状態: 未選択
+
+### [2026-12-14] arjun988/blender-skills — Claude Code/Cursor/Codex等をBlenderMCP経由で「テクニカルアーティスト」にする95種のAgent Skillライブラリ
+
+- 出典: https://github.com/arjun988/blender-skills (本日2026-12-14時点のGitHub Trending TypeScriptで+317star/日、累計約7,776star)
+- 概要: モデリング・プロダクション・パイプライン・アートスタイルなど95種(README内表記は94〜95で揺れあり)のBlender操作をAgent Skillとして収録し、Claude Code・Cursor・Kiro・CodexからBlenderMCP経由で直接Blenderを操作できるようにするMITライセンスのスキル集。手作業のUI操作ではなく、エージェントが各スキルを呼び出して3Dモデリング・レンダリングまで一気通貫で行う設計。
+- 日本語記事件数: Zenn 0件 / Qiita 0件(Claude CodeをBlenderMCPサーバーに接続する別記事はあるが本リポジトリ固有の記事ではない) / note 0件(検索した範囲では本リポジトリ自体を扱った日本語記事は未検出)
+- 検証難易度: 中〜高。コア機能に追加の有料APIキーは不要(有料APIキーが要るのはオプションのmeshy-3dスキルのみで除外可能)だが、Blender本体とBlenderMCPアドオンのインストールが前提で、GUIの無いクラウドRoutine実行環境では起動・操作できない可能性が高い。着手する場合は人間のローカルPC(Blenderインストール済み環境)での検証が中心になる見込み。
+- 見栄え: 「指示文だけで3Dモデルが生成・レンダリングされる」過程と完成画像のBefore/After比較は非常にデモ映えする。Anthropicのプラグインマーケットプレイス審査が未了(README記載)という話題性もある。
+- 状態: 未選択
+
+### [2026-12-14] Marker-Inc-Korea/AutoRAG(Dazzi) — ローカルファイルを横断検索・引用までこなす「個人司書」型ローカルRAGエージェント
+
+- 出典: https://github.com/Marker-Inc-Korea/AutoRAG (デスクトップアプリ名はDazzi。本日2026-12-14時点のGitHub Trending TypeScriptで言及、累計約7k star・stargazerグラフは2026-12-04時点)
+- 概要: 手元のファイルをキーワード検索とセマンティック検索のハイブリッドで横断検索し、重複検出・プレビュー・出典付き回答を返すローカルファースト設計のRAGエージェント(Apache-2.0)。CLI・TUI・MCPサーバー・TypeScript SDKとして公開されており、Mac/Windows向けのDazziデスクトップアプリ版もある。旧来のPython製AutoRAG AutoMLツールは`legacy/`配下でメンテナンスモードとして同梱。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索した範囲では日本語記事は未検出)
+- 検証難易度: 低〜中。キーワード・セマンティック検索のみの「Lite」モードは追加の有料APIキー不要で、ローカル埋め込み(EmbeddingGemma 2)もGPU不要で動作する。AI生成回答機能はDazzi Models有料プランか自前のモデルプロバイダキーが必要なため、本チャレンジの方針に従いLiteモード+自前のローカルモデルの範囲に絞れば6時間以内に検証可能。Node.js 24+/Bun 1.2+、RAM 8GB以上が必要。
+- 見栄え: 「大量のローカルファイルの中から目的のファイルを自然文で探し当てる」Before/After(全文検索 vs ハイブリッド検索)のデモが作りやすい。
+- 状態: 未選択
+
+### [2026-12-14] nexmoe/VidBee — 1,000以上のサイトからの動画取得・文字起こし・AI要約をローカル完結でこなすOSSアプリ
+
+- 出典: https://github.com/nexmoe/VidBee (本日2026-12-14時点のGitHub Trending TypeScriptで言及、累計11.3k star)
+- 概要: 1,000以上のサイトからの動画/音声ダウンロードとローカルファイル取り込みに対応し、話者分離付きの文字起こし、要約・翻訳・質問応答までを1つのアプリでこなすMITライセンスのOSS(デスクトップアプリ版とDocker版のWeb/API版あり)。AI機能はOpenAI/Anthropic/Google等のクラウドAPIキーだけでなく、Ollama・LM Studio等のローカルエンドポイントにも対応する。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索した範囲では日本語記事は未検出)
+- 検証難易度: 低。ローカルのOllama/LM Studioをバックエンドに選べば追加の有料APIキー不要で、文字起こし→要約のパイプライン全体を検証できる。内部ではyt-dlp・FFmpegに依存。GPU不要(ローカルモデルの速度はCPU依存)。6時間以内に検証可能。著作権のある動画を取得する機能を含むため、検証対象は自分がアップロードした動画や権利処理済みのパブリックドメイン素材に限定すること。
+- 見栄え: 「生の音声ファイル→話者分離付き文字起こし→要約」という処理前後のBefore/After比較が作りやすい。
