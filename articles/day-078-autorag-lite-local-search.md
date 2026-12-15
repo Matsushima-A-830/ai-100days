@@ -1,5 +1,5 @@
 ---
-title: "AutoRAG Agent(Dazzi)のLiteモードを試した——検索は日本語の言い換えまで当たったが、公式の3行はUbuntu 24.04で止まった"
+title: "AutoRAG AgentのLiteモードを試した——日本語の言い換え検索は当たったが、公式手順はUbuntu 24.04で止まった"
 emoji: "🗂️"
 type: "tech"
 topics: ["ai", "rag", "typescript", "rust", "oss"]
