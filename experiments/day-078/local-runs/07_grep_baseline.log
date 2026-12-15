@@ -1,0 +1,10 @@
+$ grep -ril "work from home" samples
+(exit=1)
+$ grep -ril "money back" samples
+(exit=1)
+$ grep -ril "cancelled trip" samples
+(exit=1)
+$ grep -ril "errors spike" samples
+(exit=1)
+$ grep -ril "在宅勤務" samples
+(exit=1)

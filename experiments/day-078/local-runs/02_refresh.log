@@ -1,0 +1,5 @@
+{
+  "ok": false,
+  "error": "MinSync is required but installing the `minsync` binary failed: Writing to MinSync stage failed: write EPIPE. Install it manually with `cargo install minsync`."
+}
+exit=1

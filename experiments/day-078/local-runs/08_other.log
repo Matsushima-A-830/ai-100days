@@ -1,0 +1,40 @@
+$ autorag lite status --json
+{
+  "state": "success",
+  "inFlight": false,
+  "lastStartedAt": "2026-12-15T11:01:32.456Z",
+  "lastFinishedAt": "2026-12-15T11:08:54.802Z",
+  "stale": false,
+  "diagnostics": [
+    {
+      "code": "embedding-unavailable",
+      "severity": "warning",
+      "message": "No embedding backend is running, so semantic search is unavailable (keyword search still works). Start `inl serve --idle-timeout 0` (docs/indexing/embedding-backends.md), press Ctrl+Shift+E in the TUI, or set minSync.embedder to a remote endpoint.",
+      "source": "embedding"
+    }
+  ],
+  "components": {
+    "minsync": "ready",
+    "lightfind": "configured"
+  }
+}
+$ autorag lite find "remote work" --json
+{"type":"groups","groups":[{"key":"files"},{"key":"content"}]}
+{"type":"group","key":"files","status":"ready","hits":[],"error":null,"elapsedMs":73}
+{"type":"group","key":"content","status":"ready","hits":[{"id":"/home/matsu/day078-work/samples/hr/remote-work-policy.md","kind":"content","title":"remote-work-policy.md","author":null,"snippet":"files/samples/hr/remote-work-policy.md.md # Remote Work Policy (2026 revision) Employees may work remotely up to 3 days per week with manager approval. Full-tim…","content":"files/samples/hr/remote-work-policy.md.md # Remote Work Policy (2026 revision) Employees may work remotely up to 3 days per week with manager approval. Full-time remote work requires a written exception request submitted to HR at least 2 weeks in advance. Equipment stipend is 500 USD per year for home office setup. This policy does not apply to on-site support staff.","path":"/home/matsu/day078-work/samples/hr/remote-work-policy.md","line":1,"timestamp":null,"url":null,"score":1},{"id":"/home/matsu/day078-work/samples/hr/expense-reimbursement.md","kind":"content","title":"expense-reimbursement.md","author":null,"snippet":"files/samples/hr/expense-reimbursement.md.md # Expense Reimbursement Guide To request reimbursement for a refund of a cancelled business trip, submit the receip…","content":"files/samples/hr/expense-reimbursement.md.md # Expense Reimbursement Guide To request reimbursement for a refund of a cancelled business trip, submit the receipt and the refund approval policy form within 30 days. Refund approval requires sign-off from your direct manager and finance. Amounts over 1000 USD require VP approval. Reimbursement is processed within 10 business days after approval.","path":"/home/matsu/day078-work/samples/hr/expense-reimbursement.md","line":1,"timestamp":null,"url":null,"score":0.5584033705646115},{"id":"/home/matsu/day078-work/samples/eng/deploy-runbook.md","kind":"content","title":"deploy-runbook.md","author":null,"snippet":"files/samples/eng/deploy-runbook.md.md # Deploy Runbook Run `make release` from the main branch. Canary rollout is 10% of traffic for 30 minutes before full rol…","content":"files/samples/eng/deploy-runbook.md.md # Deploy Runbook Run `make release` from the main branch. Canary rollout is 10% of traffic for 30 minutes before full rollout. Roll back immediately if error rate exceeds 2%. This runbook has nothing to do with refunds or HR policy.","path":"/home/matsu/day078-work/samples/eng/deploy-runbook.md","line":1,"timestamp":null,"url":null,"score":0.41885387074213337},{"id":"/home/matsu/day078-work/samples/eng/architecture-overview.txt","kind":"content","title":"architecture-overview.txt","author":null,"snippet":"files/samples/eng/architecture-overview.txt.md System architecture overview: the API gateway routes requests to the search service, which queries both a keyword…","content":"files/samples/eng/architecture-overview.txt.md System architecture overview: the API gateway routes requests to the search service, which queries both a keyword index and a vector index, merges results, and returns them to the client. No LLM call happens on this path unless the client explicitly asks for a generated answer.","path":"/home/matsu/day078-work/samples/eng/architecture-overview.txt","line":1,"timestamp":null,"url":null,"score":0.13955062514453268},{"id":"/home/matsu/day078-work/samples/finance/q3-budget-notes.md","kind":"content","title":"q3-budget-notes.md","author":null,"snippet":"files/samples/finance/q3-budget-notes.md.md # Q3 Budget Notes Marketing spend increased 12% quarter over quarter due to the autumn campaign. Engineering headcou…","content":"files/samples/finance/q3-budget-notes.md.md # Q3 Budget Notes Marketing spend increased 12% quarter over quarter due to the autumn campaign. Engineering headcount budget was flat. Office supplies refund requests from the Seoul office were delayed because the refund approval policy was updated mid-quarter without notice to the finance team.","path":"/home/matsu/day078-work/samples/finance/q3-budget-notes.md","line":1,"timestamp":null,"url":null,"score":0}],"error":null,"elapsedMs":3401}
+{"type":"done","elapsedMs":3402}
+$ autorag lite duplicates --json
+{
+  "ok": false,
+  "error": "Unable to run dupey: spawn dupey ENOENT"
+}
+$ time autorag refresh --json (2回目)
+{
+  "ok": true,
+  "counts": {
+    "scanned": 5,
+    "written": 0,
+    "deleted": 0,
+    "skipped": 0
+  },
+elapsed 3s

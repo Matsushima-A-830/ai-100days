@@ -1,0 +1,79 @@
+1
+00:00:00,000 --> 00:00:04,977
+Day 78: AutoRAG Agent, a local-first personal librarian that
+
+2
+00:00:04,977 --> 00:00:09,207
+searches your files, run in its key-free Lite mode.
+
+3
+00:00:09,657 --> 00:00:13,785
+AutoRAG Agent searches your files with both keyword and
+
+4
+00:00:13,785 --> 00:00:18,213
+semantic retrieval, no cloud API key required in Lite mode.
+
+5
+00:00:18,663 --> 00:00:20,976
+The CLI writes a local config file,
+
+6
+00:00:20,976 --> 00:00:24,875
+then needs a separate MinSync binary before it can index or
+
+7
+00:00:24,875 --> 00:00:26,396
+search anything at all.
+
+8
+00:00:26,846 --> 00:00:30,319
+MinSync, a different open-source Rust project,
+
+9
+00:00:30,319 --> 00:00:32,811
+builds a sparse keyword index and
+
+10
+00:00:32,811 --> 00:00:37,039
+a dense semantic index on your machine, no GPU required.
+
+11
+00:00:37,489 --> 00:00:40,557
+Lite mode merges both indexes into one ranked,
+
+12
+00:00:40,557 --> 00:00:44,560
+citeable result list, without ever calling a language model.
+
+13
+00:00:45,010 --> 00:00:48,553
+Every paraphrased query found the right file first,
+
+14
+00:00:48,553 --> 00:00:51,958
+even a Japanese question about an English policy,
+
+15
+00:00:51,958 --> 00:00:53,695
+while grep found nothing.
+
+16
+00:00:53,695 --> 00:00:55,432
+Getting there was harder:
+
+17
+00:00:55,432 --> 00:00:59,393
+on Ubuntu 24.04 the prebuilt MinSync binary needs a newer
+
+18
+00:00:59,393 --> 00:01:03,353
+glibc, so we built it from source in about eight minutes.
+
+19
+00:01:03,803 --> 00:01:06,802
+Full write-up in Japanese on Zenn.
+
+20
+00:01:06,802 --> 00:01:10,154
+Source on GitHub, Apache-2.0 licensed.

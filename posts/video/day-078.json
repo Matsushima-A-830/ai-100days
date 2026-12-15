@@ -1,0 +1,65 @@
+{
+  "day": 78,
+  "project": "AutoRAG Agent",
+  "slug": "autorag-lite",
+  "tagline": "A local-first RAG agent that searches your own files with hybrid retrieval",
+  "source_url": "github.com/Marker-Inc-Korea/AutoRAG",
+  "license": "Apache-2.0",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 78: AutoRAG Agent, a local-first personal librarian that searches your files, run in its key-free Lite mode."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "Hybrid keyword plus semantic search over local files",
+        "CLI, TUI, MCP server and TypeScript SDK",
+        "Lite mode needs no cloud API key"
+      ],
+      "narration": "AutoRAG Agent searches your files with both keyword and semantic retrieval, no cloud API key required in Lite mode."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {"id": "cli", "label": "AutoRAG CLI", "sub": "@autorag/librarian (TS)", "pos": [0, 0], "span": 2},
+        {"id": "config", "label": "Config", "sub": "~/.autorag/config.json", "pos": [0, 1]},
+        {"id": "minsync", "label": "MinSync", "sub": "Rust binary, required", "pos": [1, 1]},
+        {"id": "keyword", "label": "Keyword index", "sub": "SPLADE sparse", "pos": [0, 2]},
+        {"id": "semantic", "label": "Semantic index", "sub": "EmbeddingGemma 2", "pos": [1, 2]},
+        {"id": "merge", "label": "Merged results", "sub": "ranked + cited", "pos": [0, 3], "span": 2}
+      ],
+      "edges": [
+        {"from": "cli", "to": "config", "label": "writes"},
+        {"from": "cli", "to": "minsync", "label": "invokes"},
+        {"from": "minsync", "to": "keyword", "label": "builds"},
+        {"from": "minsync", "to": "semantic", "label": "builds"},
+        {"from": "keyword", "to": "merge", "label": "hits"},
+        {"from": "semantic", "to": "merge", "label": "hits"}
+      ],
+      "steps": [
+        {"focus": ["cli", "config"], "narration": "The CLI writes a local config file, then needs a separate MinSync binary before it can index or search anything at all."},
+        {"focus": ["minsync", "keyword", "semantic"], "narration": "MinSync, a different open-source Rust project, builds a sparse keyword index and a dense semantic index on your machine, no GPU required."},
+        {"focus": ["keyword", "semantic", "merge"], "narration": "Lite mode merges both indexes into one ranked, citeable result list, without ever calling a language model."}
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "6 / 6",
+      "caption": "Six paraphrased or Japanese queries. The intended file ranked first every time, while grep found none.",
+      "lines": [
+        "query: \"work from home rules\"",
+        "  autorag -> remote-work-policy.md (#1)",
+        "  grep -ril \"work from home\" -> 0 files"
+      ],
+      "narration": "Every paraphrased query found the right file first, even a Japanese question about an English policy, while grep found nothing. Getting there was harder: on Ubuntu 24.04 the prebuilt MinSync binary needs a newer glibc, so we built it from source in about eight minutes."
+    },
+    {
+      "type": "outro",
+      "narration": "Full write-up in Japanese on Zenn. Source on GitHub, Apache-2.0 licensed."
+    }
+  ]
+}

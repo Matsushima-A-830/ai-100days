@@ -1,0 +1,117 @@
+{
+  "ok": true,
+  "query": "refund approval policy",
+  "stale": false,
+  "results": [
+    {
+      "number": 1,
+      "source": "/home/matsu/day078-work/samples/hr/expense-reimbursement.md",
+      "method": "minsync-hybrid",
+      "score": 1,
+      "metadata": {
+        "method": "minsync-hybrid",
+        "virtualPath": "/samples/hr/expense-reimbursement.md",
+        "minsyncChunkId": "minsync:/samples/hr/expense-reimbursement.md:fed9a74b1a45cc7c5d4a4449fc9fbde838465809ee313ccc93e546127a726d8b",
+        "minsyncPath": "files/samples/hr/expense-reimbursement.md.md",
+        "sourceMtimeMs": 1797331909820,
+        "lineNumber": 1,
+        "lineEnd": 7,
+        "section": "Expense Reimbursement Guide",
+        "retrievalMethods": [
+          "hybrid"
+        ],
+        "sourceChunkCount": 1
+      },
+      "content": "files/samples/hr/expense-reimbursement.md.md\n# Expense Reimbursement Guide\n\nTo request reimbursement for a refund of a cancelled business trip, submit\nthe receipt and the refund approval policy form within 30 days. Refund\napproval requires sign-off from your direct manager and finance. Amounts\nover 1000 USD require VP approval. Reimbursement is processed within 10\nbusiness days after approval."
+    },
+    {
+      "number": 2,
+      "source": "/home/matsu/day078-work/samples/finance/q3-budget-notes.md",
+      "method": "minsync-hybrid",
+      "score": 0.4880918572222282,
+      "metadata": {
+        "method": "minsync-hybrid",
+        "virtualPath": "/samples/finance/q3-budget-notes.md",
+        "minsyncChunkId": "minsync:/samples/finance/q3-budget-notes.md:08220ddc60ae3152cb9eded41816d2acc9289bf86ad4ae6023bda4240f334ffc",
+        "minsyncPath": "files/samples/finance/q3-budget-notes.md.md",
+        "sourceMtimeMs": 1797331909820,
+        "lineNumber": 1,
+        "lineEnd": 6,
+        "section": "Q3 Budget Notes",
+        "retrievalMethods": [
+          "hybrid"
+        ],
+        "sourceChunkCount": 1
+      },
+      "content": "files/samples/finance/q3-budget-notes.md.md\n# Q3 Budget Notes\n\nMarketing spend increased 12% quarter over quarter due to the autumn\ncampaign. Engineering headcount budget was flat. Office supplies refund\nrequests from the Seoul office were delayed because the refund approval\npolicy was updated mid-quarter without notice to the finance team."
+    },
+    {
+      "number": 3,
+      "source": "/home/matsu/day078-work/samples/eng/deploy-runbook.md",
+      "method": "minsync-hybrid",
+      "score": 0.4880918572222282,
+      "metadata": {
+        "method": "minsync-hybrid",
+        "virtualPath": "/samples/eng/deploy-runbook.md",
+        "minsyncChunkId": "minsync:/samples/eng/deploy-runbook.md:588ea3462780de1aa5563da713a3f1b2ee6b957c8695dc7165d852cf6888c8db",
+        "minsyncPath": "files/samples/eng/deploy-runbook.md.md",
+        "sourceMtimeMs": 1797331909824,
+        "lineNumber": 1,
+        "lineEnd": 5,
+        "section": "Deploy Runbook",
+        "retrievalMethods": [
+          "hybrid"
+        ],
+        "sourceChunkCount": 1
+      },
+      "content": "files/samples/eng/deploy-runbook.md.md\n# Deploy Runbook\n\nRun `make release` from the main branch. Canary rollout is 10% of traffic\nfor 30 minutes before full rollout. Roll back immediately if error rate\nexceeds 2%. This runbook has nothing to do with refunds or HR policy."
+    },
+    {
+      "number": 4,
+      "source": "/home/matsu/day078-work/samples/hr/remote-work-policy.md",
+      "method": "minsync-hybrid",
+      "score": 0.4841288368217911,
+      "metadata": {
+        "method": "minsync-hybrid",
+        "virtualPath": "/samples/hr/remote-work-policy.md",
+        "minsyncChunkId": "minsync:/samples/hr/remote-work-policy.md:ea6d668a9f1a6b790ba354a7b46ee40f060b92460b0c1ab5853557c8cf9f8d98",
+        "minsyncPath": "files/samples/hr/remote-work-policy.md.md",
+        "sourceMtimeMs": 1797331909820,
+        "lineNumber": 1,
+        "lineEnd": 6,
+        "section": "Remote Work Policy (2026 revision)",
+        "retrievalMethods": [
+          "hybrid"
+        ],
+        "sourceChunkCount": 1
+      },
+      "content": "files/samples/hr/remote-work-policy.md.md\n# Remote Work Policy (2026 revision)\n\nEmployees may work remotely up to 3 days per week with manager approval.\nFull-time remote work requires a written exception request submitted to HR\nat least 2 weeks in advance. Equipment stipend is 500 USD per year for\nhome office setup. This policy does not apply to on-site support staff."
+    },
+    {
+      "number": 5,
+      "source": "/home/matsu/day078-work/samples/eng/architecture-overview.txt",
+      "method": "minsync-hybrid",
+      "score": 0,
+      "metadata": {
+        "method": "minsync-hybrid",
+        "virtualPath": "/samples/eng/architecture-overview.txt",
+        "minsyncChunkId": "minsync:/samples/eng/architecture-overview.txt:d9014420cefb1ece5a0cff3fffff724bb55e9a51e45d616f00ee4a5609bffd14",
+        "minsyncPath": "files/samples/eng/architecture-overview.txt.md",
+        "sourceMtimeMs": 1797331909824,
+        "lineNumber": 1,
+        "lineEnd": 4,
+        "retrievalMethods": [
+          "hybrid"
+        ],
+        "sourceChunkCount": 1
+      },
+      "content": "files/samples/eng/architecture-overview.txt.md\nSystem architecture overview: the API gateway routes requests to the\nsearch service, which queries both a keyword index and a vector index,\nmerges results, and returns them to the client. No LLM call happens on\nthis path unless the client explicitly asks for a generated answer."
+    }
+  ],
+  "unsearched": [],
+  "diagnostics": []
+}
+
+real	0m4.909s
+user	0m2.633s
+sys	0m3.909s

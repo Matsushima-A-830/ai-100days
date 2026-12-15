@@ -1,0 +1,30 @@
+### query: refund approval policy
+  1 1.0000 hr/expense-reimbursement.md ['hybrid']
+  2 0.0000 finance/q3-budget-notes.md ['hybrid']
+  3 0.0000 eng/deploy-runbook.md ['hybrid']
+  elapsed 4.8s
+### query: work from home rules
+  1 1.0000 hr/remote-work-policy.md ['hybrid']
+  2 0.4919 eng/deploy-runbook.md ['hybrid']
+  3 0.0000 hr/expense-reimbursement.md ['hybrid']
+  elapsed 4.7s
+### query: how do I get my money back for a cancelled trip
+  1 1.0000 hr/expense-reimbursement.md ['hybrid']
+  2 0.4919 eng/deploy-runbook.md ['hybrid']
+  3 0.0000 finance/q3-budget-notes.md ['hybrid']
+  elapsed 3.0s
+### query: what should I do if errors spike after a release
+  1 1.0000 eng/deploy-runbook.md ['hybrid']
+  2 0.0000 eng/architecture-overview.txt ['hybrid']
+  3 0.0000 hr/expense-reimbursement.md ['hybrid']
+  elapsed 4.6s
+### query: does the search path call an LLM
+  1 1.0000 eng/architecture-overview.txt ['hybrid']
+  2 0.6542 eng/deploy-runbook.md ['hybrid']
+  3 0.0000 finance/q3-budget-notes.md ['hybrid']
+  elapsed 4.6s
+### query: 在宅勤務は週に何日まで
+  1 1.0000 hr/remote-work-policy.md ['hybrid']
+  2 0.0000 eng/deploy-runbook.md ['hybrid']
+  3 0.0000 hr/expense-reimbursement.md ['hybrid']
+  elapsed 4.7s
