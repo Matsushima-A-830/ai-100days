@@ -1,0 +1,54 @@
+version = 1
+source_id = "ff8bf102-7f7f-429b-a8be-987b7f0e4ede"
+
+[collection]
+name = "minsync_ff8bf102"
+path = "store"
+
+[chunker]
+id = "line-cdc"
+
+[chunker.options]
+max_chunk_size = 4096
+delimiters = "\n.?!"
+heading_context = true
+
+[embedder]
+id = "native:google/embeddinggemma-2"
+batch_size = 64
+max_concurrent = 1
+max_retries = 3
+timeout_seconds = 60
+truncate = false
+query_prefix = "task: search result | query: "
+passage_prefix = "title: none | text: "
+
+[vectorstore]
+id = "lancedb"
+
+[vectorstore.options]
+dimension = 768
+
+[sparse]
+id = "native:nlpai-lab/KURE-Sparse-nano"
+batch_size = 64
+max_retries = 3
+timeout_seconds = 60
+query_prefix = "[Q] "
+passage_prefix = "[D] "
+
+[bm25]
+enabled = true
+language = "multilingual"
+
+[normalize]
+strip_trailing_whitespace = true
+normalize_newlines = true
+collapse_whitespace = false
+strip_frontmatter = false
+
+[sync]
+checkpoint_every_files = 50
+batch_files = 25
+on_file_error = "skip"
+max_file_bytes = 67108864

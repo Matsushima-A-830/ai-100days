@@ -48,14 +48,14 @@
     {
       "type": "finding",
       "heading": "What we found",
-      "stat": "772",
-      "caption": "Dependency crates for MinSync alone, per its Cargo.lock. Building it from source is not a small task.",
+      "stat": "6 / 6",
+      "caption": "Six paraphrased or Japanese queries. The intended file ranked first every time, while grep found none.",
       "lines": [
-        "$ cargo install minsync --locked",
-        "error: lance-encoding requires `protoc`",
-        "error: lindera-ko-dic needs Lindera.dev"
+        "query: \"work from home rules\"",
+        "  autorag -> remote-work-policy.md (#1)",
+        "  grep -ril \"work from home\" -> 0 files"
       ],
-      "narration": "Building MinSync from source hit two prerequisites the README never mentions: a Protocol Buffers compiler, and a Korean dictionary fetch baked into the build, for 772 crates total."
+      "narration": "Every paraphrased query found the right file first, even a Japanese question about an English policy, while grep found nothing. Getting there was harder: on Ubuntu 24.04 the prebuilt MinSync binary needs a newer glibc, so we built it from source in about eight minutes."
     },
     {
       "type": "outro",

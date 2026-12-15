@@ -195,44 +195,43 @@
   </div>
 
   <div class="heading">
-    <h1>READMEの3行セットアップ、裏では772クレートのRustバイナリが待っていた</h1>
-    <p><span class="src">AutoRAG Agent(Dazzi)</span>のLiteモードを導入しようとしたら、検索エンジンの実体は別OSSのRust製バイナリ<span class="src">MinSync</span>で、ソースビルド経路には<code>protoc</code>と外部辞書CDNという隠れた前提条件があった。</p>
+    <h1>言い換え・日本語の質問6件すべてで正しいファイルが1位、grepは0件</h1>
+    <p><span class="src">AutoRAG Agent(Dazzi)</span>のLiteモード(クラウドAPIキー・GPU不要)で、5ファイルをキーワードを共有しない質問で検索した。検索の実体は別OSSのRust製バイナリ<span class="src">MinSync</span>。</p>
   </div>
 
   <div class="stat-row">
-    <div class="stat-number">772</div>
-    <div class="stat-caption"><strong>MinSync</strong>単体の依存クレート数(<code>Cargo.lock</code>内 <code>grep -c '^name = '</code> で実測)。ソースビルド経路はこの規模のコンパイルになる。</div>
+    <div class="stat-number">6 / 6</div>
+    <div class="stat-caption">言い換え・日本語クエリで<strong>意図したファイルが1位</strong>(<code>autorag lite retrieve --top-k 3</code>、1件あたり3.0〜4.8秒)</div>
   </div>
 
   <section class="block compare">
-    <div class="block-label">minsyncバイナリの確保: README記載の3行 vs. ソースビルド経路の実際</div>
+    <div class="block-label">同じ語句での検索結果(サンプル5ファイル)</div>
     <div class="compare-grid">
       <div class="compare-panel bad">
-        <div class="compare-title">✗ README記載の最短手順</div>
-        <pre class="compare-output">bun install -g @autorag/librarian
-autorag lite init --search-paths ...
-autorag refresh --json
-# → MinSyncは「GitHub Releaseの
-#   プリビルド取得」で自動完結する
-#   前提の3行</pre>
+        <div class="compare-title">✗ grep -ril</div>
+        <pre class="compare-output">"work from home"   → 0件
+"money back"       → 0件
+"cancelled trip"   → 0件
+"errors spike"     → 0件
+"在宅勤務"          → 0件</pre>
       </div>
       <div class="compare-panel good">
-        <div class="compare-title">✓ cargoでのソースビルドを実地で確認</div>
-        <pre class="compare-output">cargo install minsync --locked
-→ error: lance-encoding requires `protoc`
-apt-get install -y protobuf-compiler
-cargo install minsync --locked
-→ error: lindera-ko-dic needs
-  https://Lindera.dev/mecab-ko-dic...
-  (Cargo.tomlにembed-ko-dicが
-   無条件指定)</pre>
+        <div class="compare-title">✓ autorag lite retrieve</div>
+        <pre class="compare-output">work from home rules
+  → hr/remote-work-policy.md
+how do I get my money back ...
+  → hr/expense-reimbursement.md
+what should I do if errors spike ...
+  → eng/deploy-runbook.md
+在宅勤務は週に何日まで
+  → hr/remote-work-policy.md</pre>
       </div>
     </div>
   </section>
 
   <div class="caveat">
     <span class="mark">⚠</span>
-    <p>実際の検索結果(自然文クエリでファイルを探し当てられるか)はローカル環境での実行結果を踏まえて記事に反映する。本カードはインストール〜ビルド経路で確認できた事実のみを扱う。</p>
+    <p>Ubuntu 24.04 LTSでは公式手順の<code>autorag refresh</code>が<code>write EPIPE</code>で停止。MinSyncのビルド済みバイナリがGLIBC 2.43を要求し、aptのrustc 1.75ではソースビルドも不可だった。rustc 1.100.1で<code>cargo install minsync</code>(7分40秒)して解決。初回refreshで埋め込みモデル等1.8GBを取得。</p>
   </div>
 
   <footer>

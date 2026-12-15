@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "counts": {
+    "scanned": 5,
+    "written": 5,
+    "deleted": 0,
+    "skipped": 0
+  },
+  "diagnostics": [
+    {
+      "code": "embedding-identity-mismatch",
+      "severity": "info",
+      "message": "Embedding identity changed; MinSync performed a full reindex.",
+      "source": "minsync"
+    },
+    {
+      "code": "lightfind-binary-missing",
+      "severity": "warning",
+      "message": "lightfind is not installed; file-name search uses a slow filesystem walk: /home/matsu/.cargo/bin/lightfind --version exit null: /home/matsu/.cargo/bin/lightfind: spawn /home/matsu/.cargo/bin/lightfind ENOENT",
+      "source": "lightfind"
+    }
+  ],
+  "minsync": {
+    "ok": true,
+    "synced": 5,
+    "diagnostics": [
+      {
+        "code": "embedding-identity-mismatch",
+        "severity": "info",
+        "message": "Embedding identity changed; MinSync performed a full reindex.",
+        "source": "minsync"
+      }
+    ]
+  },
+  "lightfind": {
+    "ok": false,
+    "reason": "binary-missing",
+    "message": "/home/matsu/.cargo/bin/lightfind --version exit null: /home/matsu/.cargo/bin/lightfind: spawn /home/matsu/.cargo/bin/lightfind ENOENT"
+  },
+  "tier": "full",
+  "staged": true
+}
+exit=0

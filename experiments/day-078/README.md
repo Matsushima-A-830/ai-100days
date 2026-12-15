@@ -6,18 +6,15 @@
 - デスクトップアプリ名は Dazzi。本検証は有料の Dazzi Models / クラウドAPIキーを使わない
   「Lite」モード(ハイブリッド検索のみ、生成回答なし)に絞っている。
 
-## ⚠️ ローカル検証が必要
+## ローカル検証(2026-12-15 実施済み)
 
-本Routine実行環境では、Liteモードの検索が依存する `minsync` バイナリの取得(GitHub Releaseから
-のプリビルド取得、失敗時のcargoソースビルドのいずれの経路も)がRoutine環境固有の制約でブロック
-され、検索系の機能(ハイブリッド検索・ファイル名検索・重複検出)を実際に動かして確認できなかった。
-詳細は `results.md` 参照。人間の手元PC(制約のない通常のネットワーク)で、以下の**公式手順そのまま**
-を実行し、実際の検索結果を確認してほしい。
+手元PC(Ubuntu 24.04.3 LTS / glibc 2.39、Node.js v26.8.2)で検証した。結果は `results.md` 末尾の「ローカル検証」節、
+ログは `local-runs/`。公式手順の `autorag refresh` は、MinSyncのビルド済みバイナリがGLIBC 2.43を要求するため
+Ubuntu 24.04では `write EPIPE` で失敗する。aptのrustc 1.75ではソースビルドも断られる(rust-version 1.94)。
+rustupの新しいRustで `minsync` をビルドしてPATHに置くと動く。
 
 ```bash
-# 公式の最短手順(本検証環境のCDN/GitHub制限とは無関係に、通常のネットワークでは
-# そのまま動くはず)
-bun install -g @autorag/librarian   # または: npm install -g @autorag/librarian
+npm install -g @autorag/librarian   # Node.js 24以上(Bunなら bun install -g)
 
 mkdir -p /tmp/autorag-day078-samples/{hr,finance,eng}
 cat > /tmp/autorag-day078-samples/hr/remote-work-policy.md <<'EOF'
@@ -59,13 +56,18 @@ merges results, and returns them to the client. No LLM call happens on
 this path unless the client explicitly asks for a generated answer.
 EOF
 
-autorag lite init --search-paths /tmp/autorag-day078-samples --workspace "$HOME/.autorag/workspace"
-autorag refresh --json
-autorag lite retrieve "refund approval policy" --top-k 5 --json
+# Ubuntu 24.04 などglibc 2.43未満の環境: 新しいRust(1.94以上)とprotocでMinSyncをビルドする
+curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+cargo install minsync --version 0.7.9 --locked     # 16スレッドで約7分40秒
+minsync --version                                   # minsync 0.7.9
 
-# 比較用: 単純なgrepでの全文検索(remote-work-policy.mdは"refund"という単語を含まないため
-# ここではヒットしない。AutoRAGがこのファイルを意味的に拾えるかどうかを確認する)
-grep -ril "refund" /tmp/autorag-day078-samples
+autorag lite init --search-paths /tmp/autorag-day078-samples --workspace "$HOME/.autorag/workspace"
+autorag refresh --json      # 初回は埋め込みモデル等 約1.8GB を ~/.cache/im-not-llm に取得(約7分)
+autorag lite retrieve "work from home rules" --top-k 3 --json
+autorag lite retrieve "在宅勤務は週に何日まで" --top-k 3 --json
+
+# 比較用
+grep -ril "work from home" /tmp/autorag-day078-samples
 ```
 
 ## 本Routineで実際に実行したコマンド(再現用、インストール部分のみ workaround あり)
