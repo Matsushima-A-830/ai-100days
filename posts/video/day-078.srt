@@ -1,0 +1,71 @@
+1
+00:00:00,000 --> 00:00:04,851
+Day 78: AutoRAG Agent, a local-first personal librarian that
+
+2
+00:00:04,851 --> 00:00:08,975
+searches your files, run in its key-free Lite mode.
+
+3
+00:00:09,425 --> 00:00:13,508
+AutoRAG Agent searches your files with both keyword and
+
+4
+00:00:13,508 --> 00:00:17,888
+semantic retrieval, no cloud API key required in Lite mode.
+
+5
+00:00:18,338 --> 00:00:20,606
+The CLI writes a local config file,
+
+6
+00:00:20,606 --> 00:00:24,429
+then needs a separate MinSync binary before it can index or
+
+7
+00:00:24,429 --> 00:00:25,920
+search anything at all.
+
+8
+00:00:26,370 --> 00:00:29,787
+MinSync, a different open-source Rust project,
+
+9
+00:00:29,787 --> 00:00:32,240
+builds a sparse keyword index and
+
+10
+00:00:32,240 --> 00:00:36,401
+a dense semantic index on your machine, no GPU required.
+
+11
+00:00:36,851 --> 00:00:39,863
+Lite mode merges both indexes into one ranked,
+
+12
+00:00:39,863 --> 00:00:43,793
+citeable result list, without ever calling a language model.
+
+13
+00:00:44,243 --> 00:00:48,328
+Building MinSync from source hit two prerequisites the README
+
+14
+00:00:48,328 --> 00:00:51,275
+never mentions: a Protocol Buffers compiler,
+
+15
+00:00:51,275 --> 00:00:54,691
+and a Korean dictionary fetch baked into the build,
+
+16
+00:00:54,691 --> 00:00:56,097
+for 772 crates total.
+
+17
+00:00:56,547 --> 00:00:59,475
+Full write-up in Japanese on Zenn.
+
+18
+00:00:59,475 --> 00:01:02,747
+Source on GitHub, Apache-2.0 licensed.
