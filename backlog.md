@@ -3080,14 +3080,10 @@
 - 見栄え: 中。承認ゲート付きのコマンド実行ログはターミナル画面としてシェアカードに使えるが、音声・OCR系候補に比べると視覚的インパクトは控えめ。
 - 状態: 未選択
 
-### [2026-12-16] microsoft/FreeHand — Microsoft Research発、「Bitter Lesson」思想でハーネスを極限まで薄くしたOSSエージェントハーネス
+### [2026-12-16] ~~microsoft/FreeHand~~ — 重複のため取り下げ(2026-12-02分で検証済み・day-066)
 
-- 出典: https://github.com/microsoft/FreeHand (MIT。論文「Freehand: The Bitter Lesson Comes to Agent Harnesses」arXiv:2612.02442、2026-12-01投稿。本日時点でHacker News/各種AIニュースレターで話題。**注意: `freehand-microsoft/freehand` という同名の非公式パッケージが存在するとの指摘があり、検証は必ず公式の`microsoft/FreeHand`リポジトリ・公式インストールスクリプト〈`curl -LsSf https://raw.githubusercontent.com/microsoft/FreeHand/main/install.sh | sh`〉またはPyPIの`freehand-ai`パッケージ経由で行うこと**)
-- 概要: Codex・Claude Code・Gemini CLIのような「ハーネス側が事前にルールを決め込む」設計とは逆に、モデルに約200語という最小限のランタイム説明と`bash`ツール1つだけを渡し、コンテキスト管理も含めほぼ全ての判断をモデル自身に委ねるエージェントハーネス。5つのベンチマーク×3つのフロンティアモデルの11通り全てで、各モデル純正のハーネス(Codex/Claude Code/Gemini CLI)に対して平均+5.1pt・コスト45%減で上回ったと報告(開発元発表値、第三者検証は未確認)。ただし弱いモデル(GPT-6 Sol)ではCodexが上回る場合があり、フロンティアモデル限定の利点である点も開発元自身が明記している。サンドボックス機構を持たず、コマンドは利用者の権限でそのまま実行される設計のため、検証は必ず隔離環境で行う必要がある。
-- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索した範囲ではFreeHand自体を扱う日本語記事は未検出。似た名前のMicrosoft Agent Framework「ハーネス」に関するZenn記事はあるが別プロジェクト。韓国語サイト〈braindetox.kr〉経由の日本語要約が1件あるのみ)
-- 検証難易度: 中。MITで追加の有料APIキーは必須ではない(OpenAI互換のChat Completions APIに対応しており、ローカルのOllama/llama.cppサーバー等を宛先にできる可能性があるが、READMEにローカルモデルでの動作確認記載は無いため着手時に実機で確認が必要)。本チャレンジの方針に従い、ChatGPT Plus/Proログインや各社クラウドAPIキーではなく、ローカルで立てたOpenAI互換エンドポイント+オープンモデルでの動作に限定して検証する。サンドボックス無し設計のため、検証は使い捨てのコンテナ/VM等の隔離環境で行うこと。GPU不要(モデル側の要件に依存)。
-- 見栄え: 高い。「ハーネスを薄くするほどフロンティアモデルの性能が引き出される」という定量的な主張(Terminal-Bench 4等のスコア・単価比較表)を自分の手元でも定性的に確認でき、Claude Code自身を使う本チャレンジにとっても自己言及的なテーマ。Microsoft Research発という話題性も高い。
-- 状態: 未選択
+- **この候補は2026-12-16分リサーチPRの調査時にbacklog.md全体を確認せず追記してしまった重複エントリ。** 同じ`microsoft/FreeHand`は2026-12-02分の候補として既に記録済みで、day-066として採用・ローカル検証済み(無料のローカルGGUFモデルで検証、bashツール呼び出しが配信側の問題で0/4だった点をllama-cpp-python/Ollamaの比較で特定。記事は`articles/day-066-freehand-local-model-tool-calling.md`として公開済み)。詳細は2026-12-02付のエントリおよび`experiments/day-066/`を参照。
+- 状態: 重複につき見送り(day-066で検証済み)
 
 ### [2026-12-16] AlexsJones/llmfit — 自分のPCのスペックに合うLLM/量子化形式を一発診断するターミナルツール
 
