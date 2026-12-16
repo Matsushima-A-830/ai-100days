@@ -1,0 +1,75 @@
+1
+00:00:00,000 --> 00:00:05,489
+Day 79: OpenOCRv2, a lightweight OCR system under 50 million
+
+2
+00:00:05,489 --> 00:00:09,880
+parameters, tested on Japanese text with no GPU.
+
+3
+00:00:10,330 --> 00:00:14,904
+OpenOCRv2 pairs one text detector with two interchangeable
+
+4
+00:00:14,904 --> 00:00:17,507
+recognizers, a fast CTC model and
+
+5
+00:00:17,507 --> 00:00:20,741
+an accuracy-focused autoregressive model,
+
+6
+00:00:20,741 --> 00:00:24,053
+covering 229 languages including Japanese.
+
+7
+00:00:24,503 --> 00:00:29,069
+A detector with just 9.4 million parameters finds text regions
+
+8
+00:00:29,069 --> 00:00:31,794
+in the image and crops out each line.
+
+9
+00:00:32,244 --> 00:00:37,282
+Each crop goes to a 22 million parameter CTC model for speed,
+
+10
+00:00:37,282 --> 00:00:42,403
+or a 36.7 million parameter autoregressive model for accuracy.
+
+11
+00:00:42,853 --> 00:00:45,854
+Either recognizer plugs into the same detector,
+
+12
+00:00:45,854 --> 00:00:48,728
+picking speed or accuracy without retraining.
+
+13
+00:00:49,178 --> 00:00:52,084
+On four hand-made Japanese test images,
+
+14
+00:00:52,084 --> 00:00:54,245
+CTC made every line readable,
+
+15
+00:00:54,245 --> 00:00:56,779
+missing only a postal mark symbol.
+
+16
+00:00:56,779 --> 00:00:59,313
+AR misread one word CTC got right.
+
+17
+00:00:59,313 --> 00:01:03,411
+Tesseract, run for comparison, made errors on all four.
+
+18
+00:01:03,861 --> 00:01:05,778
+Full logs, license check and
+
+19
+00:01:05,778 --> 00:01:08,447
+the Japanese write-up are linked below.
