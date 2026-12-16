@@ -11,19 +11,21 @@ from PIL import Image
 from transformers import AutoModel
 
 REPO = "Yesianrohn/OpenOCRv2"
+# trust_remote_code で取得するモデルコードを固定する(ローカル検証で使ったリビジョン)
+REVISION = "e315659c76f611c02b1062e11cc95d4d71aab605"
 IMG_DIR = Path(__file__).parent / "test_images"
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"device = {device}")
 
 t0 = time.time()
-det = AutoModel.from_pretrained(REPO, subfolder="det", trust_remote_code=True).to(device).eval()
+det = AutoModel.from_pretrained(REPO, subfolder="det", revision=REVISION, trust_remote_code=True).to(device).eval()
 print(f"detector loaded in {time.time() - t0:.1f}s")
 
 recognizers = {}
 for name, subfolder in [("ctc", "rec_ctc"), ("ar", "rec_ar")]:
     t0 = time.time()
-    recognizers[name] = AutoModel.from_pretrained(REPO, subfolder=subfolder, trust_remote_code=True).to(device).eval()
+    recognizers[name] = AutoModel.from_pretrained(REPO, subfolder=subfolder, revision=REVISION, trust_remote_code=True).to(device).eval()
     print(f"{name} recognizer loaded in {time.time() - t0:.1f}s")
 
 images = sorted(IMG_DIR.glob("*.png"))

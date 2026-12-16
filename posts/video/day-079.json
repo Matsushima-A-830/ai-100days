@@ -8,7 +8,7 @@
   "scenes": [
     {
       "type": "title",
-      "narration": "Day 79: OpenOCRv2, a lightweight OCR system under 50 million parameters, tested on Japanese text with no GPU."
+      "narration": "Day 79: OpenOCRv2, an OCR system under 50 million parameters, tested on Japanese text."
     },
     {
       "type": "overview",
@@ -59,13 +59,14 @@
       "type": "finding",
       "heading": "What we found",
       "stat": "3 / 4",
-      "caption": "Self-made Japanese test images with an exact text match, run on CPU only.",
+      "caption": "Self-made Japanese test images with an exact text match, CTC recognizer.",
       "lines": [
-        "CTC    4/4 readable, 1 symbol dropped",
-        "AR     3/4 exact, 1 word misread",
+        "CTC  3/4 exact, postal mark not in vocab",
+        "AR   2/4 exact, 1 word misread",
+        "GPU  CTC 0.175s vs AR 0.443s per image",
         "Tesseract jpn+eng: errors on all 4"
       ],
-      "narration": "On four hand-made Japanese test images, CTC made every line readable, missing only a postal mark symbol. AR misread one word CTC got right. Tesseract, run for comparison, made errors on all four."
+      "narration": "CTC matched three of four hand-made Japanese images exactly; the fourth only lost a postal mark missing from its character set. AR misread one word, and Tesseract erred on all four. On a GPU, CTC took 0.175 seconds per image, AR 0.443."
     },
     {
       "type": "outro",

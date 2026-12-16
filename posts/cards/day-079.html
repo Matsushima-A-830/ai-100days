@@ -195,13 +195,13 @@
   </div>
 
   <div class="heading">
-    <h1>5000万パラメータ未満のOCRが、名刺の人名をちゃんと読めた</h1>
-    <p><span class="src">OpenOCRv2</span>(Apache-2.0、det 9.4M + rec_ctc 22.0M / rec_ar 36.7M)をGPUなしのCPU環境で検証。自作の日本語混在画像4枚に対し、同条件のTesseract(jpn+eng)と並べて比較した。</p>
+    <h1>5000万パラメータ未満のOCRが、<br>名刺の人名をちゃんと読めた</h1>
+    <p><span class="src">OpenOCRv2</span>(Apache-2.0、det 9.4M + rec_ctc 22.0M / rec_ar 36.7M)をCPUとGPUで検証。自作の日本語混在画像4枚に対し、同条件のTesseract(jpn+eng)と並べて比較した。</p>
   </div>
 
   <div class="stat-row">
     <div class="stat-number">3 / 4</div>
-    <div class="stat-caption">自作の日本語混在画像4枚のうち<strong>完全一致した枚数</strong>(残り1枚も「〒」記号1文字の脱落のみ)</div>
+    <div class="stat-caption">自作の日本語混在画像4枚のうち<strong>CTCで完全一致した枚数</strong>(残り1枚は文字集合に無い「〒」の脱落のみ)</div>
   </div>
 
   <section class="block compare">
@@ -217,20 +217,20 @@
   郵便番号マークも「7」に化ける</pre>
       </div>
       <div class="compare-panel good">
-        <div class="compare-title">✓ OpenOCRv2 (CTC, score 0.991〜1.000)</div>
+        <div class="compare-title">✓ OpenOCRv2 (CTC)</div>
         <pre class="compare-output">株式会社テックラボ
 営業部山田太郎
 100-0001東京都千代田区...
 
 → 人名・住所・電話番号は完全一致
-  「〒」記号のみ脱落</pre>
+  「〒」は文字集合に無く出力されない</pre>
       </div>
     </div>
   </section>
 
   <div class="caveat">
     <span class="mark">⚠</span>
-    <p>検証は自作の合成テキスト画像4枚(見出し・POP・名刺・UIラベル風)のみ。手ブレ・斜め・背景ノイズのある実写真での精度は今回未検証。CPU推論時間はOpenOCRv2が1画像あたり2.6〜3.2秒で、Tesseract(約0.3秒)より一桁遅い。</p>
+    <p>検証は自作の合成テキスト画像4枚(見出し・POP・名刺・UIラベル風)と、それに傾き・ぼかし・ノイズ・JPEG圧縮を加えた20パターンのみで、実写真は未検証。ARの完全一致は4枚中2枚。1画像あたりの推論時間はCPUで2.6〜3.3秒(Tesseractは約0.3秒)、RTX 5060 TiではCTC平均0.175秒・AR 0.443秒。</p>
   </div>
 
   <footer>

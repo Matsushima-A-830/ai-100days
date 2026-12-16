@@ -22,7 +22,15 @@ python3 experiments/day-079/make_test_images.py
 #    HF_HOMEはHugging Faceのモデルキャッシュ先(初回のみ約260MBダウンロード、APIキー不要)
 HF_HOME=/tmp/hf-cache-day079 .venv-day079/bin/python experiments/day-079/run_openocr.py
 
-# 4. 比較用: Tesseract(jpn+eng)
+# 4. 擬似劣化画像(回転・ぼかし・ノイズ・JPEG圧縮)での頑健性チェック(ローカル検証で追加)
+#    劣化画像は第2引数のディレクトリに保存される
+HF_HOME=/tmp/hf-cache-day079 .venv-day079/bin/python -I experiments/day-079/degrade_check.py \
+    experiments/day-079/test_images /tmp/day079-degraded
+
+# 5. CPUに限定して測る場合
+CUDA_VISIBLE_DEVICES="" HF_HOME=/tmp/hf-cache-day079 .venv-day079/bin/python experiments/day-079/run_openocr.py
+
+# 6. 比較用: Tesseract(jpn+eng)
 sudo apt-get install -y tesseract-ocr tesseract-ocr-jpn
 tesseract experiments/day-079/test_images/01_mixed_heading.png - -l jpn+eng
 ```
@@ -31,12 +39,22 @@ tesseract experiments/day-079/test_images/01_mixed_heading.png - -l jpn+eng
 
 - `make_test_images.py` — 検証用の日本語混在テキスト画像を生成するスクリプト(PIL + IPAゴシック)
 - `test_images/` — 生成された4枚のテスト画像
-- `run_openocr.py` — OpenOCRv2のdet/rec_ctc/rec_arをロードし、各画像をOCRするスクリプト
+- `run_openocr.py` — OpenOCRv2のdet/rec_ctc/rec_arをロードし、各画像をOCRするスクリプト(モデルのリビジョンを固定)
+- `degrade_check.py` — テスト画像に擬似劣化を加えてCTC/ARで推論するスクリプト(ローカル検証で追加)
+- `local-runs/` — ローカル検証(2026-12-16)の実行ログ(CPU再現・GPU計測・文字集合の確認・擬似劣化)
 - `tesseract_results/` — Tesseract(jpn+eng)での比較結果とメモ
 - `results.md` — ライセンス確認・環境・実行ログ・比較結果のまとめ(検証の本体)
 
 ## 要点
 
 - GPUなし(CPUのみ)の環境で、モデルカードが提示する「Windows CPU inference」向けの依存バージョンをそのままLinuxで使い、追加の調整なしに動作した。
-- 自作の日本語混在テキスト画像4枚で検証した結果、OpenOCRv2(CTC/AR)はTesseract(jpn+eng)より明確に高精度だった。詳細は`results.md`参照。
+- 自作の日本語混在テキスト画像4枚で検証した結果、OpenOCRv2(CTC/AR)はTesseract(jpn+eng)より明確に高精度だった。完全一致はCTCが4枚中3枚、ARが4枚中2枚。詳細は`results.md`参照。
+- 名刺風画像の「〒」脱落は、認識器の文字集合(`config.json`の`characters`)に「〒」が含まれないためだった。
+- GPU(RTX 5060 Ti)ではCTCが1画像あたり平均0.175秒、ARが0.443秒で、CTCが約60%速かった(CPUでは差は3〜9%)。
+
+## ローカル検証(2026-12-16 実施済み)
+
+同じ手順をローカルPC(Ubuntu 24.04 / WSL2、RTX 5060 Ti)で再現し、CPUでの認識結果がすべて一致することを確認した。
+GPUでの推論時間、認識器の文字集合、擬似劣化画像20パターンでの頑健性を追加で検証した。結果は`results.md`の8.を参照。
+Tesseractとの比較はローカルでは再現していない。
 - 有料APIキーは不要(Hugging Faceからの重みダウンロードは匿名で可能)。

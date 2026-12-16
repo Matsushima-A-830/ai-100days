@@ -1,0 +1,2 @@
+rec_ctc len(characters)= 19685  〒 in: False  ¥ in: True  山 in: True
+rec_ar len(characters)= 19687  〒 in: False  ¥ in: True  山 in: True

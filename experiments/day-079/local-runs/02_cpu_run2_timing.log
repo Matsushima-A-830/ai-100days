@@ -1,0 +1,12 @@
+device = cpu
+detector loaded in 1.4s
+ctc recognizer loaded in 0.3s
+ar recognizer loaded in 0.3s
+--- ctc (2.750s) ---
+--- ar (3.106s) ---
+--- ctc (2.785s) ---
+--- ar (2.948s) ---
+--- ctc (2.854s) ---
+--- ar (3.041s) ---
+--- ctc (2.708s) ---
+--- ar (3.334s) ---

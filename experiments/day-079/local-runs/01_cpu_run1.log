@@ -1,0 +1,109 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] A new version of the following files was downloaded from https://huggingface.co/Yesianrohn/OpenOCRv2:
+- modeling_openocrv2_det.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+device = cpu
+Loading weights:   0%|          | 0/447 [00:00<?, ?it/s]Loading weights:  53%|█████▎    | 235/447 [00:00<00:00, 2322.21it/s]Loading weights: 100%|██████████| 447/447 [00:00<00:00, 2317.76it/s]
+[transformers] A new version of the following files was downloaded from https://huggingface.co/Yesianrohn/OpenOCRv2:
+- modeling_openocrv2_rec_ctc.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+detector loaded in 23.8s
+Loading weights:   0%|          | 0/175 [00:00<?, ?it/s]Loading weights: 100%|██████████| 175/175 [00:00<00:00, 2234.32it/s]
+[transformers] A new version of the following files was downloaded from https://huggingface.co/Yesianrohn/OpenOCRv2:
+- modeling_openocrv2_rec_ar.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+ctc recognizer loaded in 29.3s
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2094.71it/s]
+ar recognizer loaded in 7.9s
+
+===== 01_mixed_heading.png =====
+--- ctc (2.993s) ---
+海外AIネタ100日チャレンジ
+Day 079:OpenOCRv2を検証する
+GitHub: Topdu/OpenOCR
+License:Apache-2.0
+1.000 '海外AIネタ100日チャレンジ'
+0.977 'Day 079:OpenOCRv2を検証する'
+0.978 'GitHub: Topdu/OpenOCR'
+1.000 'License:Apache-2.0'
+--- ar (3.207s) ---
+海外AIネタ100日チャレンジ
+Day 079:0pen0CRv2 を検証する
+GitHub: Topdu/OpenOCR
+License: Apache-2.0
+0.934 '海外AIネタ100日チャレンジ'
+0.885 'Day 079:0pen0CRv2 を検証する'
+0.910 'GitHub: Topdu/OpenOCR'
+0.912 'License: Apache-2.0'
+
+===== 02_pop_style.png =====
+--- ctc (2.730s) ---
+本日限り50%OFF!!
+人気No.1のAIツールを徹底レビュー
+軽量モデルなのに高精度を実現
+価格:¥1,980(税込)
+在庫残りわずか3点
+0.977 '本日限り50%OFF!!'
+1.000 '人気No.1のAIツールを徹底レビュー'
+1.000 '軽量モデルなのに高精度を実現'
+0.999 '価格:¥1,980(税込)'
+1.000 '在庫残りわずか3点'
+--- ar (3.107s) ---
+本日限り50%OFF!!
+人気No.1のAIツールを徹底レビュー
+軽量モデルなのに高精度を実現
+価格:¥1,980(税込)
+在庫残りわずか3点
+0.908 '本日限り50%OFF!!'
+0.937 '人気No.1のAIツールを徹底レビュー'
+0.953 '軽量モデルなのに高精度を実現'
+0.931 '価格:¥1,980(税込)'
+0.947 '在庫残りわずか3点'
+
+===== 03_business_card.png =====
+--- ctc (2.873s) ---
+株式会社テックラボ
+営業部山田太郎
+100-0001東京都千代田区千代田1-1-1
+TEL:03-1234-5678 FAX:03-1234-5679
+Email:yamada@techlab.example.co.jp
+1.000 '株式会社テックラボ'
+0.999 '営業部山田太郎'
+0.999 '100-0001東京都千代田区千代田1-1-1'
+0.991 'TEL:03-1234-5678 FAX:03-1234-5679'
+1.000 'Email:yamada@techlab.example.co.jp'
+--- ar (3.263s) ---
+株式会社テックラボ
+営業部山田太郎
+100-0001東京都千代田区千代田1-1-1
+TEL:03-1234-5678 FAX:03-1234-5679
+Email: yamada@techlab.example.co.jp
+0.952 '株式会社テックラボ'
+0.904 '営業部山田太郎'
+0.923 '100-0001東京都千代田区千代田1-1-1'
+0.902 'TEL:03-1234-5678 FAX:03-1234-5679'
+0.915 'Email: yamada@techlab.example.co.jp'
+
+===== 04_ui_labels.png =====
+--- ctc (2.872s) ---
+設定>アカウント情報
+ログアウトしますか?
+[はい][キャンセル]
+通知:新着メッセージが3件あります
+最終更新:2026年12月15日05:27
+0.985 '設定>アカウント情報'
+1.000 'ログアウトしますか?'
+0.992 '[はい][キャンセル]'
+1.000 '通知:新着メッセージが3件あります'
+1.000 '最終更新:2026年12月15日05:27'
+--- ar (2.911s) ---
+設定>アカウント情報
+ログアウトしますか?
+[はい][キャンセル]
+通知:新着メッセージが3件あります
+最終更新:2026年12月15日05:27
+0.929 '設定>アカウント情報'
+0.950 'ログアウトしますか?'
+0.932 '[はい][キャンセル]'
+0.950 '通知:新着メッセージが3件あります'
+0.913 '最終更新:2026年12月15日05:27'
