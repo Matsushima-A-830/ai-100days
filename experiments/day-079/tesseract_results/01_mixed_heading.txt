@@ -1,0 +1,5 @@
+海外AIネタ100日チャレンジ
+
+Day 079: 0penOCRv2 を検証する
+GitHub: Topdu/0penOCR
+License: Apache-2.0

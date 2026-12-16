@@ -1,0 +1,76 @@
+{
+  "day": 79,
+  "project": "OpenOCRv2",
+  "slug": "openocrv2",
+  "tagline": "A general OCR system under 50 million parameters, from the OpenOCR team",
+  "source_url": "github.com/Topdu/OpenOCR",
+  "license": "Apache-2.0",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 79: OpenOCRv2, an OCR system under 50 million parameters, tested on Japanese text."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "A text detector plus two interchangeable recognizers",
+        "CTC recognizer: fast, parallel decoding",
+        "AR recognizer: autoregressive, built for accuracy",
+        "Supports 229 languages, including Japanese"
+      ],
+      "narration": "OpenOCRv2 pairs one text detector with two interchangeable recognizers, a fast CTC model and an accuracy-focused autoregressive model, covering 229 languages including Japanese."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {"id": "image", "label": "Input image", "sub": "Japanese mixed text", "pos": [0, 0], "span": 2},
+        {"id": "detector", "label": "Text detector", "sub": "OpenOCRv2-Det, 9.4M", "pos": [0, 1]},
+        {"id": "crops", "label": "Line crops", "sub": "polygons to crops", "pos": [1, 1]},
+        {"id": "ctc", "label": "CTC recognizer", "sub": "OpenOCRv2-Rec-CTC, 22.0M", "pos": [0, 2]},
+        {"id": "ar", "label": "AR recognizer", "sub": "OpenOCRv2-Rec-AR, 36.7M", "pos": [1, 2]},
+        {"id": "output", "label": "Recognized text", "sub": "text + confidence", "pos": [0, 3], "span": 2}
+      ],
+      "edges": [
+        {"from": "image", "to": "detector", "label": "detect"},
+        {"from": "detector", "to": "crops", "label": "polygons"},
+        {"from": "crops", "to": "ctc", "label": "fast"},
+        {"from": "crops", "to": "ar", "label": "accurate"},
+        {"from": "ctc", "to": "output", "label": "text"},
+        {"from": "ar", "to": "output", "label": "text"}
+      ],
+      "steps": [
+        {
+          "focus": ["image", "detector", "crops"],
+          "narration": "A detector with just 9.4 million parameters finds text regions in the image and crops out each line."
+        },
+        {
+          "focus": ["crops", "ctc", "ar"],
+          "narration": "Each crop goes to a 22 million parameter CTC model for speed, or a 36.7 million parameter autoregressive model for accuracy."
+        },
+        {
+          "focus": ["ctc", "ar", "output"],
+          "narration": "Either recognizer plugs into the same detector, picking speed or accuracy without retraining."
+        }
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "3 / 4",
+      "caption": "Self-made Japanese test images with an exact text match, CTC recognizer.",
+      "lines": [
+        "CTC  3/4 exact, postal mark not in vocab",
+        "AR   2/4 exact, 1 word misread",
+        "GPU  CTC 0.175s vs AR 0.443s per image",
+        "Tesseract jpn+eng: errors on all 4"
+      ],
+      "narration": "CTC matched three of four hand-made Japanese images exactly; the fourth only lost a postal mark missing from its character set. AR misread one word, and Tesseract erred on all four. On a GPU, CTC took 0.175 seconds per image, AR 0.443."
+    },
+    {
+      "type": "outro",
+      "narration": "Full logs, license check and the Japanese write-up are linked below."
+    }
+  ]
+}
