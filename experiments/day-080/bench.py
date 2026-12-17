@@ -1,3 +1,4 @@
+import os
 import resource
 import sys
 import time
@@ -7,7 +8,7 @@ MODEL_PATH = sys.argv[1]
 N_PREDICT = 128
 N_PROMPT_TOKENS = 512
 
-llm = Llama(model_path=MODEL_PATH, n_ctx=2048, n_threads=4, verbose=True)
+llm = Llama(model_path=MODEL_PATH, n_ctx=2048, n_threads=int(os.environ.get("NT", "4")), verbose=True)
 
 prompt = "Explain how a transformer language model works, in detail, covering attention, positional encoding, and training. " * 8
 tokens = llm.tokenize(prompt.encode("utf-8"))

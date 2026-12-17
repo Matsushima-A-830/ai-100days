@@ -61,3 +61,26 @@ llmfit自身が「このハードウェアに最適」と提示したQ8_0量子�
 推定値との比較対象はない)。
 
 詳細な数値・コマンド・生出力は `results.md` を参照。
+
+## ローカル検証(2026-12-17 実施済み)
+
+Ryzen 7 7700(8コア16スレッド)・RTX 5060 Ti のローカルPC(Ubuntu 24.04 / WSL2)で再現し、GPUでの比較を追加した。
+結果は`results.md`の7.、ログは`local-runs/`。
+
+- llmfitのCPU推定(`cpu_constant`)はコア数でしか変わらず(1〜4コアで9.5、8コア以上で10.4 tok/s、1.5B)、RAM帯域を使っていない。
+- CPU実測(4スレッド)は推定の約4倍(1.5B 38.09〜41.20 tok/s、3B 19.01〜21.69 tok/s)。
+- GPU推定(`gpu_bandwidth_roofline`)は実測に近い(Ollama実測/推定 = 1.5B 1.04倍、3B 1.18倍)。
+- メモリはGiBで比べ直すと、推定が実測より1.5Bで約44%、3Bで約28%多い。
+
+```sh
+# CPU-onlyとして推定させる(WSL2の場合。nvidia-smiをPATHから外す)
+export PATH="$(echo "$PATH" | tr ':' '\n' | grep -v wsl | paste -sd:)"
+uvx llmfit --cpu-cores 4 info "Qwen/Qwen2.5-1.5B-Instruct" --json
+
+# スレッド数を変えてCPU実測(既定は4)
+NT=8 .venv-llamacpp/bin/python bench.py ~/.cache/llmfit/models/qwen2.5-1.5b-instruct-q4_k_m.gguf
+
+# GPU実測(Ollama、bench.pyと同じプロンプト・生成128トークン、5回)
+python3 ollama_bench.py qwen2.5:1.5b-instruct 5
+python3 ollama_bench.py qwen2.5:3b-instruct 5
+```

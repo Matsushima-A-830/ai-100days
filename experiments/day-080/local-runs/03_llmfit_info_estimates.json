@@ -1,0 +1,182 @@
+[
+ {
+  "file": "info_gpu_1.5B",
+  "name": "Qwen/Qwen2.5-1.5B-Instruct",
+  "quantization": "Q4_K_M",
+  "memory_required_gb": 2.58,
+  "estimated_tps": 138.7,
+  "run_mode": "GPU",
+  "estimate_basis": {
+   "assumed_context": 8192,
+   "ddr_bandwidth_gbps": null,
+   "efficiency": 0.55,
+   "gpu_bandwidth_gbps": 448.0,
+   "local_calibration": null,
+   "method": "gpu_bandwidth_roofline"
+  },
+  "notes": [
+   "Context capped at 8192 tokens for estimation (model supports up to 32768; use --max-context to override)",
+   "GPU: model loaded into VRAM",
+   "Best quantization for hardware: Q8_0 (model default: Q4_K_M)",
+   "Baseline estimated speed: 138.7 tok/s"
+  ]
+ },
+ {
+  "file": "info_gpu_3B",
+  "name": "Qwen/Qwen2.5-3B-Instruct",
+  "quantization": "Q4_K_M",
+  "memory_required_gb": 4.35,
+  "estimated_tps": 72.5,
+  "run_mode": "GPU",
+  "estimate_basis": {
+   "assumed_context": 8192,
+   "ddr_bandwidth_gbps": null,
+   "efficiency": 0.55,
+   "gpu_bandwidth_gbps": 448.0,
+   "local_calibration": null,
+   "method": "gpu_bandwidth_roofline"
+  },
+  "notes": [
+   "Context capped at 8192 tokens for estimation (model supports up to 32768; use --max-context to override)",
+   "GPU: model loaded into VRAM",
+   "Best quantization for hardware: Q8_0 (model default: Q4_K_M)",
+   "Baseline estimated speed: 72.5 tok/s"
+  ]
+ },
+ {
+  "file": "info_gpu_1.5B_ctx2048",
+  "name": "Qwen/Qwen2.5-1.5B-Instruct",
+  "quantization": "Q4_K_M",
+  "memory_required_gb": 2.42,
+  "estimated_tps": 138.7,
+  "run_mode": "GPU",
+  "estimate_basis": {
+   "assumed_context": 2048,
+   "ddr_bandwidth_gbps": null,
+   "efficiency": 0.55,
+   "gpu_bandwidth_gbps": 448.0,
+   "local_calibration": null,
+   "method": "gpu_bandwidth_roofline"
+  },
+  "notes": [
+   "Context capped at 2048 tokens for estimation (model supports up to 32768; use --max-context to override)",
+   "GPU: model loaded into VRAM",
+   "Best quantization for hardware: Q8_0 (model default: Q4_K_M)",
+   "Baseline estimated speed: 138.7 tok/s"
+  ]
+ },
+ {
+  "file": "info_gpu_3B_ctx2048",
+  "name": "Qwen/Qwen2.5-3B-Instruct",
+  "quantization": "Q4_K_M",
+  "memory_required_gb": 4.14,
+  "estimated_tps": 72.5,
+  "run_mode": "GPU",
+  "estimate_basis": {
+   "assumed_context": 2048,
+   "ddr_bandwidth_gbps": null,
+   "efficiency": 0.55,
+   "gpu_bandwidth_gbps": 448.0,
+   "local_calibration": null,
+   "method": "gpu_bandwidth_roofline"
+  },
+  "notes": [
+   "Context capped at 2048 tokens for estimation (model supports up to 32768; use --max-context to override)",
+   "GPU: model loaded into VRAM",
+   "Best quantization for hardware: Q8_0 (model default: Q4_K_M)",
+   "Baseline estimated speed: 72.5 tok/s"
+  ]
+ },
+ {
+  "file": "info_cpu_1.5B",
+  "name": "Qwen/Qwen2.5-1.5B-Instruct",
+  "quantization": "Q4_K_M",
+  "memory_required_gb": 2.58,
+  "estimated_tps": 10.4,
+  "run_mode": "CPU",
+  "estimate_basis": {
+   "assumed_context": 8192,
+   "ddr_bandwidth_gbps": null,
+   "efficiency": 0.55,
+   "gpu_bandwidth_gbps": null,
+   "local_calibration": null,
+   "method": "cpu_constant"
+  },
+  "notes": [
+   "Context capped at 8192 tokens for estimation (model supports up to 32768; use --max-context to override)",
+   "CPU-only: model loaded into system RAM",
+   "No GPU -- inference will be slow",
+   "Best quantization for hardware: Q8_0 (model default: Q4_K_M)",
+   "Baseline estimated speed: 10.4 tok/s"
+  ]
+ },
+ {
+  "file": "info_cpu_3B",
+  "name": "Qwen/Qwen2.5-3B-Instruct",
+  "quantization": "Q4_K_M",
+  "memory_required_gb": 4.35,
+  "estimated_tps": 5.4,
+  "run_mode": "CPU",
+  "estimate_basis": {
+   "assumed_context": 8192,
+   "ddr_bandwidth_gbps": null,
+   "efficiency": 0.55,
+   "gpu_bandwidth_gbps": null,
+   "local_calibration": null,
+   "method": "cpu_constant"
+  },
+  "notes": [
+   "Context capped at 8192 tokens for estimation (model supports up to 32768; use --max-context to override)",
+   "CPU-only: model loaded into system RAM",
+   "No GPU -- inference will be slow",
+   "Best quantization for hardware: Q8_0 (model default: Q4_K_M)",
+   "Baseline estimated speed: 5.4 tok/s"
+  ]
+ },
+ {
+  "file": "info_cpu_1.5B_4c",
+  "name": "Qwen/Qwen2.5-1.5B-Instruct",
+  "quantization": "Q4_K_M",
+  "memory_required_gb": 2.58,
+  "estimated_tps": 9.5,
+  "run_mode": "CPU",
+  "estimate_basis": {
+   "assumed_context": 8192,
+   "ddr_bandwidth_gbps": null,
+   "efficiency": 0.55,
+   "gpu_bandwidth_gbps": null,
+   "local_calibration": null,
+   "method": "cpu_constant"
+  },
+  "notes": [
+   "Context capped at 8192 tokens for estimation (model supports up to 32768; use --max-context to override)",
+   "CPU-only: model loaded into system RAM",
+   "No GPU -- inference will be slow",
+   "Best quantization for hardware: Q8_0 (model default: Q4_K_M)",
+   "Baseline estimated speed: 9.5 tok/s"
+  ]
+ },
+ {
+  "file": "info_cpu_3B_4c",
+  "name": "Qwen/Qwen2.5-3B-Instruct",
+  "quantization": "Q4_K_M",
+  "memory_required_gb": 4.35,
+  "estimated_tps": 4.9,
+  "run_mode": "CPU",
+  "estimate_basis": {
+   "assumed_context": 8192,
+   "ddr_bandwidth_gbps": null,
+   "efficiency": 0.55,
+   "gpu_bandwidth_gbps": null,
+   "local_calibration": null,
+   "method": "cpu_constant"
+  },
+  "notes": [
+   "Context capped at 8192 tokens for estimation (model supports up to 32768; use --max-context to override)",
+   "CPU-only: model loaded into system RAM",
+   "No GPU -- inference will be slow",
+   "Best quantization for hardware: Q8_0 (model default: Q4_K_M)",
+   "Baseline estimated speed: 4.9 tok/s"
+  ]
+ }
+]

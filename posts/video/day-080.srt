@@ -1,87 +1,75 @@
 1
-00:00:00,000 --> 00:00:03,819
+00:00:00,000 --> 00:00:04,587
 Day 80: llmfit, a hardware fit checker for local LLMs,
 
 2
-00:00:03,819 --> 00:00:07,709
-tested against real measurements on a CPU-only machine.
+00:00:04,587 --> 00:00:08,069
+checked against real runs on CPU and GPU.
 
 3
-00:00:08,159 --> 00:00:12,183
-llmfit detects your hardware, then estimates how fast and
+00:00:08,519 --> 00:00:12,325
+llmfit detects your hardware and estimates the speed and
 
 4
-00:00:12,183 --> 00:00:16,559
-how much memory thousands of language models would need to run
+00:00:12,325 --> 00:00:15,044
+memory use of thousands of models on it.
 
 5
-00:00:16,559 --> 00:00:16,983
-on it.
-
-6
-00:00:17,433 --> 00:00:20,194
+00:00:15,494 --> 00:00:18,246
 llmfit probes the CPU, RAM and GPU,
 
+6
+00:00:18,246 --> 00:00:22,178
+then scores thousands of Hugging Face GGUF models.
+
 7
-00:00:20,194 --> 00:00:24,612
-then scores thousands of Hugging Face GGUF models with a
+00:00:22,178 --> 00:00:26,111
+On a GPU it estimates speed from memory bandwidth;
 
 8
-00:00:24,612 --> 00:00:27,452
-simplified memory-bandwidth formula.
+00:00:26,111 --> 00:00:28,706
+on a CPU it uses a near-constant.
 
 9
-00:00:27,902 --> 00:00:30,772
+00:00:29,156 --> 00:00:32,594
 It ranks every model by fit, speed and quality,
 
 10
-00:00:30,772 --> 00:00:33,763
-and prints an estimated tokens-per-second number,
+00:00:32,594 --> 00:00:35,228
+with an estimated tokens per second.
 
 11
-00:00:33,763 --> 00:00:36,389
-labelled as an estimate, not a measurement.
+00:00:35,678 --> 00:00:39,112
+We ran two of those models for real,
 
 12
-00:00:36,839 --> 00:00:39,715
-We downloaded two of those models and
+00:00:39,112 --> 00:00:44,931
+with llama.cpp on two CPUs and with Ollama on an RTX 5060 Ti.
 
 13
-00:00:39,715 --> 00:00:43,524
-ran them for real with llama.cpp on the same CPU,
+00:00:45,381 --> 00:00:50,382
+On CPUs, measured speed beat the estimate by 2.5 to 4.4 times,
 
 14
-00:00:43,524 --> 00:00:45,001
-with no GPU at all.
+00:00:50,382 --> 00:00:54,737
+because the CPU estimate barely changes with hardware.
 
 15
-00:00:45,451 --> 00:00:48,910
-For a 1.5 billion and a 3 billion parameter model,
+00:00:54,737 --> 00:00:58,770
+On the GPU, the estimate landed within 18 percent.
 
 16
-00:00:48,910 --> 00:00:51,886
-measured speed beat the estimate by two and
+00:00:58,770 --> 00:01:02,239
+Memory estimates ran 28 to 44 percent high.
 
 17
-00:00:51,886 --> 00:00:54,446
-a half to two point seven five times.
-
-18
-00:00:54,446 --> 00:00:56,937
-Memory estimates went the other way,
-
-19
-00:00:56,937 --> 00:01:01,020
-running 25 to 40 percent higher than what we actually used.
-
-20
-00:01:01,470 --> 00:01:05,228
+00:01:02,689 --> 00:01:06,377
 Full logs and the write-up are linked below.
 
-21
-00:01:05,228 --> 00:01:09,756
+18
+00:01:06,377 --> 00:01:10,820
 Source: github dot com slash AlexsJones slash llmfit,
 
-22
-00:01:09,756 --> 00:01:10,781
+19
+00:01:10,820 --> 00:01:11,826
 MIT license.

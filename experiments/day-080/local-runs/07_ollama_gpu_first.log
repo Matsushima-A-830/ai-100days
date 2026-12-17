@@ -1,0 +1,21 @@
+qwen2.5:1.5b-instruct run1: prompt_eval 162 tok 1242.1 tok/s | eval 128 tok 221.13 tok/s
+qwen2.5:1.5b-instruct run2: prompt_eval 162 tok 18892.1 tok/s | eval 128 tok 222.71 tok/s
+qwen2.5:1.5b-instruct run3: prompt_eval 162 tok 21011.7 tok/s | eval 128 tok 218.29 tok/s
+qwen2.5:1.5b-instruct    65ec06548149    1.1 GB    100% GPU     2048       4 minutes from now    
+qwen2.5:3b-instruct run1: prompt_eval 162 tok 1604.9 tok/s | eval 128 tok 142.32 tok/s
+qwen2.5:3b-instruct run2: prompt_eval 162 tok 15025.0 tok/s | eval 128 tok 132.24 tok/s
+qwen2.5:3b-instruct run3: prompt_eval 162 tok 8890.8 tok/s | eval 128 tok 117.83 tok/s
+qwen2.5:1.5b-instruct    65ec06548149    1.1 GB    100% GPU     2048       4 minutes from now    
+qwen2.5:3b-instruct run1: prompt_eval 162 tok 20037.1 tok/s | eval 128 tok 103.04 tok/s
+qwen2.5:3b-instruct run2: prompt_eval 162 tok 14443.7 tok/s | eval 128 tok 104.59 tok/s
+qwen2.5:3b-instruct run3: prompt_eval 162 tok 12024.9 tok/s | eval 128 tok 118.31 tok/s
+qwen2.5:3b-instruct run1: prompt_eval 162 tok 13569.0 tok/s | eval 128 tok 85.47 tok/s
+qwen2.5:3b-instruct run2: prompt_eval 162 tok 13545.2 tok/s | eval 128 tok 85.57 tok/s
+qwen2.5:3b-instruct run3: prompt_eval 162 tok 8959.7 tok/s | eval 128 tok 86.48 tok/s
+qwen2.5:3b-instruct run4: prompt_eval 162 tok 8913.8 tok/s | eval 128 tok 84.75 tok/s
+qwen2.5:3b-instruct run5: prompt_eval 162 tok 14043.0 tok/s | eval 128 tok 84.95 tok/s
+qwen2.5:1.5b-instruct run1: prompt_eval 162 tok 14241.8 tok/s | eval 128 tok 142.36 tok/s
+qwen2.5:1.5b-instruct run2: prompt_eval 162 tok 22019.8 tok/s | eval 128 tok 141.13 tok/s
+qwen2.5:1.5b-instruct run3: prompt_eval 162 tok 9876.2 tok/s | eval 128 tok 143.18 tok/s
+qwen2.5:1.5b-instruct run4: prompt_eval 162 tok 14609.1 tok/s | eval 128 tok 143.59 tok/s
+qwen2.5:1.5b-instruct run5: prompt_eval 162 tok 16836.4 tok/s | eval 128 tok 144.29 tok/s

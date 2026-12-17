@@ -1,0 +1,7 @@
+cores=1 9.5
+cores=2 9.5
+cores=4 9.5
+cores=8 10.4
+cores=16 10.4
+cores=32 10.4
+cores=64 10.4

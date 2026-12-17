@@ -176,21 +176,21 @@
   </div>
 
   <div class="heading">
-    <h1>「推定tok/s」は実測の半分以下だった</h1>
-    <p><span class="src">llmfit</span>(GitHub Trending Rust, 約41,300star)が出すハードウェア診断の推定速度を、同じGGUFモデルをCPUで実際に動かした実測値と比較した。</p>
+    <h1>CPUの推定tok/sは固定値、<br>GPUの推定はほぼ的中</h1>
+    <p><span class="src">llmfit</span>(GitHub Trending Rust, 約41,300star)の推定速度を、Qwen2.5の1.5B・3B(Q4_K_M)を2台のマシンのCPU・GPUで実際に動かした実測値と比較した。</p>
   </div>
 
   <div class="stat-row">
-    <div class="stat-number">2.5〜2.75x</div>
-    <div class="stat-caption">Qwen2.5-1.5B/3B(Q4_K_M, CPUのみ)とも、<strong>実測の生成速度</strong>が<strong>llmfitの推定tok/s</strong>のこの倍率で上回った</div>
+    <div class="stat-number">2.5〜4.4x</div>
+    <div class="stat-caption">CPUで<strong>実測</strong>が<strong>llmfitの推定</strong>を上回った倍率(2台×2モデル)。GPUでは<strong>1.04〜1.18x</strong></div>
   </div>
 
   <!-- ↓↓↓ パターンA: 数値推移チャート -->
   <section class="block">
-    <div class="block-label">estimated_tps (llmfit) vs measured tok/s (llama-cpp-python, CPU)</div>
+    <div class="block-label">Qwen2.5-1.5B Q4_K_M: llmfit推定を1としたときの実測速度</div>
     <div class="chart-wrap">
       <svg class="chart" viewBox="0 0 580 220" role="img"
-           aria-label="モデルサイズが大きくなっても、実測tok/sは常にllmfitの推定tok/sを上回る様子">
+           aria-label="CPUでは実測が推定の2.5倍から4.2倍、GPUでは1.04倍になる様子">
         <g id="grid"></g>
         <g id="plot"></g>
       </svg>
@@ -201,7 +201,7 @@
 
   <div class="caveat">
     <span class="mark">⚠</span>
-    <p>逆にメモリ使用量は推定の方が実測より多かった(1.5B: 推定2.58GB→実測RSS約1.84GB / 3B: 推定4.35GB→実測約3.47GB)。llmfitの出力自体に<code>"estimate_confidence": "estimated"</code>と明記されている通り、実測ではなく簡易な概算である。</p>
+    <p>CPUの推定方式は<code>cpu_constant</code>で、1〜64コアのどれでも1.5Bは9.5か10.4 tok/s。llmfitが測ったRAM帯域を使っていない。メモリは推定の方が多かった(1.5B: 推定2.58GiB→実測RSS 1.79GiB / 3B: 4.35GiB→3.39GiB)。CPU実測はllama-cpp-python、GPU実測はOllama。</p>
   </div>
 
   <footer>
@@ -235,14 +235,16 @@
   // 系列が1つしかない場合は 'b' 関連の行(path/points/end-label)を削除してよい。
   (function () {
     var data = [
-      { x: '1.5B (Q4_K_M)', a: 9.5, b: 23.88 },
-      { x: '3B (Q4_K_M)', a: 4.9, b: 13.46 }
+      // a = llmfit推定(基準=1)、b = 実測/推定。CPUは4スレッド(環境Bは5回の中央値39.77 tok/s)、GPUはOllama 15回の中央値
+      { x: 'RTX 5060 Ti (GPU)', a: 1, b: 1.04 },
+      { x: 'Xeon 4c (CPU)', a: 1, b: 2.51 },
+      { x: 'Ryzen 7700 (CPU)', a: 1, b: 4.19 }
     ];
     if (!data.length) return;
 
     var W = 580, H = 220, padL = 30, padR = 78, padT = 10, padB = 28;
     var plotW = W - padL - padR, plotH = H - padT - padB;
-    var yMax = 28; // 実測1.5Bの23.88 tok/sより少し大きい、きりのいい数
+    var yMax = 4.5; // 最大の4.19倍より少し大きい数
 
     function x(i) { return padL + (plotW * i) / (data.length - 1); }
     function y(v) { return padT + plotH - (plotH * v) / yMax; }
@@ -263,7 +265,7 @@
       label.setAttribute('x', padL - 8); label.setAttribute('y', ly + 3);
       label.setAttribute('text-anchor', 'end');
       label.setAttribute('class', 'chart-axis-label');
-      label.textContent = Math.round(v) + ' tok/s';
+      label.textContent = v.toFixed(1) + 'x';
       grid.appendChild(label);
     });
 
@@ -316,7 +318,7 @@
           var scale = rect.width / W;
           tooltip.style.left = (cx * scale) + 'px';
           tooltip.style.top = (cy * scale) + 'px';
-          tooltip.textContent = d.x + '  ' + d[key] + ' tok/s';
+          tooltip.textContent = d.x + '  ' + d[key] + 'x';
           tooltip.classList.add('show');
         });
         hit.addEventListener('pointerleave', function () {
@@ -333,7 +335,7 @@
       label.setAttribute('x', x(data.length - 1) + 10);
       label.setAttribute('y', y(last[key]) - 4);
       label.setAttribute('class', 'end-label ' + key);
-      label.textContent = last[key] + ' tok/s';
+      label.textContent = last[key] + 'x';
       plot.appendChild(label);
 
       var name = document.createElementNS(svgNS, 'text');

@@ -144,3 +144,82 @@ Q4_K_M(23.88 tok/s)に比べQ8_0は15.71 tok/sで、量子化を上げると実�
   実測はできず、代わりにllama-cpp-python(ビルド元は同じllama.cpp)でCPU実測した。
   ローカルPCでOllamaが使えるなら、`ollama_name: "qwen2.5:1.5b"` 等で同条件の再実測が可能。
   本質的な比較(推定 vs 実測)の結論には影響しないと判断し、記事では触れていない。
+
+## 7. ローカル検証(2026-12-17 実施)
+
+人間(matsu)のローカルPCで同じ比較を再現し、GPUでの比較を追加した。ログは `local-runs/` に置いた。
+
+- CPU: AMD Ryzen 7 7700(8コア16スレッド)、RAM 30.89GiB、Ubuntu 24.04(WSL2)
+- GPU: NVIDIA GeForce RTX 5060 Ti(VRAM 16GB)
+- llmfit 1.1.26(`uvx llmfit`)、llama-cpp-python 0.3.38(CPUビルド、`CMAKE_ARGS="-DGGML_NATIVE=OFF"`)、Ollama 0.35.1
+
+### 7-1. llmfitのCPU推定はコア数でしか変わらない
+
+GPUを隠してCPU-onlyとして検出させ(PATHから`nvidia-smi`を外した。`local-runs/02_system_gpu_hidden.log`)、`--cpu-cores`を変えて1.5Bの推定tok/sを出した(`local-runs/05_cpu_cores_sweep.log`)。
+
+```
+cores=1 9.5
+cores=2 9.5
+cores=4 9.5
+cores=8 10.4
+cores=16 10.4
+cores=32 10.4
+cores=64 10.4
+```
+
+`--cpu-cores 4`での推定は1.5Bが9.5 tok/s、3Bが4.9 tok/sで、Routine環境(Xeon 4コア)と完全に同じ値になった。
+CPU-onlyの推定(`method: cpu_constant`)は `ddr_bandwidth_gbps: null` で、llmfitが `system` で測っているRAM帯域(この環境で約53GB/s、Routine環境で約118GB/s)を使っていない。
+CPUの世代や帯域が違っても推定はほぼ同じ値になるため、実測とのズレの大きさはマシン次第で変わる。
+上記5.の「メモリ帯域モデルによる概算」という説明はCPUについては誤りで、実際はほぼ定数である。
+
+### 7-2. CPU実測(llama-cpp-python、bench.pyと同条件)
+
+`bench.py`のスレッド数だけを環境変数で変えられるようにして(`n_threads=4`はそのまま既定)、同じGGUF(`llmfit download`で取得したQ4_K_M)を実行した(`local-runs/06_*.log`)。
+
+| モデル | スレッド | 実測decode tok/s | llmfit推定 | 実測/推定 |
+| --- | --- | --- | --- | --- |
+| 1.5B Q4_K_M | 4 | 38.09〜41.20(5回) | 9.5(4コア) | 4.0〜4.3倍 |
+| 3B Q4_K_M | 4 | 19.01〜21.69(5回) | 4.9(4コア) | 3.9〜4.4倍 |
+| 1.5B Q4_K_M | 8 | 32.30〜35.01(2回) | 10.4(16コア検出時) | 3.1〜3.4倍 |
+| 3B Q4_K_M | 8 | 19.00〜19.10(2回) | 5.4(16コア検出時) | 3.5倍 |
+
+推定値はRoutine環境と同じなのに、実測はRoutine環境(23.88 / 13.46 tok/s)より速く、ズレは約4倍に広がった。
+ピークRSSは1.5Bが1,884,112KB、3Bが3,554,168KBで、Routine環境とほぼ同じだった。
+
+### 7-3. GPU推定は実測に近い
+
+GPUを検出させたままの `llmfit info`(`local-runs/03_llmfit_info_estimates.json`)は `method: gpu_bandwidth_roofline`(GPU帯域448GB/s)で、1.5Bが138.7 tok/s、3Bが72.5 tok/sだった。
+同じQ4_K_MのモデルをOllamaでGPU実行し、bench.pyと同じプロンプト・生成128トークン・`num_ctx=2048`・`temperature=0`で測った(`ollama_bench.py`、ウォームアップ後に計測)。
+1モデルずつロードして5回ずつ、3ラウンド(各15回)測った(`local-runs/08_ollama_gpu_rounds.log`)。
+
+| モデル | 実測decode tok/s(中央値、範囲) | llmfit推定 | 実測/推定 |
+| --- | --- | --- | --- |
+| qwen2.5:1.5b-instruct(Q4_K_M) | 144.05(140.37〜147.01) | 138.7 | 1.04倍 |
+| qwen2.5:3b-instruct(Q4_K_M) | 85.26(83.56〜86.86) | 72.5 | 1.18倍 |
+
+GPUでは推定と実測の差は2割以内に収まり、CPUのような数倍のズレは出なかった。
+計測中はモデル未ロードの状態でもGPU使用率約31%・VRAM約3.5GBがWindows側の別プロセスに使われていた。
+最初に2モデルを同時ロードして測った回は1.5Bが218.29〜222.71 tok/s、3Bが103.04〜142.32 tok/sと大きくぶれており、原因は特定できていない(`local-runs/07_ollama_gpu_first.log`)。
+上の表は条件をそろえた3ラウンドの値である。
+
+### 7-4. メモリの単位の訂正
+
+上記4.の「≈ 1.84 GB」「≈ 3.47 GB」はKBを1024×1000で割っており、単位が混ざっていた。
+llmfitの「GB」はGiB(この環境の `Total RAM: 30.89 GB` は `/proc/meminfo` の 32,391,352kB = 30.89GiB と一致)なので、GiBで比べ直す。
+
+| モデル | llmfit推定 | 実測ピークRSS(Routine環境) | 推定の過大分 |
+| --- | --- | --- | --- |
+| 1.5B Q4_K_M | 2.58GiB | 1,880,668KB = 1.79GiB | 約44% |
+| 3B Q4_K_M | 4.35GiB | 3,551,788KB = 3.39GiB | 約28% |
+
+推定は `assumed_context: 8192` 前提で、`--max-context 2048` にすると1.5Bが2.42GiB、3Bが4.14GiBになる(bench.pyは`n_ctx=2048`)。
+この場合でも推定の過大分は1.5Bが約35%、3Bが約22%残る。
+
+### 7-5. bench.pyの「overall tok/s」について
+
+`overall tok/s`は`time.time()`の壁時計で計算しており、ローカルでは2回(92.11、25.09)がllama.cpp自身の計測(`eval time`)と食い違った(`local-runs/06_cpu_bench_4_8threads.log`)。
+記事等ではllama.cppの`eval time`(decode tok/s)だけを使っているため影響はない。
+
+### 7-6. 未再現の項目
+
+- Q8_0(1.5B)の実測と、`llmfit fit`の上位が個人ファインチューンで占められる点はローカルでは再確認していない。
