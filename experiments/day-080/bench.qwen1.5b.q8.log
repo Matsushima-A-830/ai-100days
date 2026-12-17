@@ -1,0 +1,40 @@
+            {%- endif %}
+            {{- '\n<tool_call>\n{"name": "' }}
+            {{- tool_call.name }}
+            {{- '", "arguments": ' }}
+            {{- tool_call.arguments | tojson }}
+            {{- '}\n</tool_call>' }}
+        {%- endfor %}
+        {{- '<|im_end|>\n' }}
+    {%- elif message.role == "tool" %}
+        {%- if (loop.index0 == 0) or (messages[loop.index0 - 1].role != "tool") %}
+            {{- '<|im_start|>user' }}
+        {%- endif %}
+        {{- '\n<tool_response>\n' }}
+        {{- message.content }}
+        {{- '\n</tool_response>' }}
+        {%- if loop.last or (messages[loop.index0 + 1].role != "tool") %}
+            {{- '<|im_end|>\n' }}
+        {%- endif %}
+    {%- endif %}
+{%- endfor %}
+{%- if add_generation_prompt %}
+    {{- '<|im_start|>assistant\n' }}
+{%- endif %}
+
+Using chat eos_token: <|im_end|>
+Using chat bos_token: <|endoftext|>
+prompt tokens used: 162
+llama_perf_context_print:        load time =    1551.84 ms
+llama_perf_context_print: prompt eval time =    1551.54 ms /   162 tokens (    9.58 ms per token,   104.41 tokens per second)
+llama_perf_context_print:        eval time =    8081.97 ms /   127 runs   (   63.64 ms per token,    15.71 tokens per second)
+llama_perf_context_print:       total time =    9716.84 ms /   289 tokens
+llama_perf_context_print:    graphs reused =        125
+llama_perf_context_print:   graph reallocs =          0    /     0        (same size) / (changed size)
+
+=== bench.py summary ===
+prompt_tokens=162 completion_tokens=128 wall_time_s=9.72
+overall tok/s (completion_tokens/wall_time) = 13.17
+generated text (first 200 chars): '1. **Understanding the Transformer Model:**\n   The transformer model is a type of neural network architecture that is particularly effective for tasks involving sequence processing, such as language m'
+peak RSS (ru_maxrss, KB on Linux) = 2026984
+~llama_context:        CPU compute buffer size is 316.7656 MiB, matches expectation of 316.7656 MiB

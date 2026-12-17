@@ -1,0 +1,36 @@
+round1 30 %, 2370 MHz
+round1 qwen2.5:1.5b-instruct run1: prompt_eval 162 tok 1580.2 tok/s | eval 128 tok 141.12 tok/s
+round1 qwen2.5:1.5b-instruct run2: prompt_eval 162 tok 11022.7 tok/s | eval 128 tok 142.05 tok/s
+round1 qwen2.5:1.5b-instruct run3: prompt_eval 162 tok 10677.6 tok/s | eval 128 tok 140.37 tok/s
+round1 qwen2.5:1.5b-instruct run4: prompt_eval 162 tok 17455.0 tok/s | eval 128 tok 140.83 tok/s
+round1 qwen2.5:1.5b-instruct run5: prompt_eval 162 tok 10977.8 tok/s | eval 128 tok 145.61 tok/s
+round1 93 %, 2782 MHz
+round1 qwen2.5:3b-instruct run1: prompt_eval 162 tok 1511.1 tok/s | eval 128 tok 86.32 tok/s
+round1 qwen2.5:3b-instruct run2: prompt_eval 162 tok 12226.4 tok/s | eval 128 tok 86.86 tok/s
+round1 qwen2.5:3b-instruct run3: prompt_eval 162 tok 9744.4 tok/s | eval 128 tok 84.31 tok/s
+round1 qwen2.5:3b-instruct run4: prompt_eval 162 tok 10797.1 tok/s | eval 128 tok 83.56 tok/s
+round1 qwen2.5:3b-instruct run5: prompt_eval 162 tok 13435.1 tok/s | eval 128 tok 84.06 tok/s
+round2 95 %, 2782 MHz
+round2 qwen2.5:1.5b-instruct run1: prompt_eval 162 tok 1987.6 tok/s | eval 128 tok 141.86 tok/s
+round2 qwen2.5:1.5b-instruct run2: prompt_eval 162 tok 9449.4 tok/s | eval 128 tok 144.69 tok/s
+round2 qwen2.5:1.5b-instruct run3: prompt_eval 162 tok 7623.9 tok/s | eval 128 tok 143.34 tok/s
+round2 qwen2.5:1.5b-instruct run4: prompt_eval 162 tok 13720.7 tok/s | eval 128 tok 145.35 tok/s
+round2 qwen2.5:1.5b-instruct run5: prompt_eval 162 tok 12739.9 tok/s | eval 128 tok 144.73 tok/s
+round2 56 %, 2782 MHz
+round2 qwen2.5:3b-instruct run1: prompt_eval 162 tok 1518.5 tok/s | eval 128 tok 85.46 tok/s
+round2 qwen2.5:3b-instruct run2: prompt_eval 162 tok 7392.9 tok/s | eval 128 tok 85.88 tok/s
+round2 qwen2.5:3b-instruct run3: prompt_eval 162 tok 9816.4 tok/s | eval 128 tok 85.26 tok/s
+round2 qwen2.5:3b-instruct run4: prompt_eval 162 tok 14011.4 tok/s | eval 128 tok 85.22 tok/s
+round2 qwen2.5:3b-instruct run5: prompt_eval 162 tok 14601.2 tok/s | eval 128 tok 85.66 tok/s
+round3 77 %, 2782 MHz
+round3 qwen2.5:1.5b-instruct run1: prompt_eval 162 tok 2064.1 tok/s | eval 128 tok 144.05 tok/s
+round3 qwen2.5:1.5b-instruct run2: prompt_eval 162 tok 19544.0 tok/s | eval 128 tok 147.01 tok/s
+round3 qwen2.5:1.5b-instruct run3: prompt_eval 162 tok 12050.9 tok/s | eval 128 tok 140.40 tok/s
+round3 qwen2.5:1.5b-instruct run4: prompt_eval 162 tok 16312.6 tok/s | eval 128 tok 144.51 tok/s
+round3 qwen2.5:1.5b-instruct run5: prompt_eval 162 tok 11572.3 tok/s | eval 128 tok 145.81 tok/s
+round3 32 %, 2782 MHz
+round3 qwen2.5:3b-instruct run1: prompt_eval 162 tok 1603.2 tok/s | eval 128 tok 85.04 tok/s
+round3 qwen2.5:3b-instruct run2: prompt_eval 162 tok 11369.2 tok/s | eval 128 tok 85.55 tok/s
+round3 qwen2.5:3b-instruct run3: prompt_eval 162 tok 12418.6 tok/s | eval 128 tok 84.09 tok/s
+round3 qwen2.5:3b-instruct run4: prompt_eval 162 tok 8049.7 tok/s | eval 128 tok 83.69 tok/s
+round3 qwen2.5:3b-instruct run5: prompt_eval 162 tok 12172.2 tok/s | eval 128 tok 86.33 tok/s

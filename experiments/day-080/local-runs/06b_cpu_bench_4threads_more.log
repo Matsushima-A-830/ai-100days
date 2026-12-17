@@ -1,0 +1,42 @@
+### qwen2.5-1.5b-instruct nt=4 run3
+llama_perf_context_print: prompt eval time =     507.90 ms /   162 tokens (    3.14 ms per token,   318.96 tokens per second)
+llama_perf_context_print:        eval time =    3193.08 ms /   127 runs   (   25.14 ms per token,    39.77 tokens per second)
+llama_perf_context_print:       total time =    3758.56 ms /   289 tokens
+prompt_tokens=162 completion_tokens=128 wall_time_s=3.76
+overall tok/s (completion_tokens/wall_time) = 34.05
+peak RSS (ru_maxrss, KB on Linux) = 1883964
+### qwen2.5-3b-instruct nt=4 run3
+llama_perf_context_print: prompt eval time =     967.81 ms /   162 tokens (    5.97 ms per token,   167.39 tokens per second)
+llama_perf_context_print:        eval time =    5974.10 ms /   127 runs   (   47.04 ms per token,    21.26 tokens per second)
+llama_perf_context_print:       total time =    6997.01 ms /   289 tokens
+prompt_tokens=162 completion_tokens=128 wall_time_s=7.00
+overall tok/s (completion_tokens/wall_time) = 18.29
+peak RSS (ru_maxrss, KB on Linux) = 3554056
+### qwen2.5-1.5b-instruct nt=4 run4
+llama_perf_context_print: prompt eval time =     471.15 ms /   162 tokens (    2.91 ms per token,   343.84 tokens per second)
+llama_perf_context_print:        eval time =    3082.59 ms /   127 runs   (   24.27 ms per token,    41.20 tokens per second)
+llama_perf_context_print:       total time =    3606.88 ms /   289 tokens
+prompt_tokens=162 completion_tokens=128 wall_time_s=3.61
+overall tok/s (completion_tokens/wall_time) = 35.48
+peak RSS (ru_maxrss, KB on Linux) = 1883932
+### qwen2.5-3b-instruct nt=4 run4
+llama_perf_context_print: prompt eval time =     870.28 ms /   162 tokens (    5.37 ms per token,   186.15 tokens per second)
+llama_perf_context_print:        eval time =    5897.77 ms /   127 runs   (   46.44 ms per token,    21.53 tokens per second)
+llama_perf_context_print:       total time =    6818.23 ms /   289 tokens
+prompt_tokens=162 completion_tokens=128 wall_time_s=6.82
+overall tok/s (completion_tokens/wall_time) = 18.77
+peak RSS (ru_maxrss, KB on Linux) = 3554368
+### qwen2.5-1.5b-instruct nt=4 run5
+llama_perf_context_print: prompt eval time =     413.65 ms /   162 tokens (    2.55 ms per token,   391.64 tokens per second)
+llama_perf_context_print:        eval time =    3110.72 ms /   127 runs   (   24.49 ms per token,    40.83 tokens per second)
+llama_perf_context_print:       total time =    3578.44 ms /   289 tokens
+prompt_tokens=162 completion_tokens=128 wall_time_s=3.58
+overall tok/s (completion_tokens/wall_time) = 35.76
+peak RSS (ru_maxrss, KB on Linux) = 1883812
+### qwen2.5-3b-instruct nt=4 run5
+llama_perf_context_print: prompt eval time =     776.90 ms /   162 tokens (    4.80 ms per token,   208.52 tokens per second)
+llama_perf_context_print:        eval time =    5856.58 ms /   127 runs   (   46.11 ms per token,    21.69 tokens per second)
+llama_perf_context_print:       total time =    6685.28 ms /   289 tokens
+prompt_tokens=162 completion_tokens=128 wall_time_s=6.69
+overall tok/s (completion_tokens/wall_time) = 19.14
+peak RSS (ru_maxrss, KB on Linux) = 3554224

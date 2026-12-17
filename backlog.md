@@ -3092,7 +3092,7 @@
 - 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索した範囲ではZenn/Qiita/note上の記事は未検出。GIGAZINE・promptquorum.com等の日本語紹介記事は複数あり)
 - 検証難易度: 低。MITで追加の有料APIキー不要。GPU無しでも動作する(CPU環境として検出・推定される)。`brew install`/`uvx llmfit`等で導入後、自分のPC(またはRoutine環境)上で`llmfit recommend`の推奨結果と、実際にOllama/llama.cpp等でその推奨モデルを動かした際の実測tok/sを突き合わせる、という分かりやすいBefore/After(推定値 vs 実測値)の検証が6時間以内に完結する。
 - 見栄え: 高い。「ツールの予測tok/sと実測tok/sがどれだけ合っているか」という定量比較はシェアカード・解説動画どちらにも向く。実用ツール系として読者への再現のしやすさも高い。
-- 状態: 未選択
+- 状態: 採用済み(day-080)。Qwen2.5-1.5B/3B-Instruct(Q4_K_M)をCPUのみ・Routine環境で実測した結果、生成速度は実測が推定の2.5〜2.75倍速く、メモリ使用量は逆に推定の方が実測より25〜40%多かった。詳細は`experiments/day-080/`、記事は`articles/day-080-llmfit-estimate-vs-measured.md`。
 
 ### [2026-12-16] Nanbeige4.3-3B — 33BモデルからのOn-policy蒸留で学習した、4Bクラス最強を謳うループ型Transformerのエージェント特化モデル
 
