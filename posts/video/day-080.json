@@ -1,0 +1,130 @@
+{
+  "day": 80,
+  "project": "llmfit",
+  "slug": "llmfit",
+  "tagline": "A hardware fit checker for local LLMs, checked against real measurements",
+  "source_url": "github.com/AlexsJones/llmfit",
+  "license": "MIT",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 80: llmfit, a hardware fit checker for local LLMs, tested against real measurements on a CPU-only machine."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "Detects CPU, RAM and GPU",
+        "Scores thousands of GGUF models for fit",
+        "Estimates tokens per second and memory use"
+      ],
+      "narration": "llmfit detects your hardware, then estimates how fast and how much memory thousands of language models would need to run on it."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {
+          "id": "hw",
+          "label": "Hardware probe",
+          "sub": "CPU, RAM, GPU detect",
+          "pos": [0, 0],
+          "span": 2
+        },
+        {
+          "id": "db",
+          "label": "Model database",
+          "sub": "Hugging Face GGUF repos",
+          "pos": [0, 1]
+        },
+        {
+          "id": "est",
+          "label": "Estimator",
+          "sub": "cpu_constant method",
+          "pos": [1, 1]
+        },
+        {
+          "id": "rank",
+          "label": "Fit ranking",
+          "sub": "llmfit recommend",
+          "pos": [0, 2],
+          "span": 2
+        },
+        {
+          "id": "download",
+          "label": "GGUF download",
+          "sub": "Qwen2.5 1.5B / 3B, Q4_K_M",
+          "pos": [0, 3]
+        },
+        {
+          "id": "infer",
+          "label": "Local inference",
+          "sub": "llama-cpp-python, CPU only",
+          "pos": [1, 3]
+        }
+      ],
+      "edges": [
+        {
+          "from": "hw",
+          "to": "db",
+          "label": "match"
+        },
+        {
+          "from": "hw",
+          "to": "est",
+          "label": "specs"
+        },
+        {
+          "from": "db",
+          "to": "rank",
+          "label": "score"
+        },
+        {
+          "from": "est",
+          "to": "rank",
+          "label": "tok/s, GB"
+        },
+        {
+          "from": "rank",
+          "to": "download",
+          "label": "pick model"
+        },
+        {
+          "from": "download",
+          "to": "infer",
+          "label": "run"
+        }
+      ],
+      "steps": [
+        {
+          "focus": ["hw", "db", "est"],
+          "narration": "llmfit probes the CPU, RAM and GPU, then scores thousands of Hugging Face GGUF models with a simplified memory-bandwidth formula."
+        },
+        {
+          "focus": ["est", "rank"],
+          "narration": "It ranks every model by fit, speed and quality, and prints an estimated tokens-per-second number, labelled as an estimate, not a measurement."
+        },
+        {
+          "focus": ["download", "infer"],
+          "narration": "We downloaded two of those models and ran them for real with llama.cpp on the same CPU, with no GPU at all."
+        }
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "2.5x",
+      "caption": "Measured generation speed beat llmfit's own estimate by 2.5 to 2.75x on both models.",
+      "lines": [
+        "1.5B   est 9.5 tok/s -> measured 23.88",
+        "3B     est 4.9 tok/s -> measured 13.46",
+        "memory: estimate ran 25-40% HIGHER than actual"
+      ],
+      "narration": "For a 1.5 billion and a 3 billion parameter model, measured speed beat the estimate by two and a half to two point seven five times. Memory estimates went the other way, running 25 to 40 percent higher than what we actually used."
+    },
+    {
+      "type": "outro",
+      "narration": "Full logs and the write-up are linked below. Source: github dot com slash AlexsJones slash llmfit, MIT license."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+1
+00:00:00,000 --> 00:00:03,819
+Day 80: llmfit, a hardware fit checker for local LLMs,
+
+2
+00:00:03,819 --> 00:00:07,709
+tested against real measurements on a CPU-only machine.
+
+3
+00:00:08,159 --> 00:00:12,183
+llmfit detects your hardware, then estimates how fast and
+
+4
+00:00:12,183 --> 00:00:16,559
+how much memory thousands of language models would need to run
+
+5
+00:00:16,559 --> 00:00:16,983
+on it.
+
+6
+00:00:17,433 --> 00:00:20,194
+llmfit probes the CPU, RAM and GPU,
+
+7
+00:00:20,194 --> 00:00:24,612
+then scores thousands of Hugging Face GGUF models with a
+
+8
+00:00:24,612 --> 00:00:27,452
+simplified memory-bandwidth formula.
+
+9
+00:00:27,902 --> 00:00:30,772
+It ranks every model by fit, speed and quality,
+
+10
+00:00:30,772 --> 00:00:33,763
+and prints an estimated tokens-per-second number,
+
+11
+00:00:33,763 --> 00:00:36,389
+labelled as an estimate, not a measurement.
+
+12
+00:00:36,839 --> 00:00:39,715
+We downloaded two of those models and
+
+13
+00:00:39,715 --> 00:00:43,524
+ran them for real with llama.cpp on the same CPU,
+
+14
+00:00:43,524 --> 00:00:45,001
+with no GPU at all.
+
+15
+00:00:45,451 --> 00:00:48,910
+For a 1.5 billion and a 3 billion parameter model,
+
+16
+00:00:48,910 --> 00:00:51,886
+measured speed beat the estimate by two and
+
+17
+00:00:51,886 --> 00:00:54,446
+a half to two point seven five times.
+
+18
+00:00:54,446 --> 00:00:56,937
+Memory estimates went the other way,
+
+19
+00:00:56,937 --> 00:01:01,020
+running 25 to 40 percent higher than what we actually used.
+
+20
+00:01:01,470 --> 00:01:05,228
+Full logs and the write-up are linked below.
+
+21
+00:01:05,228 --> 00:01:09,756
+Source: github dot com slash AlexsJones slash llmfit,
+
+22
+00:01:09,756 --> 00:01:10,781
+MIT license.

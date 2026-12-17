@@ -1,0 +1,40 @@
+            {%- endif %}
+            {{- '\n<tool_call>\n{"name": "' }}
+            {{- tool_call.name }}
+            {{- '", "arguments": ' }}
+            {{- tool_call.arguments | tojson }}
+            {{- '}\n</tool_call>' }}
+        {%- endfor %}
+        {{- '<|im_end|>\n' }}
+    {%- elif message.role == "tool" %}
+        {%- if (loop.index0 == 0) or (messages[loop.index0 - 1].role != "tool") %}
+            {{- '<|im_start|>user' }}
+        {%- endif %}
+        {{- '\n<tool_response>\n' }}
+        {{- message.content }}
+        {{- '\n</tool_response>' }}
+        {%- if loop.last or (messages[loop.index0 + 1].role != "tool") %}
+            {{- '<|im_end|>\n' }}
+        {%- endif %}
+    {%- endif %}
+{%- endfor %}
+{%- if add_generation_prompt %}
+    {{- '<|im_start|>assistant\n' }}
+{%- endif %}
+
+Using chat eos_token: <|im_end|>
+Using chat bos_token: <|endoftext|>
+prompt tokens used: 162
+llama_perf_context_print:        load time =    2644.70 ms
+llama_perf_context_print: prompt eval time =    2644.43 ms /   162 tokens (   16.32 ms per token,    61.26 tokens per second)
+llama_perf_context_print:        eval time =    9434.11 ms /   127 runs   (   74.28 ms per token,    13.46 tokens per second)
+llama_perf_context_print:       total time =   12172.05 ms /   289 tokens
+llama_perf_context_print:    graphs reused =        125
+llama_perf_context_print:   graph reallocs =          0    /     0        (same size) / (changed size)
+
+=== bench.py summary ===
+prompt_tokens=162 completion_tokens=128 wall_time_s=12.17
+overall tok/s (completion_tokens/wall_time) = 10.52
+generated text (first 200 chars): ' Explain how a transformer language model works, in detail, covering attention, positional encoding, and training. Explain how a transformer language model works, in detail, covering attention, positi'
+peak RSS (ru_maxrss, KB on Linux) = 3551788
+~llama_context:        CPU compute buffer size is 321.7656 MiB, matches expectation of 321.7656 MiB
