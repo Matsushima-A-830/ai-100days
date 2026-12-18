@@ -1,0 +1,91 @@
+1
+00:00:00,000 --> 00:00:03,755
+Day 81: Decepticon, an autonomous red-team agent,
+
+2
+00:00:03,755 --> 00:00:07,663
+and the scope guardrail meant to keep it on target.
+
+3
+00:00:08,113 --> 00:00:12,265
+Decepticon runs sixteen specialist agents through a red-team
+
+4
+00:00:12,265 --> 00:00:14,618
+kill chain in an isolated sandbox.
+
+5
+00:00:14,618 --> 00:00:18,909
+Every target must pass an operator-approved scope check called
+
+6
+00:00:18,909 --> 00:00:19,186
+RoE.
+
+7
+00:00:19,186 --> 00:00:22,300
+We tested that check, not the attack tooling.
+
+8
+00:00:22,750 --> 00:00:26,541
+The operator writes an allow-list of in-scope targets.
+
+9
+00:00:26,541 --> 00:00:30,753
+Every agent target request passes through this one evaluator
+
+10
+00:00:30,753 --> 00:00:31,806
+function first.
+
+11
+00:00:32,256 --> 00:00:35,333
+A hardcoded forbidden list is checked first:
+
+12
+00:00:35,333 --> 00:00:37,291
+cloud metadata addresses and
+
+13
+00:00:37,291 --> 00:00:41,068
+sensitive domains like dot-gov are refused by default.
+
+14
+00:00:41,518 --> 00:00:44,254
+Only then does it match the scope rules.
+
+15
+00:00:44,254 --> 00:00:47,743
+Missing or malformed scope never defaults to allow;
+
+16
+00:00:47,743 --> 00:00:48,495
+it refuses.
+
+17
+00:00:48,945 --> 00:00:52,099
+We ran the project's own fail-closed test suite:
+
+18
+00:00:52,099 --> 00:00:54,071
+seventy-one cases, all passed.
+
+19
+00:00:54,071 --> 00:00:58,079
+Adding the cloud metadata address to the scope by mistake was
+
+20
+00:00:58,079 --> 00:01:01,693
+still refused, and so was a sensitive top-level domain.
+
+21
+00:01:02,143 --> 00:01:04,697
+Full write-up in Japanese on Zenn.
+
+22
+00:01:04,697 --> 00:01:09,279
+Source: github dot com slash BitterSecurity slash Decepticon,
+
+23
+00:01:09,279 --> 00:01:10,781
+Apache two point oh.
