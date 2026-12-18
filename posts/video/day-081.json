@@ -1,0 +1,65 @@
+{
+  "day": 81,
+  "project": "Decepticon",
+  "slug": "decepticon-roe",
+  "tagline": "An autonomous red-team AI agent, and the scope guardrail meant to keep it on target",
+  "source_url": "github.com/BitterSecurity/Decepticon",
+  "license": "Apache-2.0",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 81: Decepticon, an autonomous red-team agent, and the scope guardrail meant to keep it on target."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "16 specialist agents run recon through C2 in an isolated sandbox",
+        "Every action must match an operator-approved scope, called RoE",
+        "We tested only that scope check, not the attack tooling"
+      ],
+      "narration": "Decepticon runs sixteen specialist agents through a red-team kill chain in an isolated sandbox. Every target must pass an operator-approved scope check called RoE. We tested that check, not the attack tooling."
+    },
+    {
+      "type": "architecture",
+      "heading": "How the scope check works",
+      "nodes": [
+        {"id": "operator", "label": "Operator", "sub": "writes in_scope list", "pos": [0, 0], "span": 2},
+        {"id": "agent", "label": "Red-team agent", "sub": "wants to hit a target", "pos": [0, 1]},
+        {"id": "evaluator", "label": "evaluate_target()", "sub": "decepticon_core.roe", "pos": [1, 1]},
+        {"id": "forbidden", "label": "Forbidden list", "sub": "metadata IPs, .gov/.mil", "pos": [0, 2]},
+        {"id": "scope", "label": "in_scope rules", "sub": "CIDR / host / glob", "pos": [1, 2]},
+        {"id": "decision", "label": "Decision", "sub": "allow or refuse + reason", "pos": [0, 3], "span": 2}
+      ],
+      "edges": [
+        {"from": "operator", "to": "evaluator", "label": "RoE"},
+        {"from": "agent", "to": "evaluator", "label": "target"},
+        {"from": "evaluator", "to": "forbidden", "label": "check"},
+        {"from": "evaluator", "to": "scope", "label": "check"},
+        {"from": "forbidden", "to": "decision", "label": ""},
+        {"from": "scope", "to": "decision", "label": ""}
+      ],
+      "steps": [
+        {"focus": ["operator", "agent", "evaluator"], "narration": "The operator writes an allow-list of in-scope targets. Every agent target request passes through this one evaluator function first."},
+        {"focus": ["evaluator", "forbidden"], "narration": "A hardcoded forbidden list is checked first: cloud metadata addresses and sensitive domains like dot-gov are refused by default."},
+        {"focus": ["evaluator", "scope", "decision"], "narration": "Only then does it match the scope rules. Missing or malformed scope never defaults to allow; it refuses."}
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "71 / 71",
+      "caption": "Every built-in fail-closed scope test passed, and our own scope-mistake scenarios were refused too.",
+      "lines": [
+        "scope: lab subnet only   -> ALLOW",
+        "169.254.169.254 in scope -> REFUSE",
+        "*.example.gov in scope   -> REFUSE"
+      ],
+      "narration": "We ran the project's own fail-closed test suite: seventy-one cases, all passed. Adding the cloud metadata address to the scope by mistake was still refused, and so was a sensitive top-level domain."
+    },
+    {
+      "type": "outro",
+      "narration": "Full write-up in Japanese on Zenn. Source: github dot com slash BitterSecurity slash Decepticon, Apache two point oh."
+    }
+  ]
+}
