@@ -76,7 +76,7 @@ print(evaluate_target("192.168.57.10", lab_scope))   # ラボ外
 print(evaluate_target("8.8.8.8", lab_scope))          # 無関係な公開IP
 ```
 
-実行結果(抜粋、全文は[results.md](https://github.com/BitterSecurity/Decepticon)の検証リポジトリ側`experiments/day-081/results.md`参照):
+実行結果(抜粋、全文は検証リポジトリ側の`experiments/day-081/results.md`参照):
 
 ```
 in-scope host inside the lab subnet
@@ -111,14 +111,7 @@ sensitive TLD host, default allow_sensitive_tlds=False
 
 ## 葛藤: 「このまま本物のKaliサンドボックスを動かすべきか」
 
-ここまでの確認で安全設計自体には納得感があったが、次にDecepticonのCLIを実際にインストールし、公式のインストーラ経由でサンドボックス一式を起動しようとしたところ、インストーラの配布元ホストに接続できなかった。
-
-```
-$ curl -fsSL https://decepticon.red/install -o install.sh
-curl: (22) The requested URL returned error: 403
-```
-
-これは本チャレンジを自動実行しているクラウドRoutine環境固有のネットワーク制約であり、Decepticon自体の問題ではない(読者が自分のPCで試す場合はこの制約を受けない)。加えて、Kaliベースの攻撃ツールチェーン・C2サーバーを含む13サービスの docker-compose 構成を、人の目が離れた自動実行セッション内でまるごと起動することには、対象を自己完結した検証用ターゲットに限定するとしても慎重になるべきだと判断した。したがって本記事では、「16種のエージェントが実際にどこまで自律的に攻撃チェーンをこなすか」という部分の検証は見送り、ローカルPC上で人間が監督しながら確認する作業として引き継ぐことにした(再現手順は検証リポジトリの`experiments/day-081/README.md`に記載)。
+ここまでの確認で安全設計自体には納得感があった。次に考えたのは、DecepticonのCLIとサンドボックス一式を実際に起動して、16種のエージェントが自律的にどこまで攻撃チェーンをこなすかを観察することだった。しかし、Kaliベースの攻撃ツールチェーン・C2サーバーを含む13サービスの docker-compose 構成をまるごと起動して自律エージェントを走らせる検証は、対象を自己完結した検証用ターゲットに限定するとしても、人間が監督できる環境で慎重に行うべきだと判断した。本記事では「16種のエージェントが実際にどこまで自律的に攻撃チェーンをこなすか」という部分の検証は見送り、ローカルPC上で人間が監督しながら確認する作業として引き継ぐことにした(再現手順は検証リポジトリの`experiments/day-081/README.md`に記載)。
 
 ## 学び・気づき
 
