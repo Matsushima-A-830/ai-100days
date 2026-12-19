@@ -3147,3 +3147,40 @@
 - 検証難易度: 低〜中(Routine環境の制約に注意)。Apache-2.0で基本のローカルCLI利用に追加の有料APIキーは不要。Node.js 22.19+とFFmpegに加え、レンダラーがヘッドレスChromeを内部で起動してフレームキャプチャする設計のため、**Routineのクラウド実行環境にヘッドレスブラウザが入っていない場合は検証が進まない可能性が高い(Day 012と同種の制約)。** その場合はCLAUDE.mdの方針通りローカル検証にエスカレーションする。ローカルPC(ブラウザ環境あり)であれば`npx hyperframes init`→`render`で6時間以内に検証可能。
 - 見栄え: 高い。「HTMLのコンポジション記述→完成したMP4」のBefore/After比較は非常に分かりやすく、本チャレンジ自身が作っている解説動画(`tools/video/render.py`)との設計比較という自己言及的な切り口も作れる。ただし上記のブラウザ依存によりRoutine環境での完結が難しい可能性がある点を着手前に考慮する必要がある。
 - 状態: 未選択
+
+
+### [2026-12-18] google-gemini/gemini-skills — Google公式、Gemini API/SDK開発向けAgent Skillsライブラリ
+
+- 出典: https://github.com/google-gemini/gemini-skills (本日GitHub Trending Pythonで+711star/日、Googleブログ: https://developers.googleblog.com/closing-the-knowledge-gap-with-agent-skills/)
+- 概要: Google自身が公開した、Gemini API/SDK(Python/TypeScript)でのアプリ開発を支援するApache-2.0のAgent Skillsライブラリ。gemini-api-dev・gemini-api-cli・gemini-embeddings-rag・gemini-live-api-dev・gemini-omni-flash-api・genie-4-live-worldの6種を収録し、Claude Code/Cursor/Codex等からもプラグインとして導入できる。anthropicsのknowledge-work-plugins(day-013採用)と似た「公式スキル集の配布」という潮流が主要ベンダーに広がっている点が新規性。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(「Gemini Skills」という名称は消費者向けチャット機能〈Gems後継〉の解説記事と混同されやすく、本リポジトリ〈開発者向けAgent Skills〉自体を扱った日本語記事は検索した範囲では未検出)
+- 検証難易度: 低(Apache-2.0。`npx skills add google-gemini/gemini-skills --skill gemini-api-dev`、またはClaude Codeのプラグインマーケットプレイス経由で追加の有料APIキー無しで導入可能。Gemini APIには無料枠〈Gemini 2.x Flash系モデル〉があり、スキル未導入時と導入後でコード品質・無料枠API呼び出しコードの正しさがどう変わるかをBefore/After比較できる。GPU不要)
+- 見栄え: day-013のAnthropic公式Agent Skillsとの横並び比較(「同じ"スキルで知識のギャップを埋める"アプローチをGoogleがGemini API向けにどう実装したか」)が作りやすく、既存コンテンツとの連続性もある。
+- 状態: 未選択
+
+### [2026-12-18] digitalsamba/agent-video-toolkit(旧claude-code-video-toolkit) — コーディングエージェントに動画制作一式をやらせるOSSツールキット
+
+- 出典: https://github.com/digitalsamba/agent-video-toolkit (本日GitHub Trending Pythonで+11star/日。v0.31.0〈2026-11-29〉でClaude Code Video ToolkitからAgent Video Toolkitに改称し、Codex/OpenCode/Kiro CLIにも対応)
+- 概要: Claude Code等のコーディングエージェントに、Remotionベースの動画テンプレート・音声合成/音楽/画像生成・字幕・ラウドネス調整・縦型書き出し・YouTube公開までを一通りやらせるMITライセンスのツールキット。スプリントレビューや製品デモ等の定型テンプレートを多数収録する。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(issoh.co.jp等の日本語技術ブログでの紹介記事は確認できたが、Zenn/Qiita/note上の記事は検索した範囲では未検出)
+- 検証難易度: 低〜中(`examples/hello-world`での素のMP4レンダリングはAPIキー・GPU不要で確認可能。音声合成・画像/動画生成等のAI機能はModal等のクラウドGPUアカウント〈開発者は1本あたり数十円程度と報告〉かElevenLabs等の有料API前提のため、本チャレンジの「有料APIキー必須の候補を選ばない」方針に従い、AI生成機能部分は見送るか無料枠〈Modal Starterプランの月$30無料枠等〉の範囲に限定して検証する必要がある)
+- 見栄え: 本リポジトリ自身が「SNS用解説動画をコーディングエージェントに作らせる」方針(`tools/video/render.py`)を既に運用しているため、設計思想の比較記事が書きやすい。素のテンプレートレンダリング結果の動画はデモ映えする。
+- 状態: 未選択
+
+### [2026-12-18] Remembering Is Not Being Right — 長期稼働エージェントは「状態を保持する」が「正しいか検証しない」(論文+ベンチマーク)
+
+- 出典: https://huggingface.co/papers/2612.11030 (本日Hugging Face Daily Papers掲載、コード: https://github.com/R0k1e/vendor-onboarding)
+- 概要: 文脈窓を超えて稼働するエージェントは要約・ファイル書き出しで状態を保持するが、その状態が正しいままかを検証する既存ベンチマークが乏しいという問題意識から、メール対応業務を模した制御可能なテストベッド「Vendor Onboarding」を提案。4つのフロンティアモデル×4つのエージェントハーネスで検証し、(1)文脈が伸びるほど必要なアクションを見落とすモデルと、(2)自分が書いた記録・プログラムを含む誤った値に基づいて行動し続けるモデルという2種類の失敗パターンを報告。介入実験では「要約の圧縮」が(1)は解消するが(2)は解消せず、記録を後からこっそり書き換えてもエージェントは古い記録に従い続けることを示した。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索した範囲では日本語紹介記事は未検出)
+- 検証難易度: 中(コード公開済み〈github.com/R0k1e/vendor-onboarding〉。テストベッド自体はメールベースのシミュレーションでGPU不要だが、論文同様に複数モデル×複数ハーネスでの網羅比較は時間がかかるため、本チャレンジでは規模を縮小し、Claude Code自身や無料枠モデル1〜2種に絞って「エージェントが自分の古い記録を後から書き換えられた場合にどちらを信じるか」という中核実験のみを再現する方針が現実的)
+- 見栄え: 本リポジトリが扱ってきた「エージェントメモリ/長期コンテキスト」シリーズ(REMORY等)の最新作であり、「記録を書き換えたのに古い記録のまま行動を続けた」というBefore/Afterのログが直感的に見せやすい。
+- 状態: 未選択
+
+### [2026-12-18] 0x4m4/hexstrike-ai — 150種超のセキュリティツールをAIエージェントに操作させるMCPサーバー(高注目・day-081との重複に要注意)
+
+- 出典: https://github.com/0x4m4/hexstrike-ai (本日GitHub Trending Pythonで+521star/日、v6.0)
+- 概要: Claude/GPT/Copilot等のAIエージェントから150種以上の攻撃的セキュリティツールをMCP経由で呼び出させ、ペネトレーションテスト・脆弱性発見・バグバウンティ自動化を行わせるMITライセンスのMCPサーバー。12種以上の専門エージェントが複雑なワークフローを管理する設計。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(issoh.co.jp等の日本語技術ブログでの解説記事はあるがZenn/Qiita/note上の記事は検索した範囲では未検出)
+- 検証難易度: 中〜高(MIT。コード本体の更新は2025-09-19で止まっているとの指摘があり、APIサーバー側に認証が無く全インターフェースで待受するとの注意点もある。day-081のDecepticon同様、検証対象は自分が管理する隔離環境〈意図的に脆弱なデモ環境〉限定とし、それ以外のホスト・ネットワークには向けないという安全・倫理方針が前提になる。GPU不要だが、クラウドAPIキーは使わずローカルモデル等で代替する必要がある)
+- 見栄え: 「150種のツールをMCP経由でエージェントに操作させる」という設計はデモ映えするが、day-081(Decepticon)で直近に自律レッドチームエージェントを扱ったばかりのため、同系統のネタが連続することになる。選ぶ場合は「Decepticonとの違い〈フル自律エージェント vs MCPツールサーバー〉」を明確に打ち出す必要がある。優先度は他候補より低めでよい。
+- 状態: 未選択
