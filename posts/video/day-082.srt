@@ -1,0 +1,87 @@
+1
+00:00:00,000 --> 00:00:02,143
+Day 82: Agent Video Toolkit,
+
+2
+00:00:02,143 --> 00:00:06,198
+an open-source kit that lets a coding agent build and
+
+3
+00:00:06,198 --> 00:00:07,269
+render videos.
+
+4
+00:00:07,269 --> 00:00:10,101
+We rendered its zero-API-key example.
+
+5
+00:00:10,551 --> 00:00:14,248
+It gives a coding agent a set of React video templates built
+
+6
+00:00:14,248 --> 00:00:15,111
+with Remotion.
+
+7
+00:00:15,111 --> 00:00:18,746
+The agent edits a typed config file, and the paid AI voice,
+
+8
+00:00:18,746 --> 00:00:21,766
+image and music tools are optional extras on top.
+
+9
+00:00:22,216 --> 00:00:24,495
+We ran the no-API-key example.
+
+10
+00:00:24,495 --> 00:00:27,079
+A typed config file feeds text and
+
+11
+00:00:27,079 --> 00:00:31,562
+timing into React components arranged as a Remotion Series.
+
+12
+00:00:32,012 --> 00:00:36,061
+A headless Chromium browser draws each of the 750 frames as a
+
+13
+00:00:36,061 --> 00:00:39,779
+web page, the same way the browser would show it to you.
+
+14
+00:00:40,229 --> 00:00:43,650
+ffmpeg then encodes those frames into the final file,
+
+15
+00:00:43,650 --> 00:00:46,812
+finishing in about thirty seconds on our machine.
+
+16
+00:00:47,262 --> 00:00:50,381
+Installing took 6 seconds for 250 packages,
+
+17
+00:00:50,381 --> 00:00:53,935
+though npm audit flagged 8 known vulnerabilities,
+
+18
+00:00:53,935 --> 00:00:57,489
+one critical, all in Remotion's own dependencies.
+
+19
+00:00:57,489 --> 00:01:01,043
+The render itself finished clean in 30.5 seconds.
+
+20
+00:01:01,493 --> 00:01:05,588
+Full write-up, including how it compares to our own Python
+
+21
+00:01:05,588 --> 00:01:07,071
+renderer, is on Zenn.
+
+22
+00:01:07,071 --> 00:01:09,260
+Source on GitHub, MIT licensed.

@@ -1,0 +1,71 @@
+{
+  "day": 82,
+  "project": "Agent Video Toolkit",
+  "slug": "agent-video-toolkit",
+  "tagline": "An open-source toolkit that lets a coding agent script, build and render videos",
+  "source_url": "github.com/digitalsamba/agent-video-toolkit",
+  "license": "MIT",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 82: Agent Video Toolkit, an open-source kit that lets a coding agent build and render videos. We rendered its zero-API-key example."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "React templates built with Remotion",
+        "Agent edits a config, not raw code",
+        "AI voice, images and music are optional extras"
+      ],
+      "narration": "It gives a coding agent a set of React video templates built with Remotion. The agent edits a typed config file, and the paid AI voice, image and music tools are optional extras on top."
+    },
+    {
+      "type": "architecture",
+      "heading": "How hello-world renders",
+      "nodes": [
+        {"id": "config", "label": "Config", "sub": "sprintConfig (TypeScript)", "pos": [0, 0], "span": 2},
+        {"id": "composition", "label": "Composition", "sub": "React + Remotion Series", "pos": [0, 1], "span": 2},
+        {"id": "browser", "label": "Headless Chromium", "sub": "draws each frame as a web page", "pos": [0, 2]},
+        {"id": "ffmpeg", "label": "ffmpeg", "sub": "encodes the frames", "pos": [1, 2]},
+        {"id": "output", "label": "Output", "sub": "video.mp4, 25s, 1920x1080", "pos": [0, 3], "span": 2}
+      ],
+      "edges": [
+        {"from": "config", "to": "composition", "label": "content"},
+        {"from": "composition", "to": "browser", "label": "render"},
+        {"from": "browser", "to": "ffmpeg", "label": "frames"},
+        {"from": "ffmpeg", "to": "output", "label": "mux"}
+      ],
+      "steps": [
+        {
+          "focus": ["config", "composition"],
+          "narration": "We ran the no-API-key example. A typed config file feeds text and timing into React components arranged as a Remotion Series."
+        },
+        {
+          "focus": ["composition", "browser"],
+          "narration": "A headless Chromium browser draws each of the 750 frames as a web page, the same way the browser would show it to you."
+        },
+        {
+          "focus": ["browser", "ffmpeg", "output"],
+          "narration": "ffmpeg then encodes those frames into the final file, finishing in about thirty seconds on our machine."
+        }
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "30.5s",
+      "caption": "750 frames, 25 seconds at 30 fps, rendered and encoded to a 1.1 megabyte H.264 file.",
+      "lines": [
+        "npm install: 250 packages, 6s",
+        "npm audit: 8 vulns (1 critical)",
+        "ffprobe: h264 1920x1080 30fps 25.0s"
+      ],
+      "narration": "Installing took 6 seconds for 250 packages, though npm audit flagged 8 known vulnerabilities, one critical, all in Remotion's own dependencies. The render itself finished clean in 30.5 seconds."
+    },
+    {
+      "type": "outro",
+      "narration": "Full write-up, including how it compares to our own Python renderer, is on Zenn. Source on GitHub, MIT licensed."
+    }
+  ]
+}
