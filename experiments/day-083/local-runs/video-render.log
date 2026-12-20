@@ -1,0 +1,11 @@
+/home/matsu/workspace/ai-100days/tools/video/render.py:176: DeprecationWarning: The 'piper' package was renamed to 'piper_tts'; 'import piper' will stop working in piper 2.0
+  from piper import PiperVoice  # imported lazily so --no-tts/--check need no piper
+    0.0s  title        10.6s  Day 83. FreeToken, an edge-native Mixture-of-Experts engine 
+   10.6s  overview     10.6s  FreeToken serves giant Mixture-of-Experts models on hardware
+   21.2s  architecture  7.4s  A prompt arrives over an OpenAI-compatible API, and attentio
+   28.6s  architecture 10.7s  For every token a router picks 4 of 32 experts. FreeToken ke
+   39.3s  architecture  9.4s  A cache miss streams that expert over PCIe, so a 21 billion 
+   48.7s  finding      14.0s  On a 16 GB RTX 5060 Ti, gpt-oss-20b ran at about 42 tokens p
+   62.7s  outro         7.8s  Full write-up in Japanese on Zenn. Source and license on Git
+total 70.5s, 142 words (measured)
+wrote posts/video/day-083.mp4 (1.7 MB)

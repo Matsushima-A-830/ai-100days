@@ -1,0 +1,8 @@
+Failed to get device capability: SM 12.x requires CUDA >= 12.9.
+Failed to get device capability: SM 12.x requires CUDA >= 12.9.
+[2026-12-20|11:50:36|FrontendAPI] ERROR    Backend supervisor: RuntimeError: FlashInfer requires GPUs with sm75 or higher
+    check_cuda_arch()
+  File "/home/matsu/day083-work/.venv-ft/lib/python3.12/site-packages/flashinfer/jit/core.py", line 109, in check_cuda_arch
+    raise RuntimeError("FlashInfer requires GPUs with sm75 or higher")
+RuntimeError: FlashInfer requires GPUs with sm75 or higher
+[2026-12-20|11:50:46|FrontendAPI] ERROR    Backend worker is gone and cannot be restarted; stopping the API server

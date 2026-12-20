@@ -1,0 +1,263 @@
+[2026-12-20|11:52:55] INFO     Parsed arguments:
+ServerArgs(model_path='/home/matsu/day083-work/models/gpt-oss-20b', tp_info=DistributedInfo(rank=0, size=1), dtype=torch.bfloat16, hf_overrides={}, max_running_req=4, attention_backend='auto', kv_cache_dtype='auto', indexer_kv_dtype='auto', mamba_ssm_cache_dtype='float32', moe_strategy='auto', quant_backend=None, ple_backend='disk', embed_weights='gpu', online_quant=None, online_quant_modules=(), swa_decoder_replay='bounded', expert_load='auto', moe_cache_size=0, moe_cache_rate=None, moe_cache_auto=False, moe_cache_mem=None, moe_cache_scope='unified', moe_cache_split='equal', kv_reserve_tokens=8192, moe_cache_policy='lru', moe_prefill_overlap=True, moe_prefill_hit_d2d=False, moe_collect_stats=False, moe_cpu_threads=0, moe_cpu_layers=None, moe_hybrid_max_fetch=-1, moe_locked_fetch=-1.0, moe_locked_max_fetch=8, moe_host_pool='rank', cuda_graph_bs=None, cuda_graph_max_bs=None, page_size=1, memory_ratio=0.9, linear_state_cache_ratio=2.0, swa_full_tokens_ratio=None, swa_num_pages_override=None, distributed_timeout=60.0, use_dummy_weight=False, use_pynccl=True, speculative_algorithm=None, speculative_num_steps=0, speculative_draft_model_path=None, speculative_token_map=None, spec_slot_states=(), max_seq_len_override=None, num_page_override=None, num_token_override=None, mm=MultimodalConfig(disabled_encoders=frozenset(), embed_cache_device='cpu', encoder_weights='host', image_min_tokens=None, image_max_tokens=None, processor_kwargs={}), max_extend_tokens=8192, cache_type='radix', offline_mode=False, decode_log_interval=40, special_token_ckpt=False, _unique_suffix='.pid=3406086', server_host='127.0.0.1', server_port=1919, num_tokenizer=0, silent_output=False, shell_mode=False, served_model_name='gpt-oss-20b', tool_call_parser='gpt_oss', tokenizer_mode='hf', reasoning_parser='gpt_oss', sampling_defaults='model', max_output_tokens=None, enable_cache_report=True, enable_timings_report=True, anthropic_inline_system='auto', allowed_media_domains='', allowed_local_media_path='', cors_origins='tauri://localhost,http://tauri.localhost,http://localhost:1420', gpu=(), gpu_assigned=None)
+[2026-12-20|11:52:55|FrontendAPI] INFO     Default sampling config (source=framework): temperature=0.0, top_k=-1, top_p=1.0
+INFO:     Started server process [3406086]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:1919 (Press CTRL+C to quit)
+/home/matsu/day083-work/.venv-ft/lib/python3.12/site-packages/freetoken/engine/engine.py:1717: FutureWarning: torch.cuda._set_allocator_settings is deprecated. Use torch._C._accelerator_setAllocatorSettings instead.
+  torch.cuda.memory._set_allocator_settings("expandable_segments:True")
+[2026-12-20|11:52:59|core|rank=0] INFO     Enabled expandable_segments (override via PYTORCH_ALLOC_CONF)
+[2026-12-20|11:52:59|core|rank=0] INFO     Auto-selected attention backend: triton
+[2026-12-20|11:52:59|core|rank=0] INFO     Auto-selected MoE strategy: offload
+[2026-12-20|11:52:59|core|rank=0] INFO     No MoE cache sizing flag given; defaulting to --moe-cache-auto for auto-selected strategy 'offload'
+[2026-12-20|11:52:59|core|rank=0] INFO     Resolved config: moe_strategy='offload', attention_backend='triton', cache_type='swa_radix', page_size=1
+[2026-12-20|11:52:59|core|rank=0] INFO     Free memory before loading model: 14.79 GiB
+[2026-12-20|11:53:01|core|rank=0] INFO     kernel triton_gptoss selected; skipped triton: standard MXFP4 kernel reads the concatenated gate|up row order
+[2026-12-20|11:53:09|core|rank=0] INFO     MoE experts: mxfp4 via triton_gptoss
+[2026-12-20|11:53:09|core|rank=0] INFO     expert banks: slow path (serial build)
+[2026-12-20|11:53:16|core|rank=0] INFO     --moe-cache-auto resolved moe_cache_size=768 num_pages=11692 (prefill_overlap=True)
+[2026-12-20|11:53:17|core|rank=0] INFO     Allocating 11692 tokens for KV cache, K + V = 0.36 GiB
+[2026-12-20|11:53:17|core|rank=0] INFO     Free memory after initialization: 0.00 GiB
+[2026-12-20|11:53:17|core|rank=0] INFO     Start capturing CUDA graphs with sizes: [1, 2, 4]
+[2026-12-20|11:53:17|core|rank=0] INFO     Free GPU memory before capturing CUDA graphs: 0.00 GiB
+[2026-12-20|11:53:26|core|rank=0] INFO     Free GPU memory after capturing CUDA graphs: 0.16 GiB
+[2026-12-20|11:53:30|core|rank=0] INFO     Prefill warmup complete for lengths [80, 128] in 3.735 s
+[2026-12-20|11:53:31|core|rank=0] INFO     torch CPU threads: 8 -> 1 for serving (set OMP_NUM_THREADS to override)
+[2026-12-20|11:53:31|FrontendAPI] INFO     API server is ready to serve on 127.0.0.1:1919
+[2026-12-20|11:53:31|core|rank=0] INFO     Scheduler is idle, waiting for new reqs...
+[2026-12-20|11:53:48] INFO     reasoning-effort profile: supported=['high', 'low', 'max', 'medium', 'minimal', 'none', 'xhigh'] default=medium
+INFO:     127.0.0.1:53214 - "GET /v1/models HTTP/1.1" 200 OK
+[2026-12-20|11:53:57|core|rank=0] INFO     Prefill batch, #new-seq: 1, #new-token: 81, #cached-token: 0, token usage: 0.01, #swa-token: 82/2338, swa usage: 0.04, #running-req: 1, #queue-req: 0, input throughput (token/s): 2.92
+[2026-12-20|11:53:58|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 122, token usage: 0.01, #swa-token: 122/2338, swa usage: 0.05, gen throughput (token/s): 1.36, #queue-req: 0
+[2026-12-20|11:53:59|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 162, token usage: 0.01, #swa-token: 162/2338, swa usage: 0.07, gen throughput (token/s): 38.66, #queue-req: 0
+[2026-12-20|11:54:00|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 202, token usage: 0.02, #swa-token: 202/2338, swa usage: 0.09, gen throughput (token/s): 40.07, #queue-req: 0
+INFO:     127.0.0.1:42164 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-12-20|11:54:01|core|rank=0] INFO     Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:40172 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40186 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-20|11:54:25|core|rank=0] INFO     Prefill batch, #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.04, #swa-token: 144/2338, swa usage: 0.06, #running-req: 1, #queue-req: 0, input throughput (token/s): 16.51
+[2026-12-20|11:54:26|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 534, token usage: 0.05, #swa-token: 165/2338, swa usage: 0.07, gen throughput (token/s): 1.43, #queue-req: 0
+[2026-12-20|11:54:27|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 574, token usage: 0.05, #swa-token: 205/2338, swa usage: 0.09, gen throughput (token/s): 42.84, #queue-req: 0
+[2026-12-20|11:54:28|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 614, token usage: 0.05, #swa-token: 245/2338, swa usage: 0.10, gen throughput (token/s): 43.13, #queue-req: 0
+[2026-12-20|11:54:29|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 654, token usage: 0.06, #swa-token: 285/2338, swa usage: 0.12, gen throughput (token/s): 41.60, #queue-req: 0
+[2026-12-20|11:54:30|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 694, token usage: 0.06, #swa-token: 325/2338, swa usage: 0.14, gen throughput (token/s): 43.94, #queue-req: 0
+[2026-12-20|11:54:31|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 734, token usage: 0.06, #swa-token: 365/2338, swa usage: 0.16, gen throughput (token/s): 44.61, #queue-req: 0
+[2026-12-20|11:54:31|core|rank=0] INFO     Scheduler is idle, waiting for new reqs...
+[2026-12-20|11:54:31|core|rank=0] INFO     Cache flushed: 987 prefix-cache tokens freed
+[2026-12-20|11:54:31|core|rank=0] INFO     Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:40792 - "POST /v1/cache/flush?timeout=60 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40794 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-20|11:54:32|core|rank=0] INFO     Prefill batch, #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.04, #swa-token: 144/2338, swa usage: 0.06, #running-req: 1, #queue-req: 0, input throughput (token/s): 79.49
+[2026-12-20|11:54:32|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 519, token usage: 0.04, #swa-token: 150/2338, swa usage: 0.06, gen throughput (token/s): 28.26, #queue-req: 0
+[2026-12-20|11:54:33|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 559, token usage: 0.05, #swa-token: 190/2338, swa usage: 0.08, gen throughput (token/s): 41.73, #queue-req: 0
+[2026-12-20|11:54:34|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 599, token usage: 0.05, #swa-token: 230/2338, swa usage: 0.10, gen throughput (token/s): 44.20, #queue-req: 0
+[2026-12-20|11:54:35|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 639, token usage: 0.05, #swa-token: 270/2338, swa usage: 0.12, gen throughput (token/s): 44.68, #queue-req: 0
+[2026-12-20|11:54:36|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 679, token usage: 0.06, #swa-token: 310/2338, swa usage: 0.13, gen throughput (token/s): 45.31, #queue-req: 0
+[2026-12-20|11:54:37|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 719, token usage: 0.06, #swa-token: 350/2338, swa usage: 0.15, gen throughput (token/s): 42.07, #queue-req: 0
+[2026-12-20|11:54:38|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 759, token usage: 0.06, #swa-token: 390/2338, swa usage: 0.17, gen throughput (token/s): 40.61, #queue-req: 0
+[2026-12-20|11:54:38|core|rank=0] INFO     Scheduler is idle, waiting for new reqs...
+[2026-12-20|11:54:38|core|rank=0] INFO     Cache flushed: 767 prefix-cache tokens freed
+[2026-12-20|11:54:38|core|rank=0] INFO     Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:48562 - "POST /v1/cache/flush?timeout=60 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48578 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-20|11:54:38|core|rank=0] INFO     Prefill batch, #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.04, #swa-token: 144/2338, swa usage: 0.06, #running-req: 1, #queue-req: 0, input throughput (token/s): 78.11
+[2026-12-20|11:54:39|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 544, token usage: 0.05, #swa-token: 175/2338, swa usage: 0.07, gen throughput (token/s): 25.65, #queue-req: 0
+[2026-12-20|11:54:40|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 584, token usage: 0.05, #swa-token: 215/2338, swa usage: 0.09, gen throughput (token/s): 46.06, #queue-req: 0
+[2026-12-20|11:54:41|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 624, token usage: 0.05, #swa-token: 255/2338, swa usage: 0.11, gen throughput (token/s): 42.95, #queue-req: 0
+[2026-12-20|11:54:42|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 664, token usage: 0.06, #swa-token: 295/2338, swa usage: 0.13, gen throughput (token/s): 40.79, #queue-req: 0
+[2026-12-20|11:54:43|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 704, token usage: 0.06, #swa-token: 335/2338, swa usage: 0.14, gen throughput (token/s): 42.32, #queue-req: 0
+[2026-12-20|11:54:44|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 744, token usage: 0.06, #swa-token: 375/2338, swa usage: 0.16, gen throughput (token/s): 42.72, #queue-req: 0
+[2026-12-20|11:54:44|core|rank=0] INFO     Scheduler is idle, waiting for new reqs...
+[2026-12-20|11:54:44|core|rank=0] INFO     Cache flushed: 767 prefix-cache tokens freed
+[2026-12-20|11:54:44|core|rank=0] INFO     Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:48590 - "POST /v1/cache/flush?timeout=60 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48594 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-20|11:54:45|core|rank=0] INFO     Prefill batch, #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.04, #swa-token: 144/2338, swa usage: 0.06, #running-req: 1, #queue-req: 0, input throughput (token/s): 79.08
+[2026-12-20|11:54:45|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 529, token usage: 0.05, #swa-token: 160/2338, swa usage: 0.07, gen throughput (token/s): 27.07, #queue-req: 0
+[2026-12-20|11:54:46|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 569, token usage: 0.05, #swa-token: 200/2338, swa usage: 0.09, gen throughput (token/s): 43.21, #queue-req: 0
+[2026-12-20|11:54:47|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 609, token usage: 0.05, #swa-token: 240/2338, swa usage: 0.10, gen throughput (token/s): 42.52, #queue-req: 0
+[2026-12-20|11:54:48|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 649, token usage: 0.06, #swa-token: 280/2338, swa usage: 0.12, gen throughput (token/s): 41.98, #queue-req: 0
+[2026-12-20|11:54:49|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 689, token usage: 0.06, #swa-token: 320/2338, swa usage: 0.14, gen throughput (token/s): 42.86, #queue-req: 0
+[2026-12-20|11:54:50|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 729, token usage: 0.06, #swa-token: 360/2338, swa usage: 0.15, gen throughput (token/s): 43.87, #queue-req: 0
+[2026-12-20|11:54:51|core|rank=0] INFO     Scheduler is idle, waiting for new reqs...
+[2026-12-20|11:54:51|core|rank=0] INFO     Cache flushed: 767 prefix-cache tokens freed
+[2026-12-20|11:54:51|core|rank=0] INFO     Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:49670 - "POST /v1/cache/flush?timeout=60 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49678 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-20|11:54:51|core|rank=0] INFO     Prefill batch, #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.04, #swa-token: 144/2338, swa usage: 0.06, #running-req: 1, #queue-req: 0, input throughput (token/s): 79.21
+[2026-12-20|11:54:51|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 514, token usage: 0.04, #swa-token: 145/2338, swa usage: 0.06, gen throughput (token/s): 28.40, #queue-req: 0
+[2026-12-20|11:54:52|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 554, token usage: 0.05, #swa-token: 185/2338, swa usage: 0.08, gen throughput (token/s): 38.91, #queue-req: 0
+[2026-12-20|11:54:51|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 594, token usage: 0.05, #swa-token: 225/2338, swa usage: 0.10, gen throughput (token/s): 42.21, #queue-req: 0
+[2026-12-20|11:54:52|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 634, token usage: 0.05, #swa-token: 265/2338, swa usage: 0.11, gen throughput (token/s): 41.42, #queue-req: 0
+[2026-12-20|11:54:53|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 674, token usage: 0.06, #swa-token: 305/2338, swa usage: 0.13, gen throughput (token/s): 39.21, #queue-req: 0
+[2026-12-20|11:54:54|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 714, token usage: 0.06, #swa-token: 345/2338, swa usage: 0.15, gen throughput (token/s): 40.36, #queue-req: 0
+[2026-12-20|11:54:55|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 754, token usage: 0.06, #swa-token: 385/2338, swa usage: 0.16, gen throughput (token/s): 40.76, #queue-req: 0
+[2026-12-20|11:54:55|core|rank=0] INFO     Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:36700 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36724 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-12-20|11:55:13|core|rank=0] INFO     Prefill batch, #new-seq: 1, #new-token: 145, #cached-token: 0, token usage: 0.01, #swa-token: 144/2338, swa usage: 0.06, #running-req: 1, #queue-req: 0, input throughput (token/s): 6.05
+[2026-12-20|11:55:13|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 172, token usage: 0.01, #swa-token: 170/2338, swa usage: 0.07, gen throughput (token/s): 2.14, #queue-req: 0
+[2026-12-20|11:55:14|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 212, token usage: 0.02, #swa-token: 210/2338, swa usage: 0.09, gen throughput (token/s): 43.05, #queue-req: 0
+[2026-12-20|11:55:15|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 252, token usage: 0.02, #swa-token: 250/2338, swa usage: 0.11, gen throughput (token/s): 40.13, #queue-req: 0
+[2026-12-20|11:55:16|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 292, token usage: 0.02, #swa-token: 290/2338, swa usage: 0.12, gen throughput (token/s): 41.28, #queue-req: 0
+[2026-12-20|11:55:17|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 332, token usage: 0.03, #swa-token: 330/2338, swa usage: 0.14, gen throughput (token/s): 42.23, #queue-req: 0
+[2026-12-20|11:55:18|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 372, token usage: 0.03, #swa-token: 370/2338, swa usage: 0.16, gen throughput (token/s): 40.10, #queue-req: 0
+[2026-12-20|11:55:19|core|rank=0] INFO     Scheduler is idle, waiting for new reqs...
+[2026-12-20|11:55:19|core|rank=0] INFO     Cache flushed: 1167 prefix-cache tokens freed
+[2026-12-20|11:55:19|core|rank=0] INFO     Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:50840 - "POST /v1/cache/flush?timeout=60 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50856 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-12-20|11:55:19|core|rank=0] INFO     Prefill batch, #new-seq: 1, #new-token: 145, #cached-token: 0, token usage: 0.01, #swa-token: 144/2338, swa usage: 0.06, #running-req: 1, #queue-req: 0, input throughput (token/s): 21.72
+[2026-12-20|11:55:20|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 157, token usage: 0.01, #swa-token: 155/2338, swa usage: 0.07, gen throughput (token/s): 27.02, #queue-req: 0
+[2026-12-20|11:55:21|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 197, token usage: 0.02, #swa-token: 195/2338, swa usage: 0.08, gen throughput (token/s): 40.95, #queue-req: 0
+[2026-12-20|11:55:22|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 237, token usage: 0.02, #swa-token: 235/2338, swa usage: 0.10, gen throughput (token/s): 41.51, #queue-req: 0
+[2026-12-20|11:55:20|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 277, token usage: 0.02, #swa-token: 275/2338, swa usage: 0.12, gen throughput (token/s): 41.20, #queue-req: 0
+[2026-12-20|11:55:21|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 317, token usage: 0.03, #swa-token: 315/2338, swa usage: 0.13, gen throughput (token/s): 43.06, #queue-req: 0
+[2026-12-20|11:55:22|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 357, token usage: 0.03, #swa-token: 355/2338, swa usage: 0.15, gen throughput (token/s): 46.59, #queue-req: 0
+[2026-12-20|11:55:23|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 397, token usage: 0.03, #swa-token: 395/2338, swa usage: 0.17, gen throughput (token/s): 44.65, #queue-req: 0
+[2026-12-20|11:55:24|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 437, token usage: 0.04, #swa-token: 307/2338, swa usage: 0.13, gen throughput (token/s): 40.76, #queue-req: 0
+[2026-12-20|11:55:24|core|rank=0] INFO     Scheduler is idle, waiting for new reqs...
+[2026-12-20|11:55:24|core|rank=0] INFO     Cache flushed: 438 prefix-cache tokens freed
+[2026-12-20|11:55:24|core|rank=0] INFO     Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:38168 - "POST /v1/cache/flush?timeout=60 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38174 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-12-20|11:55:25|core|rank=0] INFO     Prefill batch, #new-seq: 1, #new-token: 108, #cached-token: 0, token usage: 0.01, #swa-token: 109/2338, swa usage: 0.05, #running-req: 1, #queue-req: 0, input throughput (token/s): 14.09
+[2026-12-20|11:55:26|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 147, token usage: 0.01, #swa-token: 147/2338, swa usage: 0.06, gen throughput (token/s): 23.76, #queue-req: 0
+[2026-12-20|11:55:26|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 187, token usage: 0.02, #swa-token: 187/2338, swa usage: 0.08, gen throughput (token/s): 41.67, #queue-req: 0
+[2026-12-20|11:55:27|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 227, token usage: 0.02, #swa-token: 227/2338, swa usage: 0.10, gen throughput (token/s): 45.25, #queue-req: 0
+[2026-12-20|11:55:28|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 267, token usage: 0.02, #swa-token: 267/2338, swa usage: 0.11, gen throughput (token/s): 43.08, #queue-req: 0
+[2026-12-20|11:55:29|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 307, token usage: 0.03, #swa-token: 307/2338, swa usage: 0.13, gen throughput (token/s): 45.53, #queue-req: 0
+[2026-12-20|11:55:30|core|rank=0] INFO     Decode batch, #running-req: 0, #token: 0, token usage: 0.00, #swa-token: 0/2338, swa usage: 0.00, gen throughput (token/s): 45.13, #queue-req: 0
+[2026-12-20|11:55:30|core|rank=0] INFO     Scheduler is idle, waiting for new reqs...
+[2026-12-20|11:55:30|core|rank=0] INFO     Cache flushed: 347 prefix-cache tokens freed
+[2026-12-20|11:55:30|core|rank=0] INFO     Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:38190 - "POST /v1/cache/flush?timeout=60 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38192 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-12-20|11:55:31|core|rank=0] INFO     Prefill batch, #new-seq: 1, #new-token: 131, #cached-token: 0, token usage: 0.01, #swa-token: 132/2338, swa usage: 0.06, #running-req: 1, #queue-req: 0, input throughput (token/s): 22.05
+[2026-12-20|11:55:32|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 171, token usage: 0.01, #swa-token: 171/2338, swa usage: 0.07, gen throughput (token/s): 28.01, #queue-req: 0
+[2026-12-20|11:55:32|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 211, token usage: 0.02, #swa-token: 211/2338, swa usage: 0.09, gen throughput (token/s): 41.14, #queue-req: 0
+[2026-12-20|11:55:33|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 251, token usage: 0.02, #swa-token: 251/2338, swa usage: 0.11, gen throughput (token/s): 40.68, #queue-req: 0
+[2026-12-20|11:55:34|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 291, token usage: 0.02, #swa-token: 291/2338, swa usage: 0.12, gen throughput (token/s): 42.08, #queue-req: 0
+[2026-12-20|11:55:35|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 331, token usage: 0.03, #swa-token: 331/2338, swa usage: 0.14, gen throughput (token/s): 44.92, #queue-req: 0
+[2026-12-20|11:55:36|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 371, token usage: 0.03, #swa-token: 371/2338, swa usage: 0.16, gen throughput (token/s): 43.73, #queue-req: 0
+[2026-12-20|11:55:37|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 411, token usage: 0.04, #swa-token: 283/2338, swa usage: 0.12, gen throughput (token/s): 44.50, #queue-req: 0
+[2026-12-20|11:55:38|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 451, token usage: 0.04, #swa-token: 323/2338, swa usage: 0.14, gen throughput (token/s): 44.28, #queue-req: 0
+[2026-12-20|11:55:39|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 491, token usage: 0.04, #swa-token: 363/2338, swa usage: 0.16, gen throughput (token/s): 44.15, #queue-req: 0
+[2026-12-20|11:55:40|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 531, token usage: 0.05, #swa-token: 275/2338, swa usage: 0.12, gen throughput (token/s): 40.29, #queue-req: 0
+[2026-12-20|11:55:41|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 571, token usage: 0.05, #swa-token: 315/2338, swa usage: 0.13, gen throughput (token/s): 41.59, #queue-req: 0
+[2026-12-20|11:55:42|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 611, token usage: 0.05, #swa-token: 355/2338, swa usage: 0.15, gen throughput (token/s): 39.59, #queue-req: 0
+[2026-12-20|11:55:43|core|rank=0] INFO     Scheduler is idle, waiting for new reqs...
+[2026-12-20|11:55:43|core|rank=0] INFO     Cache flushed: 642 prefix-cache tokens freed
+[2026-12-20|11:55:43|core|rank=0] INFO     Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:42088 - "POST /v1/cache/flush?timeout=60 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42102 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-12-20|11:55:43|core|rank=0] INFO     Prefill batch, #new-seq: 1, #new-token: 116, #cached-token: 0, token usage: 0.01, #swa-token: 117/2338, swa usage: 0.05, #running-req: 1, #queue-req: 0, input throughput (token/s): 9.22
+[2026-12-20|11:55:43|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 125, token usage: 0.01, #swa-token: 125/2338, swa usage: 0.05, gen throughput (token/s): 26.91, #queue-req: 0
+[2026-12-20|11:55:44|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 165, token usage: 0.01, #swa-token: 165/2338, swa usage: 0.07, gen throughput (token/s): 40.40, #queue-req: 0
+[2026-12-20|11:55:45|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 205, token usage: 0.02, #swa-token: 205/2338, swa usage: 0.09, gen throughput (token/s): 42.19, #queue-req: 0
+[2026-12-20|11:55:46|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 245, token usage: 0.02, #swa-token: 245/2338, swa usage: 0.10, gen throughput (token/s): 44.31, #queue-req: 0
+[2026-12-20|11:55:47|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 285, token usage: 0.02, #swa-token: 285/2338, swa usage: 0.12, gen throughput (token/s): 42.44, #queue-req: 0
+[2026-12-20|11:55:48|core|rank=0] INFO     Scheduler is idle, waiting for new reqs...
+[2026-12-20|11:55:48|core|rank=0] INFO     Cache flushed: 320 prefix-cache tokens freed
+[2026-12-20|11:55:48|core|rank=0] INFO     Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:42114 - "POST /v1/cache/flush?timeout=60 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42126 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-12-20|11:55:49|core|rank=0] INFO     Prefill batch, #new-seq: 1, #new-token: 189, #cached-token: 0, token usage: 0.02, #swa-token: 144/2338, swa usage: 0.06, #running-req: 1, #queue-req: 0, input throughput (token/s): 35.17
+[2026-12-20|11:55:49|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 194, token usage: 0.02, #swa-token: 148/2338, swa usage: 0.06, gen throughput (token/s): 26.63, #queue-req: 0
+[2026-12-20|11:55:50|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 234, token usage: 0.02, #swa-token: 188/2338, swa usage: 0.08, gen throughput (token/s): 39.99, #queue-req: 0
+[2026-12-20|11:55:51|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 274, token usage: 0.02, #swa-token: 228/2338, swa usage: 0.10, gen throughput (token/s): 41.58, #queue-req: 0
+[2026-12-20|11:55:52|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 314, token usage: 0.03, #swa-token: 268/2338, swa usage: 0.11, gen throughput (token/s): 39.12, #queue-req: 0
+[2026-12-20|11:55:50|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 354, token usage: 0.03, #swa-token: 308/2338, swa usage: 0.13, gen throughput (token/s): 41.60, #queue-req: 0
+[2026-12-20|11:55:51|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 394, token usage: 0.03, #swa-token: 348/2338, swa usage: 0.15, gen throughput (token/s): 41.58, #queue-req: 0
+[2026-12-20|11:55:52|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 434, token usage: 0.04, #swa-token: 388/2338, swa usage: 0.17, gen throughput (token/s): 45.15, #queue-req: 0
+[2026-12-20|11:55:53|core|rank=0] INFO     Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:36062 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36078 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36094 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36096 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36108 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-12-20|11:56:17|core|rank=0] INFO     Prefill batch, #new-seq: 1, #new-token: 145, #cached-token: 0, token usage: 0.04, #swa-token: 499/2338, swa usage: 0.21, #running-req: 4, #queue-req: 0, input throughput (token/s): 4.68
+[2026-12-20|11:56:17|core|rank=0] INFO     Prefill batch, #new-seq: 3, #new-token: 355, #cached-token: 0, token usage: 0.03, #swa-token: 312/2338, swa usage: 0.13, #running-req: 4, #queue-req: 0, input throughput (token/s): 3422.68
+[2026-12-20|11:56:18|core|rank=0] INFO     Decode batch, #running-req: 4, #token: 356, token usage: 0.03, #swa-token: 356/2338, swa usage: 0.15, gen throughput (token/s): 2.84, #queue-req: 0
+[2026-12-20|11:56:20|core|rank=0] INFO     Decode batch, #running-req: 4, #token: 516, token usage: 0.04, #swa-token: 516/2338, swa usage: 0.22, gen throughput (token/s): 74.82, #queue-req: 0
+[2026-12-20|11:56:20|core|rank=0] INFO     Decode batch, #running-req: 4, #token: 676, token usage: 0.06, #swa-token: 676/2338, swa usage: 0.29, gen throughput (token/s): 74.72, #queue-req: 0
+[2026-12-20|11:56:22|core|rank=0] INFO     Decode batch, #running-req: 4, #token: 836, token usage: 0.07, #swa-token: 836/2338, swa usage: 0.36, gen throughput (token/s): 70.71, #queue-req: 0
+[2026-12-20|11:56:24|core|rank=0] INFO     Decode batch, #running-req: 4, #token: 996, token usage: 0.09, #swa-token: 996/2338, swa usage: 0.43, gen throughput (token/s): 72.70, #queue-req: 0
+[2026-12-20|11:56:26|core|rank=0] INFO     Decode batch, #running-req: 4, #token: 1156, token usage: 0.10, #swa-token: 1156/2338, swa usage: 0.49, gen throughput (token/s): 69.56, #queue-req: 0
+[2026-12-20|11:56:29|core|rank=0] INFO     Decode batch, #running-req: 3, #token: 1012, token usage: 0.09, #swa-token: 1012/2338, swa usage: 0.43, gen throughput (token/s): 52.64, #queue-req: 0
+[2026-12-20|11:56:29|core|rank=0] INFO     Scheduler is idle, waiting for new reqs...
+[2026-12-20|11:56:29|core|rank=0] INFO     Cache flushed: 1686 prefix-cache tokens freed
+[2026-12-20|11:56:29|core|rank=0] INFO     Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:51002 - "POST /v1/cache/flush?timeout=60 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51008 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51012 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51028 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51036 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-12-20|11:56:30|core|rank=0] INFO     Prefill batch, #new-seq: 1, #new-token: 108, #cached-token: 0, token usage: 0.04, #swa-token: 500/2338, swa usage: 0.21, #running-req: 4, #queue-req: 0, input throughput (token/s): 7.17
+[2026-12-20|11:56:30|core|rank=0] INFO     Prefill batch, #new-seq: 3, #new-token: 392, #cached-token: 0, token usage: 0.03, #swa-token: 312/2338, swa usage: 0.13, #running-req: 4, #queue-req: 0, input throughput (token/s): 3106.77
+[2026-12-20|11:56:32|core|rank=0] INFO     Decode batch, #running-req: 4, #token: 456, token usage: 0.04, #swa-token: 456/2338, swa usage: 0.20, gen throughput (token/s): 49.13, #queue-req: 0
+[2026-12-20|11:56:34|core|rank=0] INFO     Decode batch, #running-req: 4, #token: 616, token usage: 0.05, #swa-token: 616/2338, swa usage: 0.26, gen throughput (token/s): 69.95, #queue-req: 0
+[2026-12-20|11:56:36|core|rank=0] INFO     Decode batch, #running-req: 4, #token: 776, token usage: 0.07, #swa-token: 776/2338, swa usage: 0.33, gen throughput (token/s): 72.24, #queue-req: 0
+[2026-12-20|11:56:39|core|rank=0] INFO     Decode batch, #running-req: 4, #token: 936, token usage: 0.08, #swa-token: 936/2338, swa usage: 0.40, gen throughput (token/s): 68.59, #queue-req: 0
+[2026-12-20|11:56:41|core|rank=0] INFO     Decode batch, #running-req: 4, #token: 1096, token usage: 0.09, #swa-token: 1096/2338, swa usage: 0.47, gen throughput (token/s): 72.14, #queue-req: 0
+[2026-12-20|11:56:43|core|rank=0] INFO     Decode batch, #running-req: 2, #token: 686, token usage: 0.06, #swa-token: 684/2338, swa usage: 0.29, gen throughput (token/s): 59.23, #queue-req: 0
+[2026-12-20|11:56:44|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 408, token usage: 0.03, #swa-token: 278/2338, swa usage: 0.12, gen throughput (token/s): 58.32, #queue-req: 0
+[2026-12-20|11:56:45|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 448, token usage: 0.04, #swa-token: 318/2338, swa usage: 0.14, gen throughput (token/s): 41.15, #queue-req: 0
+[2026-12-20|11:56:46|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 488, token usage: 0.04, #swa-token: 358/2338, swa usage: 0.15, gen throughput (token/s): 41.15, #queue-req: 0
+[2026-12-20|11:56:47|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 528, token usage: 0.05, #swa-token: 270/2338, swa usage: 0.12, gen throughput (token/s): 41.97, #queue-req: 0
+[2026-12-20|11:56:48|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 568, token usage: 0.05, #swa-token: 310/2338, swa usage: 0.13, gen throughput (token/s): 40.89, #queue-req: 0
+[2026-12-20|11:56:49|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 608, token usage: 0.05, #swa-token: 350/2338, swa usage: 0.15, gen throughput (token/s): 41.83, #queue-req: 0
+[2026-12-20|11:56:50|core|rank=0] INFO     Scheduler is idle, waiting for new reqs...
+[2026-12-20|11:56:50|core|rank=0] INFO     Cache flushed: 1528 prefix-cache tokens freed
+[2026-12-20|11:56:50|core|rank=0] INFO     Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:46164 - "POST /v1/cache/flush?timeout=60 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46170 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46184 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46190 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46204 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-12-20|11:56:51|core|rank=0] INFO     Prefill batch, #new-seq: 1, #new-token: 189, #cached-token: 0, token usage: 0.05, #swa-token: 549/2338, swa usage: 0.23, #running-req: 4, #queue-req: 0, input throughput (token/s): 9.00
+[2026-12-20|11:56:51|core|rank=0] INFO     Prefill batch, #new-seq: 3, #new-token: 405, #cached-token: 0, token usage: 0.03, #swa-token: 406/2338, swa usage: 0.17, #running-req: 4, #queue-req: 0, input throughput (token/s): 2652.03
+[2026-12-20|11:56:51|core|rank=0] INFO     Decode batch, #running-req: 4, #token: 426, token usage: 0.04, #swa-token: 426/2338, swa usage: 0.18, gen throughput (token/s): 25.58, #queue-req: 0
+[2026-12-20|11:56:51|core|rank=0] INFO     Decode batch, #running-req: 4, #token: 586, token usage: 0.05, #swa-token: 586/2338, swa usage: 0.25, gen throughput (token/s): 70.22, #queue-req: 0
+[2026-12-20|11:56:53|core|rank=0] INFO     Decode batch, #running-req: 4, #token: 746, token usage: 0.06, #swa-token: 746/2338, swa usage: 0.32, gen throughput (token/s): 66.29, #queue-req: 0
+[2026-12-20|11:56:56|core|rank=0] INFO     Decode batch, #running-req: 4, #token: 906, token usage: 0.08, #swa-token: 906/2338, swa usage: 0.39, gen throughput (token/s): 69.17, #queue-req: 0
+[2026-12-20|11:56:58|core|rank=0] INFO     Decode batch, #running-req: 4, #token: 1066, token usage: 0.09, #swa-token: 1066/2338, swa usage: 0.46, gen throughput (token/s): 70.04, #queue-req: 0
+[2026-12-20|11:57:00|core|rank=0] INFO     Decode batch, #running-req: 4, #token: 1226, token usage: 0.10, #swa-token: 1226/2338, swa usage: 0.52, gen throughput (token/s): 69.84, #queue-req: 0
+[2026-12-20|11:57:03|core|rank=0] INFO     Decode batch, #running-req: 4, #token: 1386, token usage: 0.12, #swa-token: 1386/2338, swa usage: 0.59, gen throughput (token/s): 71.39, #queue-req: 0
+[2026-12-20|11:57:05|core|rank=0] INFO     Decode batch, #running-req: 3, #token: 1135, token usage: 0.10, #swa-token: 751/2338, swa usage: 0.32, gen throughput (token/s): 65.24, #queue-req: 0
+[2026-12-20|11:57:07|core|rank=0] INFO     Decode batch, #running-req: 2, #token: 859, token usage: 0.07, #swa-token: 603/2338, swa usage: 0.26, gen throughput (token/s): 52.61, #queue-req: 0
+[2026-12-20|11:57:09|core|rank=0] INFO     Decode batch, #running-req: 2, #token: 939, token usage: 0.08, #swa-token: 683/2338, swa usage: 0.29, gen throughput (token/s): 56.31, #queue-req: 0
+[2026-12-20|11:57:10|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 554, token usage: 0.05, #swa-token: 293/2338, swa usage: 0.13, gen throughput (token/s): 48.67, #queue-req: 0
+[2026-12-20|11:57:11|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 594, token usage: 0.05, #swa-token: 333/2338, swa usage: 0.14, gen throughput (token/s): 40.79, #queue-req: 0
+[2026-12-20|11:57:12|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 634, token usage: 0.05, #swa-token: 373/2338, swa usage: 0.16, gen throughput (token/s): 40.84, #queue-req: 0
+[2026-12-20|11:57:12|core|rank=0] INFO     Scheduler is idle, waiting for new reqs...
+[2026-12-20|11:57:12|core|rank=0] INFO     Cache flushed: 1895 prefix-cache tokens freed
+[2026-12-20|11:57:12|core|rank=0] INFO     Scheduler is idle, waiting for new reqs...
+INFO:     127.0.0.1:60478 - "POST /v1/cache/flush?timeout=60 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60486 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60488 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60512 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60504 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-12-20|11:57:13|core|rank=0] INFO     Prefill batch, #new-seq: 1, #new-token: 140, #cached-token: 0, token usage: 0.05, #swa-token: 603/2338, swa usage: 0.26, #running-req: 4, #queue-req: 0, input throughput (token/s): 5.67
+[2026-12-20|11:57:13|core|rank=0] INFO     Prefill batch, #new-seq: 3, #new-token: 463, #cached-token: 0, token usage: 0.04, #swa-token: 415/2338, swa usage: 0.18, #running-req: 4, #queue-req: 0, input throughput (token/s): 3547.68
+[2026-12-20|11:57:14|core|rank=0] INFO     Decode batch, #running-req: 4, #token: 471, token usage: 0.04, #swa-token: 471/2338, swa usage: 0.20, gen throughput (token/s): 34.68, #queue-req: 0
+[2026-12-20|11:57:16|core|rank=0] INFO     Decode batch, #running-req: 4, #token: 631, token usage: 0.05, #swa-token: 631/2338, swa usage: 0.27, gen throughput (token/s): 73.68, #queue-req: 0
+[2026-12-20|11:57:19|core|rank=0] INFO     Decode batch, #running-req: 4, #token: 791, token usage: 0.07, #swa-token: 791/2338, swa usage: 0.34, gen throughput (token/s): 67.81, #queue-req: 0
+[2026-12-20|11:57:21|core|rank=0] INFO     Decode batch, #running-req: 4, #token: 951, token usage: 0.08, #swa-token: 951/2338, swa usage: 0.41, gen throughput (token/s): 72.26, #queue-req: 0
+[2026-12-20|11:57:21|core|rank=0] INFO     Decode batch, #running-req: 4, #token: 1111, token usage: 0.10, #swa-token: 1111/2338, swa usage: 0.48, gen throughput (token/s): 73.58, #queue-req: 0
+[2026-12-20|11:57:23|core|rank=0] INFO     Decode batch, #running-req: 4, #token: 1271, token usage: 0.11, #swa-token: 1271/2338, swa usage: 0.54, gen throughput (token/s): 72.60, #queue-req: 0
+[2026-12-20|11:57:25|core|rank=0] INFO     Decode batch, #running-req: 2, #token: 769, token usage: 0.07, #swa-token: 769/2338, swa usage: 0.33, gen throughput (token/s): 68.56, #queue-req: 0
+[2026-12-20|11:57:26|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 478, token usage: 0.04, #swa-token: 310/2338, swa usage: 0.13, gen throughput (token/s): 46.51, #queue-req: 0
+[2026-12-20|11:57:27|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 518, token usage: 0.04, #swa-token: 350/2338, swa usage: 0.15, gen throughput (token/s): 41.60, #queue-req: 0
+[2026-12-20|11:57:28|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 558, token usage: 0.05, #swa-token: 390/2338, swa usage: 0.17, gen throughput (token/s): 42.34, #queue-req: 0
+[2026-12-20|11:57:29|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 598, token usage: 0.05, #swa-token: 302/2338, swa usage: 0.13, gen throughput (token/s): 42.37, #queue-req: 0
+[2026-12-20|11:57:30|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 638, token usage: 0.05, #swa-token: 342/2338, swa usage: 0.15, gen throughput (token/s): 40.95, #queue-req: 0
+[2026-12-20|11:57:31|core|rank=0] INFO     Decode batch, #running-req: 1, #token: 678, token usage: 0.06, #swa-token: 382/2338, swa usage: 0.16, gen throughput (token/s): 43.00, #queue-req: 0
+[2026-12-20|11:57:31|core|rank=0] INFO     Scheduler is idle, waiting for new reqs...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [3406086]
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 4 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
