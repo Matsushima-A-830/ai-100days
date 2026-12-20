@@ -1,0 +1,65 @@
+{
+  "day": 83,
+  "project": "FreeToken",
+  "slug": "freetoken",
+  "tagline": "Edge-native Mixture-of-Experts engine for running frontier models on consumer GPUs",
+  "source_url": "github.com/FlashML-org/FreeToken",
+  "license": "Apache-2.0",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 83. FreeToken, an edge-native Mixture-of-Experts engine that runs frontier-scale models on consumer GPUs. Apache 2.0 licensed."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "Serves giant MoE models on hardware you already own",
+        "Treats GPU, CPU and host RAM as one elastic pool",
+        "Streams experts in and out as the model needs them"
+      ],
+      "narration": "FreeToken serves giant Mixture-of-Experts models on hardware you already own, treating GPU, CPU and host memory as one elastic pool."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {"id": "req", "label": "Prompt", "sub": "OpenAI API", "pos": [1, 0]},
+        {"id": "gpu", "label": "GPU compute", "sub": "attention + KV", "pos": [1, 1]},
+        {"id": "router", "label": "MoE router", "sub": "top-4 of 32", "pos": [1, 2]},
+        {"id": "cache", "label": "Expert cache", "sub": "LRU on GPU", "pos": [0, 3]},
+        {"id": "ram", "label": "Host RAM", "sub": "all experts", "pos": [2, 3]},
+        {"id": "out", "label": "Tokens out", "sub": "~42 tok/s", "pos": [1, 4]}
+      ],
+      "edges": [
+        {"from": "req", "to": "gpu"},
+        {"from": "gpu", "to": "router"},
+        {"from": "router", "to": "cache", "label": "hit"},
+        {"from": "router", "to": "ram", "label": "miss"},
+        {"from": "ram", "to": "cache", "label": "PCIe"},
+        {"from": "cache", "to": "out"}
+      ],
+      "steps": [
+        {"focus": ["req", "gpu"], "narration": "A prompt arrives over an OpenAI-compatible API, and attention and the KV cache run on the GPU."},
+        {"focus": ["router", "cache", "ram"], "narration": "For every token a router picks 4 of 32 experts. FreeToken keeps all experts in host RAM and caches only the hot ones in GPU memory."},
+        {"focus": ["ram", "cache", "out"], "narration": "A cache miss streams that expert over PCIe, so a 21 billion MoE runs on a 16 GB card it never fully fits in."}
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "42 tok/s",
+      "caption": "gpt-oss-20b on a 16 GB RTX 5060 Ti via the offload strategy",
+      "lines": [
+        "strategy  moe_strategy=offload",
+        "memory    VRAM 15.9/16.3 GiB",
+        "bs=1 42.1 tok/s   bs=4 59.3 agg"
+      ],
+      "narration": "On a 16 GB RTX 5060 Ti, gpt-oss-20b ran at about 42 tokens per second. Batching raised total throughput, but PCIe became the limit."
+    },
+    {
+      "type": "outro",
+      "narration": "Full write-up in Japanese on Zenn. Source and license on GitHub, FlashML-org slash FreeToken."
+    }
+  ]
+}

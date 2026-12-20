@@ -1,0 +1,79 @@
+1
+00:00:00,000 --> 00:00:00,561
+Day 83.
+
+2
+00:00:00,561 --> 00:00:05,452
+FreeToken, an edge-native Mixture-of-Experts engine that runs
+
+3
+00:00:05,452 --> 00:00:08,578
+frontier-scale models on consumer GPUs.
+
+4
+00:00:08,578 --> 00:00:10,182
+Apache 2.0 licensed.
+
+5
+00:00:10,632 --> 00:00:15,310
+FreeToken serves giant Mixture-of-Experts models on hardware
+
+6
+00:00:15,310 --> 00:00:18,273
+you already own, treating GPU, CPU and
+
+7
+00:00:18,273 --> 00:00:20,767
+host memory as one elastic pool.
+
+8
+00:00:21,217 --> 00:00:24,738
+A prompt arrives over an OpenAI-compatible API,
+
+9
+00:00:24,738 --> 00:00:28,183
+and attention and the KV cache run on the GPU.
+
+10
+00:00:28,633 --> 00:00:32,373
+For every token a router picks 4 of 32 experts.
+
+11
+00:00:32,373 --> 00:00:35,794
+FreeToken keeps all experts in host RAM and
+
+12
+00:00:35,794 --> 00:00:38,897
+caches only the hot ones in GPU memory.
+
+13
+00:00:39,347 --> 00:00:42,978
+A cache miss streams that expert over PCIe,
+
+14
+00:00:42,978 --> 00:00:48,045
+so a 21 billion MoE runs on a 16 GB card it never fully fits
+
+15
+00:00:48,045 --> 00:00:48,298
+in.
+
+16
+00:00:48,748 --> 00:00:55,260
+On a 16 GB RTX 5060 Ti, gpt-oss-20b ran at about 42 tokens per
+
+17
+00:00:55,260 --> 00:00:55,995
+second.
+
+18
+00:00:55,995 --> 00:01:02,297
+Batching raised total throughput, but PCIe became the limit.
+
+19
+00:01:02,747 --> 00:01:05,454
+Full write-up in Japanese on Zenn.
+
+20
+00:01:05,454 --> 00:01:10,073
+Source and license on GitHub, FlashML-org slash FreeToken.
