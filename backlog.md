@@ -3101,7 +3101,7 @@
 - 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索した範囲では日本語の一次検証記事は未検出。イタリア語・韓国語・英語の紹介記事はあり)
 - 検証難易度: 低。Apache-2.0で追加の有料APIキー不要。Q4_K_M量子化のGGUF版は約2.8GBとごく軽量で、GPU無し(CPU+Ollama/llama.cpp)でも動作見込み。開発元が主張するエージェントベンチマーク(SWE-bench Pro等)のフル再現は難しいが、「ツール呼び出しを伴う簡単なコーディングタスクを複数与えて、実際にどこまで自律的にこなせるか」という縮小版の定性検証であれば6時間以内に完結する。
 - 見栄え: 中〜高。「4Bクラスで最強」という主張を小型タスクセットで定性的に検証し、同クラスの他モデル(Qwen3.8-4B等)と簡単に比較できれば見栄えが作りやすい。ただし開発元の自己申告値をそのまま鵜呑みにせず、あくまで自分で用意したタスクでの実測を主役にする必要がある。
-- 状態: 未選択
+- 状態: 採用済み(day-084)。本来day-084はmistralai/mistral-vibeの予定だったが、`MISTRAL_API_KEY`が実装Routine環境変数に未登録だったため本候補に切り替えた。CPU環境でpip版`llama-cpp-python==0.3.38`がビルド不要でロードでき(`general.architecture=nanbeige`, `block_count=22`, `num_loops=2`、実効n_layer=44)、自作バグ修正タスクではQwen2.5-3B-Instructが誤診断した内容を正しく診断した一方、生成速度はQwen2.5-3B-Instructの半分以下(4.94 vs 11.23 tok/s)だった。詳細は`experiments/day-084/`、記事は`articles/day-084-nanbeige-looped-transformer-cpu.md`。
 
 ### [2026-12-16] 360°-JEPA — 緯度予測だけで事前学習済みViTを360度パノラマに適応させる手法(本日のHugging Face Daily Papers 1位、高難度)
 
@@ -3246,7 +3246,7 @@
 - 日本語記事件数: Zenn 0件 / Qiita 1件(Claude Code/Codexとの比較記事、YouTube動画連動) / note 0件
 - 検証難易度: 低。Apache-2.0。Mistralの開発者向けAPI(La Plateforme)にはクレジットカード不要の無料枠があり(モデルごとに月間利用量の上限あり、上限値は非公開〈目安はリクエスト数/分・月間トークン数に制限があるとの報告〉)、CLAUDE.mdの「有料APIキー必須の候補を選ばない」方針の範囲内で検証可能(無料枠の範囲に収まるよう検証タスクの規模を抑える必要あり)。GPU不要。
 - 見栄え: 高い。本チャレンジ自体がClaude Code Routineという枠組みを使っているため、同じ簡単なコーディングタスクをmistral-vibeにも投げて体験・出力を比較する自己言及的な記事が書きやすい。
-- 状態: 未選択
+- 状態: 未選択(2026-12-21、today.mdでDay 084として一度選ばれたが、実装Routineの環境変数に`MISTRAL_API_KEY`が未登録だったため当日は見送り、別候補〈Nanbeige4.3-3B〉に切り替えて検証した。詳細はDay 084のbacklog.mdエントリ・`experiments/day-084/results.md`を参照。`MISTRAL_API_KEY`を登録すれば、改めて候補として使える)
 
 ### [2026-12-20] debpalash/VoiceStudio — 完全ローカルで動くElevenLabs代替の音声AI(本リポジトリの動画ナレーションTTSとの比較に直結・日本語記事は未検出)
 

@@ -1,0 +1,8 @@
+The following Python function is supposed to return the second-largest
+unique value in a list of integers. It has a bug. Find the bug, explain
+it in one sentence, and give the corrected function.
+
+def second_largest(nums):
+    unique = list(set(nums))
+    unique.sort()
+    return unique[-2]
