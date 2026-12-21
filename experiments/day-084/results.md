@@ -224,6 +224,46 @@ Qwen2.5-3B-Instructは**バグの原因を誤って説明した**(元のコー�
 公式ベンチマーク(41種、他社比較含む)の値をそのまま再現したわけではなく、あくまで
 「実際に自分の環境で動かした2つの小タスクでの定性・定量観察」である点に注意。
 
+## 検証4: GPUでの追試(ローカル, 参考)
+
+上記の検証はCPU環境での結果が主である。速度差(Nanbeige4.3-3BがQwen2.5-3B-Instructより
+明確に遅い)がCPU固有の現象か、それともループ型アーキテクチャ由来かを切り分けるため、
+ローカルPC(AMD Ryzen 7 7700 / NVIDIA RTX 5060 Ti 16GB, compute capability 12.0 / WSL2)で
+全層GPUオフロードの追試を行った。
+
+- `llama-cpp-python==0.3.38` を CUDA 対応で再ビルドした(`CMAKE_ARGS="-DGGML_CUDA=on
+  -DCMAKE_CUDA_ARCHITECTURES=120"`, nvcc は CUDA 12.8)。Blackwell(sm_120)向けに
+  ビルドでき、特別なパッチは不要だった。
+- ロード時、nanbeige の全44層が GPU に割り当てられた(`load_tensors: layer 0..43 assigned
+  to device CUDA0`)。推論中のピーク VRAM 使用は約 4,820 MiB(16,311 MiB 中)で、
+  16GB に十分収まった。
+
+速度(同一スクリプト・`n_gpu_layers=-1`):
+
+| タスク | CPU(Routine Xeon 4コア) | GPU(RTX 5060 Ti) |
+|---|---|---|
+| Nanbeige 非Think tool-call | 1.99 tok/s | 40.60 tok/s |
+| Nanbeige 非Think bugfix | 4.94 tok/s | 58.86 tok/s |
+| Qwen2.5-3B bugfix | 11.23 tok/s | 124.20 tok/s |
+| Nanbeige Think bugfix | (CPU 9.16 tok/s) | 70.76 tok/s |
+
+定性的な結果はすべて CPU と一致した: ツール呼び出しの XML は両モードとも正しく、
+バグ修正の Non-Thinking は原因(`IndexError`)を正しく診断し ValueError 版・None 版を提示、
+Qwen は `{{...}}` の壊れた JSON とバグ誤診断を再現した。**Thinking モードは GPU で
+70.76 tok/s まで出ても、`max_tokens=1024` の予算内に最終回答を出し切れず未完了のまま**
+だった(速度ではなくトークン予算の問題であることが GPU でも確認できた)。
+
+重要なのは、**GPU 上でも Nanbeige4.3-3B(58.86 tok/s)は Qwen2.5-3B-Instruct(124.20 tok/s)の
+約半分の速度**だった点である。この約2倍の差は CPU 環境(4.94 vs 11.23, 約2.3倍)と
+ほぼ同じ比率であり、「遅さは CPU だからではなく、22ブロック×2ループ=実効44層ぶんの
+計算コストというアーキテクチャ由来」であることを裏付けた。
+
+なお、Qwen のバグ修正については、ローカルでの再実行では修正コードに `if len > 1 else None`
+のガードが含まれて `IndexError` を踏まない出力になる回もあった(Routine 実行時は素の
+`unique[1]` でクラッシュする出力だった)。誤診断(「重複を考慮していない」という事実と
+異なる説明)自体は毎回再現したが、修正コードがクラッシュするかどうかは temperature=0.6 の
+実行ごとのばらつきであり、本検証が「1回の観測・一般化しない」と断っている通りの範囲内である。
+
 ## 再現手順
 
 `README.md` を参照。
