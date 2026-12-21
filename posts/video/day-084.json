@@ -1,0 +1,72 @@
+{
+  "day": 84,
+  "project": "Nanbeige 4.3-3B",
+  "slug": "nanbeige4.3-3b",
+  "tagline": "A looped-transformer agent model that claims to beat every model under 4B",
+  "source_url": "huggingface.co/Nanbeige/Nanbeige4.3-3B",
+  "license": "Apache-2.0",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 84: Nanbeige4.3-3B, a looped-transformer model, run on CPU alone."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "Claims to beat every model under 4B on 41 benchmarks",
+        "Loops 22 transformer blocks twice per token",
+        "Loaded straight from pip, no custom build needed"
+      ],
+      "narration": "Nanbeige4.3-3B claims to beat every model under 4 billion parameters on 41 benchmarks, using a looped transformer: 22 blocks, reused twice per token."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {"id": "task", "label": "Task prompt", "sub": "tool call / bug fix", "pos": [0, 0], "span": 2},
+        {"id": "template", "label": "Chat template", "sub": "Jinja, xml tool_call", "pos": [0, 1]},
+        {"id": "engine", "label": "llama-cpp-python", "sub": "0.3.38, CPU, 4 cores", "pos": [1, 1]},
+        {"id": "loop", "label": "22 blocks x2 loops", "sub": "effective 44 layers", "pos": [0, 2]},
+        {"id": "answer", "label": "Generated answer", "sub": "tool call / diagnosis", "pos": [0, 3]},
+        {"id": "baseline", "label": "Qwen2.5-3B-Instruct", "sub": "non-looped, baseline", "pos": [1, 3]}
+      ],
+      "edges": [
+        {"from": "task", "to": "template", "label": "render"},
+        {"from": "template", "to": "engine", "label": "prompt"},
+        {"from": "engine", "to": "loop", "label": "run"},
+        {"from": "loop", "to": "answer", "label": "decode"},
+        {"from": "answer", "to": "baseline", "label": "compare"}
+      ],
+      "steps": [
+        {
+          "focus": ["task", "template", "engine"],
+          "narration": "Its high-level API rejected the tool-call settings, so we rendered the official template ourselves and ran it on CPU with llama-cpp-python."
+        },
+        {
+          "focus": ["engine", "loop"],
+          "narration": "The model reuses 22 blocks twice per token, so a 3-billion-parameter file still costs 44 effective layers per token."
+        },
+        {
+          "focus": ["loop", "answer", "baseline"],
+          "narration": "We compared it against Qwen2.5-3B-Instruct, a popular non-looped model, on the same tasks."
+        }
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "2.3x",
+      "caption": "Qwen2.5-3B generated 2.3x faster, but misdiagnosed the bug.",
+      "lines": [
+        "nanbeige  4.94 tok/s  correct diagnosis",
+        "qwen2.5  11.23 tok/s  wrong diagnosis"
+      ],
+      "narration": "Nanbeige correctly diagnosed an edge-case bug that Qwen2.5-3B got wrong. But it ran at 4.94 tokens per second, under half of Qwen's 11.23, the cost of those extra layers."
+    },
+    {
+      "type": "outro",
+      "narration": "Full logs on GitHub, article on Zenn in Japanese. Apache 2.0 license."
+    }
+  ]
+}

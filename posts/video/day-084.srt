@@ -1,0 +1,75 @@
+1
+00:00:00,000 --> 00:00:05,573
+Day 84: Nanbeige4.3-3B, a looped-transformer model,
+
+2
+00:00:05,573 --> 00:00:07,430
+run on CPU alone.
+
+3
+00:00:07,880 --> 00:00:12,783
+Nanbeige4.3-3B claims to beat every model under 4 billion
+
+4
+00:00:12,783 --> 00:00:17,599
+parameters on 41 benchmarks, using a looped transformer:
+
+5
+00:00:17,599 --> 00:00:20,524
+22 blocks, reused twice per token.
+
+6
+00:00:20,974 --> 00:00:24,280
+Its high-level API rejected the tool-call settings,
+
+7
+00:00:24,280 --> 00:00:27,521
+so we rendered the official template ourselves and
+
+8
+00:00:27,521 --> 00:00:29,855
+ran it on CPU with llama-cpp-python.
+
+9
+00:00:30,305 --> 00:00:33,699
+The model reuses 22 blocks twice per token,
+
+10
+00:00:33,699 --> 00:00:38,514
+so a 3-billion-parameter file still costs 44 effective layers
+
+11
+00:00:38,514 --> 00:00:39,303
+per token.
+
+12
+00:00:39,753 --> 00:00:43,220
+We compared it against Qwen2.5-3B-Instruct,
+
+13
+00:00:43,220 --> 00:00:46,928
+a popular non-looped model, on the same tasks.
+
+14
+00:00:47,378 --> 00:00:52,590
+Nanbeige correctly diagnosed an edge-case bug that Qwen2.5-3B
+
+15
+00:00:52,590 --> 00:00:53,444
+got wrong.
+
+16
+00:00:53,444 --> 00:00:56,606
+But it ran at 4.94 tokens per second,
+
+17
+00:00:56,606 --> 00:01:01,647
+under half of Qwen's 11.23, the cost of those extra layers.
+
+18
+00:01:02,097 --> 00:01:06,397
+Full logs on GitHub, article on Zenn in Japanese.
+
+19
+00:01:06,397 --> 00:01:08,064
+Apache 2.0 license.
