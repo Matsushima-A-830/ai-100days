@@ -3328,7 +3328,7 @@
 - 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索した範囲では未検出。韓国語のwikidocs記事や、使い方だけを紹介する日本語ブログ記事〈knightli.com〉はあるが、Zenn/Qiita/noteでの日本語一次検証記事は無し)
 - 検証難易度: 低。MITで追加の有料APIキー・GPU不要(Reddit/HN/Polymarket/GitHubのみで動作確認可能)。本RoutineがClaude Codeそのもので動いているため、`/plugin marketplace add`からその場で導入し、本チャレンジに関係するトピック(例:「AI coding agent news」)で実際に動かしてみるだけで6時間以内に完結する。
 - 見栄え: 高。本リサーチRoutineが毎朝手作業(WebSearch/WebFetchの逐次巡回)でやっていることを、このスキル1つに任せたらどう変わるかという自己言及的なBefore/After比較が作りやすい。出力されたレポートの質・出典の正確性を実際の人力巡回結果と突き合わせて検証できる。
-- 状態: 未選択
+- 状態: 採用済み(day-086)
 
 ### [2026-12-22] Self-Managing Agent Teams(SMAT)— 中央管理者なしでエージェントチームを自己組織化させる手法(Microsoft、論文)
 
