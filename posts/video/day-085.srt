@@ -1,0 +1,79 @@
+1
+00:00:00,000 --> 00:00:04,730
+Day 85: Cinetic Studio, an agent-driven motion design skill
+
+2
+00:00:04,730 --> 00:00:07,616
+for coding agents, rendered locally.
+
+3
+00:00:08,066 --> 00:00:12,115
+Cinetic Studio replaces a fixed script with a short brief.
+
+4
+00:00:12,115 --> 00:00:16,304
+The agent writes original motion graphics code with Skia and
+
+5
+00:00:16,304 --> 00:00:16,723
+NumPy.
+
+6
+00:00:16,723 --> 00:00:18,608
+No API key or GPU required.
+
+7
+00:00:19,058 --> 00:00:23,044
+A brief like 'make a launch film' goes to the Studio skill,
+
+8
+00:00:23,044 --> 00:00:24,666
+a prose guide on pacing.
+
+9
+00:00:25,116 --> 00:00:29,899
+The agent draws on 12 Python modules, over 7,000 lines total.
+
+10
+00:00:30,349 --> 00:00:33,952
+Those modules draw each frame with Skia,
+
+11
+00:00:33,952 --> 00:00:37,466
+and FFmpeg encodes it to H.264, on CPU.
+
+12
+00:00:37,916 --> 00:00:41,253
+Bundled scripts let the agent check its own effects and
+
+13
+00:00:41,253 --> 00:00:41,677
+pacing.
+
+14
+00:00:42,127 --> 00:00:47,480
+We rendered two bundled examples, a five second ink splash and
+
+15
+00:00:47,480 --> 00:00:51,537
+a four second vinyl loop, both at 1920 by 1080,
+
+16
+00:00:51,537 --> 00:00:53,350
+60 frames per second.
+
+17
+00:00:53,350 --> 00:00:58,530
+The README's steps alone failed on a missing libEGL library;
+
+18
+00:00:58,530 --> 00:01:00,947
+installing libegl1 fixed it.
+
+19
+00:01:01,397 --> 00:01:04,265
+Full write-up on Zenn, in Japanese.
+
+20
+00:01:04,265 --> 00:01:08,526
+Source: github dot com slash Leonxlnx slash cinetic.

@@ -1,0 +1,65 @@
+{
+  "day": 85,
+  "project": "Cinetic Studio",
+  "slug": "cinetic-studio",
+  "tagline": "An agent-driven motion-design skill for coding agents",
+  "source_url": "github.com/Leonxlnx/cinetic",
+  "license": "MIT",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 85: Cinetic Studio, an agent-driven motion design skill for coding agents, rendered locally."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "Takes a short brief, not a fixed script",
+        "The agent writes original motion graphics code",
+        "Renders with Skia and NumPy, no GPU needed"
+      ],
+      "narration": "Cinetic Studio replaces a fixed script with a short brief. The agent writes original motion graphics code with Skia and NumPy. No API key or GPU required."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {"id": "brief", "label": "Creative brief", "sub": "one sentence prompt", "pos": [0, 0], "span": 2},
+        {"id": "skill", "label": "Studio skill", "sub": "SKILL.md + references", "pos": [0, 1]},
+        {"id": "modules", "label": "12 Python modules", "sub": "fx.py, kinetic.py, stage.py", "pos": [1, 1]},
+        {"id": "frames", "label": "Rendered frames", "sub": "skia-python + NumPy", "pos": [0, 2]},
+        {"id": "encode", "label": "FFmpeg encode", "sub": "H.264, 1920x1080", "pos": [0, 3]},
+        {"id": "tools", "label": "fx_preview / tempo", "sub": "effect + pace check", "pos": [1, 3]}
+      ],
+      "edges": [
+        {"from": "brief", "to": "skill", "label": "guides"},
+        {"from": "skill", "to": "modules", "label": "composes"},
+        {"from": "modules", "to": "frames", "label": "draws"},
+        {"from": "frames", "to": "encode", "label": "encodes"},
+        {"from": "modules", "to": "tools", "label": "verifies"}
+      ],
+      "steps": [
+        {"focus": ["brief", "skill"], "narration": "A brief like 'make a launch film' goes to the Studio skill, a prose guide on pacing."},
+        {"focus": ["skill", "modules"], "narration": "The agent draws on 12 Python modules, over 7,000 lines total."},
+        {"focus": ["modules", "frames", "encode"], "narration": "Those modules draw each frame with Skia, and FFmpeg encodes it to H.264, on CPU."},
+        {"focus": ["modules", "tools"], "narration": "Bundled scripts let the agent check its own effects and pacing."}
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "12.5×",
+      "caption": "Cinetic Studio's 7,002 lines across 12 Python modules, versus this project's single 562-line renderer, render.py.",
+      "lines": [
+        "jump: 300f 60fps 5.0s, real 0m45.981s",
+        "loop: cover.py 4.0s, real 0m21.477s",
+        "fix: apt-get install libegl1"
+      ],
+      "narration": "We rendered two bundled examples, a five second ink splash and a four second vinyl loop, both at 1920 by 1080, 60 frames per second. The README's steps alone failed on a missing libEGL library; installing libegl1 fixed it."
+    },
+    {
+      "type": "outro",
+      "narration": "Full write-up on Zenn, in Japanese. Source: github dot com slash Leonxlnx slash cinetic."
+    }
+  ]
+}
