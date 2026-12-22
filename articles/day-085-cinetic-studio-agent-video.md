@@ -40,6 +40,9 @@ ImportError: libEGL.so.1: cannot open shared object file: No such file or direct
 `skia-python`のwheelが実行時にシステムの`libEGL.so.1`を要求しているが、READMEの`pip install`の行にはこのシステムライブラリへの言及がなかった。
 GPUを使う処理ではなくソフトウェアレンダリングで完結するツールのはずなので、ここで止まるのは少し意外だった。
 `apt-get install -y libegl1`を実行したところ解消し、以降のすべてのスクリプトが問題なく動いた。
+なお`libEGL.so.1`はデスクトップ環境やGUI系ライブラリを入れたマシンには既に存在することも多く、その場合はエラーにならずに動く。
+裏を返せば、最小構成のサーバーやコンテナのように余計なライブラリが入っていない環境では、READMEの`pip install`だけでは足りないということである。
+筆者の手元でも、`ldd`で`skia-python`のネイティブライブラリを調べると確かに`libEGL.so.1`をリンクしていた。
 
 ```
 $ apt-get update && apt-get install -y libegl1
@@ -67,7 +70,7 @@ real    0m45.981s
 
 ![jumpサンプルのフレーム270。インクの飛沫の中央に"jump"の文字が浮かぶ](../experiments/day-085/jump-frame270.jpg)
 
-続けてレコードとスリーブが入れ替わりながら往復する4秒のループサンプルも実行した。
+レコードとスリーブが入れ替わりながら往復する4秒のループサンプルも実行した。
 
 ```
 $ .venv-cinetic/bin/python examples/loop/cover.py
@@ -133,7 +136,7 @@ $ wc -l skills/cinetic-studio/SKILL.md skills/cinetic-studio/references/*.md | t
 コンポジット(`fx.py`)・タイポグラフィ(`kinetic.py`・`lettering.py`)・モーション(`motion.py`)・音響同期(`sound.py`・`listen.py`・`rhythm.py`)・編集レビュー(`review.py`・`study.py`・`tempo.py`)など、合計12本・7,002行のPythonモジュールと、1,506行に及ぶ散文の演出ガイド(`SKILL.md`と`references/*.md`)で構成されている。
 `SKILL.md`を読むと、「最初の2秒で具体的な変化を見せる」「一行だけ読める場所を作る」「音楽を先に選んでから画を詰める」といった、人間の映像ディレクターが持つような創作判断そのものをエージェントに委ねる前提で書かれていることが分かる。
 つまりCinetic Studioで「ブリーフから独自の映像を1本仕上げる」には、エージェント自身がこれらのモジュールとガイドを読み込み、効果・タイポグラフィ・音楽同期を毎回1から組み立てる必要がある。
-本Routineの作業時間内では、この「ブリーフから独自映像を仕上げる」工程そのものまでは検証できておらず、メンテナ提供のサンプル2本と確認ツール2本の実行確認にとどめた。
+今回の検証では、この「ブリーフから独自映像を仕上げる」工程そのものまでは手が回らず、メンテナ提供のサンプル2本と確認ツール2本の実行確認にとどめた。
 
 再現性・保守性という観点では、台本JSON1つで完結する本シリーズの`render.py`方式の方が、100日分を一定の品質で回すという目的には向いている。
 一方で表現の自由度という観点では、12本のモジュールと1,506行のガイドを備えたCinetic Studioの方が、毎回まったく違う演出を生み出せる余地が大きい。
@@ -141,7 +144,7 @@ $ wc -l skills/cinetic-studio/SKILL.md skills/cinetic-studio/references/*.md | t
 
 ## まとめ
 
-- ライセンスはMITで、APIキー・GPUは不要。CPUのみでローカル完結することを確認した。
+- ライセンスはMITで、APIキー・GPUも不要、CPUのみでローカル完結することを確認した。
 - READMEの`pip install`手順だけでは`libEGL.so.1`不足で動かず、`libegl1`の追加インストールが必要だった。
 - メンテナ提供のサンプル2本(`ink.py`・`cover.py`)と確認ツール2本(`fx_preview.py`・`tempo.py`)は、すべて実際にレンダリングでき、出力を`ffprobe`と目視の両方で確認した。
 - Cinetic Studioは台本を流し込むレンダラーではなく、エージェントが演出判断そのものを行う前提の大規模なツールボックス(コード7,002行+ガイド1,506行)だった。
