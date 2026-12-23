@@ -1,0 +1,224 @@
+{
+  "amazon_backend": null,
+  "available_sources": [
+    "reddit",
+    "hackernews",
+    "polymarket",
+    "github",
+    "grounding"
+  ],
+  "bird_authenticated": false,
+  "bird_installed": true,
+  "bird_username": null,
+  "brightdata_authenticated": false,
+  "brightdata_installed": false,
+  "browser_cookies": {
+    "browsers": [],
+    "mode": "plan_only",
+    "reads_values": false
+  },
+  "config_source": "env_only",
+  "credential_destinations": {
+    "global_env": "/root/.config/last30days/.env"
+  },
+  "external_commands": {
+    "arxiv-pp-cli": false,
+    "brightdata": false,
+    "digg-pp-cli": false,
+    "gh": true,
+    "techmeme-pp-cli": false,
+    "threads-browser": true,
+    "trustpilot-pp-cli": false,
+    "yt-dlp": false
+  },
+  "has_github": true,
+  "has_scrapecreators": false,
+  "ignored_endpoint_overrides": [],
+  "ignored_project_config": null,
+  "ignored_project_config_keys": [],
+  "local_mode": true,
+  "local_writes": [],
+  "native_search": false,
+  "native_web_backend": null,
+  "permission_preflight": {
+    "action_items": [],
+    "conditional_writes": [],
+    "credentials": {
+      "apify": {
+        "label": "Apify API token",
+        "present": false
+      },
+      "bluesky": {
+        "label": "Bluesky app password",
+        "present": false
+      },
+      "brave": {
+        "label": "Brave Search API key",
+        "present": false
+      },
+      "brightdata": {
+        "label": "Bright Data API key",
+        "present": false
+      },
+      "datafortok": {
+        "label": "DataForTok API key",
+        "present": false
+      },
+      "deepline": {
+        "label": "Deepline API key",
+        "present": false
+      },
+      "exa": {
+        "label": "Exa API key",
+        "present": false
+      },
+      "github": {
+        "label": "GitHub token or gh auth",
+        "present": true
+      },
+      "google": {
+        "label": "Google/Gemini API key",
+        "present": false
+      },
+      "groq": {
+        "label": "Groq API key",
+        "present": false
+      },
+      "hosted_api": {
+        "label": "last30days hosted/proxy API key",
+        "present": false
+      },
+      "openai": {
+        "label": "OpenAI API key",
+        "present": false
+      },
+      "openrouter": {
+        "label": "OpenRouter API key",
+        "present": false
+      },
+      "parallel": {
+        "label": "Parallel API key",
+        "present": false
+      },
+      "perplexity": {
+        "label": "Perplexity API key",
+        "present": false
+      },
+      "publish_password": {
+        "label": "HTML publish password",
+        "present": false
+      },
+      "scrapecreators": {
+        "label": "ScrapeCreators API key",
+        "present": false
+      },
+      "serper": {
+        "label": "Serper API key",
+        "present": false
+      },
+      "threads_api": {
+        "label": "Threads API access/app token",
+        "present": false
+      },
+      "treg": {
+        "label": "treg API key",
+        "present": false
+      },
+      "truthsocial": {
+        "label": "Truth Social token",
+        "present": false
+      },
+      "x_bearer": {
+        "label": "X API bearer token",
+        "present": false
+      },
+      "x_cookies": {
+        "label": "X browser cookies (AUTH_TOKEN/CT0)",
+        "present": false
+      },
+      "xai": {
+        "label": "xAI API key",
+        "present": false
+      },
+      "xquik": {
+        "label": "Xquik API key",
+        "present": false
+      }
+    },
+    "external_commands": {
+      "arxiv-pp-cli": {
+        "status": "unavailable"
+      },
+      "brightdata": {
+        "status": "unavailable"
+      },
+      "digg-pp-cli": {
+        "status": "unavailable"
+      },
+      "gh": {
+        "status": "available"
+      },
+      "techmeme-pp-cli": {
+        "status": "unavailable"
+      },
+      "threads-browser": {
+        "status": "available"
+      },
+      "trustpilot-pp-cli": {
+        "status": "unavailable"
+      },
+      "yt-dlp": {
+        "status": "unavailable"
+      }
+    },
+    "local_reads": {
+      "browser_cookies": {
+        "browsers": [],
+        "mode": "plan_only",
+        "reads_values": false,
+        "status": "off"
+      },
+      "config_source": "env_only",
+      "corpus_dirs": [],
+      "project_config": {
+        "ignored_keys": [],
+        "ignored_path": null,
+        "status": "not_active",
+        "trusted": false
+      },
+      "secret_stores": []
+    },
+    "local_writes": [],
+    "network": {
+      "available_sources": [
+        "reddit",
+        "hackernews",
+        "polymarket",
+        "github",
+        "grounding"
+      ],
+      "endpoint_overrides": [],
+      "hosted_mode": false,
+      "ignored_endpoint_overrides": [],
+      "native_search": false,
+      "tiktok_reader": null
+    },
+    "safe": true,
+    "status": "ready"
+  },
+  "providers": {
+    "google": false,
+    "openai": false,
+    "openrouter": false,
+    "perplexity": false,
+    "xai": false
+  },
+  "reasoning_provider": "auto",
+  "safe": true,
+  "trustpilot_can_run": false,
+  "x_backend": null,
+  "x_pending_browser_auth": false,
+  "xquik_available": false,
+  "xquik_status": "",
+  "xquik_working": null
+}

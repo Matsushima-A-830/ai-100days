@@ -1,0 +1,83 @@
+1
+00:00:00,000 --> 00:00:02,125
+Day 86: last30days-skill,
+
+2
+00:00:02,125 --> 00:00:06,629
+a free agent skill that searches Reddit, Hacker News,
+
+3
+00:00:06,629 --> 00:00:08,499
+GitHub and Polymarket.
+
+4
+00:00:08,949 --> 00:00:12,839
+You give last30days a topic, and it searches Reddit,
+
+5
+00:00:12,839 --> 00:00:16,355
+Hacker News, GitHub and Polymarket in parallel,
+
+6
+00:00:16,355 --> 00:00:18,225
+with no API key required.
+
+7
+00:00:18,675 --> 00:00:22,714
+SKILL.md itself is only 264 lines.
+
+8
+00:00:22,714 --> 00:00:28,654
+It just routes to a real engine: 169 Python files,
+
+9
+00:00:28,654 --> 00:00:30,912
+over 130,000 lines.
+
+10
+00:00:31,362 --> 00:00:32,767
+We ran it keyless.
+
+11
+00:00:32,767 --> 00:00:35,967
+GitHub search used an authenticated tier,
+
+12
+00:00:35,967 --> 00:00:39,245
+detected automatically through the gh CLI.
+
+13
+00:00:39,695 --> 00:00:43,439
+But star and comment enrichment always use the anonymous
+
+14
+00:00:43,439 --> 00:00:47,050
+GitHub tier, to avoid leaking private repo visibility.
+
+15
+00:00:47,050 --> 00:00:49,122
+It caps at 60 requests an hour.
+
+16
+00:00:49,572 --> 00:00:53,191
+Every one of 8 star-enrichment calls came back 403.
+
+17
+00:00:53,191 --> 00:00:57,022
+The search results themselves still came through fine,
+
+18
+00:00:57,022 --> 00:01:00,428
+12 real pull requests, fully ranked and sourced.
+
+19
+00:01:00,878 --> 00:01:03,567
+The full write-up is linked below.
+
+20
+00:01:03,567 --> 00:01:08,392
+Source: github dot com slash mvanhorn slash last30days-skill,
+
+21
+00:01:08,392 --> 00:01:09,341
+MIT license.
