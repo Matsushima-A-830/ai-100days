@@ -1,0 +1,149 @@
+[Discover] one-shot run: topic names use deterministic heuristics and no content angles are generated - a reasoning-model host running the SKILL.md discovery protocol gets host-judged names, junk filtering, and podcast/X angles
+[Planner] Plan: intent=concept, freshness=evergreen_ok, cluster_mode=none, subqueries=1, source=deterministic
+[Planner]   sq1 label=primary search=""Starship Caught"" sources=[hackernews,reddit,grounding,jobs]
+[Jobs] story terms (drawn from the plan's subqueries): none
+[Planner] Plan: intent=concept, freshness=evergreen_ok, cluster_mode=none, subqueries=1, source=deterministic
+[Planner]   sq1 label=primary search="i can't give you that tokenizer" sources=[hackernews,reddit,grounding]
+[Planner] Plan: intent=concept, freshness=evergreen_ok, cluster_mode=none, subqueries=1, source=deterministic
+[Planner]   sq1 label=primary search="anthropic" sources=[hackernews,reddit,grounding,jobs]
+[Jobs] story terms (drawn from the plan's subqueries): none
+[HN] Searching for 'starship caught' (raw: '"Starship Caught"', since 2026-11-23, count=15)
+[HN] Searching for 'i can't give you that tokenizer' (raw: 'i can't give you that tokenizer', since 2026-11-23, count=15)
+[RedditKeyless] site search skipped (skipped-cached)
+[RedditKeyless] site search skipped (skipped-cached)
+[HN] Searching for 'anthropic' (raw: 'anthropic', since 2026-11-23, count=15)
+[RedditKeyless] site search skipped (skipped-cached)
+[HN] Filtered 6/24 low-engagement stories
+[HN] Found 15 stories
+[HN] Enriching top 3 stories with comments
+[HN] Found 15 stories
+[HN] Enriching top 3 stories with comments
+[HN] Filtered 15/30 low-engagement stories
+[HN] Found 15 stories
+[HN] Enriching top 3 stories with comments
+[Hacker News] relevance prune dropped 11 of 15 items below the relevance/engagement floor
+[RedditWeb] 0 threads from 1 web queries (brave throttled, ddg skipped, startpage skipped; 0 non-thread links skipped)
+[RedditWeb] 0 threads from 1 web queries (brave throttled, ddg skipped, startpage skipped; 0 non-thread links skipped)
+[RedditKeyless] Tier 1 (site search) 0 posts; host 0; web floor 0; no listings
+[RedditKeyless] Tier 1 (site search) 0 posts; host 0; web floor 0; no listings
+[RedditWeb] 0 threads from 1 web queries (brave throttled, ddg skipped, startpage skipped; 0 non-thread links skipped)
+[RedditKeyless] Tier 1 (site search) 0 posts; host 0; web floor 0; no listings
+[GitHub] Star enrichment: fetching 1 repos
+[GitHub] Star enrichment: annotated 1 candidates
+[GitHub] Star enrichment: fetching 1 repos
+[Planner] Plan: intent=concept, freshness=evergreen_ok, cluster_mode=none, subqueries=1, source=deterministic
+[Planner]   sq1 label=primary search="claude xss defense access" sources=[hackernews,reddit,grounding,jobs]
+[Jobs] story terms (drawn from the plan's subqueries): none
+[HN] Searching for 'claude xss defense access' (raw: 'claude xss defense access', since 2026-11-23, count=15)
+[RedditKeyless] site search skipped (skipped-cached)
+[RedditWeb] 0 threads from 1 web queries (brave skipped, ddg skipped, startpage skipped; 0 non-thread links skipped)
+[RedditKeyless] Tier 1 (site search) 0 posts; host 0; web floor 0; no listings
+[GitHub] Star enrichment: annotated 1 candidates
+[HN] Filtered 8/30 low-engagement stories
+[HN] Found 15 stories
+[HN] Prefix filter removed 1/15 false-positive hits for 'claude xss defense access'
+[HN] Enriching top 3 stories with comments
+[Planner] Plan: intent=concept, freshness=evergreen_ok, cluster_mode=none, subqueries=1, source=deterministic
+[Planner]   sq1 label=primary search=""Goodbye Anthropic"" sources=[hackernews,reddit,grounding,jobs]
+[Jobs] story terms (drawn from the plan's subqueries): none
+[HN] Searching for 'goodbye anthropic' (raw: '"Goodbye Anthropic"', since 2026-11-23, count=15)
+[RedditKeyless] site search skipped (skipped-cached)
+[RedditWeb] 0 threads from 1 web queries (brave skipped, ddg skipped, startpage skipped; 0 non-thread links skipped)
+[RedditKeyless] Tier 1 (site search) 0 posts; host 0; web floor 0; no listings
+[HN] Filtered 1/12 low-engagement stories
+[HN] Found 11 stories
+[HN] Enriching top 3 stories with comments
+[Hacker News] relevance prune dropped 8 of 14 items below the relevance/engagement floor
+[Jobs] no supported job board found for Claude XSS Defense Access; the lane reads Greenhouse, Ashby, Lever, Workable, SmartRecruiters and Workday, and Oracle Recruiting Cloud, Jibe, Phenom, TalentBrew, Eightfold and Kula on a careers page
+[Planner] Plan: intent=concept, freshness=evergreen_ok, cluster_mode=none, subqueries=1, source=deterministic
+[Planner]   sq1 label=primary search=""Claude Code"" sources=[hackernews,reddit,grounding,jobs]
+[Jobs] story terms (drawn from the plan's subqueries): none
+[HN] Searching for 'claude code' (raw: '"Claude Code"', since 2026-11-23, count=15)
+[RedditKeyless] site search skipped (skipped-cached)
+[RedditWeb] 0 threads from 1 web queries (brave skipped, ddg skipped, startpage skipped; 0 non-thread links skipped)
+[RedditKeyless] Tier 1 (site search) 0 posts; host 0; web floor 0; no listings
+[Jobs] no supported job board found for Goodbye Anthropic; the lane reads Greenhouse, Ashby, Lever, Workable, SmartRecruiters and Workday, and Oracle Recruiting Cloud, Jibe, Phenom, TalentBrew, Eightfold and Kula on a careers page
+[HN] Found 15 stories
+[HN] Enriching top 3 stories with comments
+[Jobs] no supported job board found for Claude Code; the lane reads Greenhouse, Ashby, Lever, Workable, SmartRecruiters and Workday, and Oracle Recruiting Cloud, Jibe, Phenom, TalentBrew, Eightfold and Kula on a careers page
+[Jobs] no supported job board found for Starship Caught; the lane reads Greenhouse, Ashby, Lever, Workable, SmartRecruiters and Workday, and Oracle Recruiting Cloud, Jibe, Phenom, TalentBrew, Eightfold and Kula on a careers page
+[GitHub] Star enrichment: fetching 2 repos
+[GitHub] Star enrichment: fetching 1 repos
+[GitHub] Star enrichment: annotated 1 candidates
+[GitHub] Star enrichment: annotated 2 candidates
+[Discover] folded duplicate story 'Goodbye Anthropic' into 'Anthropic' (shared evidence)
+🌐 last30days · Nov 23 to Dec 23, 2026 · v5.1.2
+
+# Trending now
+
+Window: 2026-11-23 to 2026-12-23
+Feeds: reddit, hackernews
+Communities: r/all
+
+## 1. Anthropic
+
+**Momentum:** Building · velocity 10,050.03 · confirmed across 2 sources
+
+743 evidence items on hackernews and jobs generated 10,440 native interactions. Anthropic is becoming one of the greatest threats to scientific freedom See also https://twitter.com/ylecun/status/2134295429923676256
+
+**Community voice:** "Okay, let me play the (extremely unpopular, I know ) devil’s advocate here for a moment.
+It feels to me that this article, and others of its ilk, are simply upset that this decision negatively..." - piazz
+
+**Evidence:** Hacker News: comments 2,984, points 6,719 · Jobs: open roles 737
+
+**Research next:** `/last30days "Anthropic"`
+
+## 2. I can't give you that tokenizer
+
+**Momentum:** Building · velocity 3,173.21
+
+4 evidence items on hackernews generated 3,678 native interactions. “I can't give you that tokenizer”
+
+**Community voice:** "Putting aside morals or whatever: as a software engineer I need tools that are reliable, but these stunts from Anthropic make it unreliable.
+For a long time, a popular complaint about LLMs was..." - dantillberg
+
+**Evidence:** Hacker News: comments 804, points 2,874
+
+**Research next:** `/last30days "I can't give you that tokenizer"`
+
+## 3. Starship Caught
+
+**Momentum:** New this week · velocity 3,032.34
+
+6 evidence items on hackernews generated 2,926 native interactions. Starship Caught https://www.bbc.com/news/live/c6y9948vyq7xt https://www.cnn.com/2026/12/21/science/live-news/spacex-star... Starship Flight 16 - https://news.ycombinator.com/item?id=50997451 (135 comments)
+
+**Community voice:** "Related ongoing thread:
+Starship Caught - https://news.ycombinator.com/item?id=51012156" - dang
+
+**Evidence:** Hacker News: comments 1,008, points 1,918
+
+**Research next:** `/last30days "Starship Caught"`
+
+## 4. Claude XSS Defense Access
+
+**Momentum:** Building · velocity 2,446.60
+
+6 evidence items on hackernews generated 2,515 native interactions. Claude won't finish an XSS audit on my own website without “Defense Access”
+
+**Community voice:** "Anthropic has realised that defence and offense are two sides of the same coin, and there's no effective way to facilitate one activity without also facilitating the other. It seems like they're..." - gnfargbl
+
+**Evidence:** Hacker News: comments 666, points 1,849
+
+**Research next:** `/last30days "Claude XSS Defense Access"`
+
+## 5. Claude Code
+
+**Momentum:** Building · velocity 2,222.03
+
+6 evidence items on hackernews generated 2,197 native interactions. Ask HN: Where did you move to from Claude Code For the past year I’ve been paying Anthropic for a max subscription, and was very happy with the results. With the recent guardrails changes, I no longer trust the model to 
+
+**Community voice:** "I've been using mostly Chinese open-weight models for a year and a half (via OpenRouter). For smart/important stuff, Kimi K3, for daily drivers (including our operations chatbot) GLM-5.3-Flash and..." - abalashov
+
+**Evidence:** Hacker News: comments 614, points 1,583
+
+**Research next:** `/last30days "Claude Code"`
+
+### Coverage notes
+
+- Some discovery sources degraded: reddit.
+

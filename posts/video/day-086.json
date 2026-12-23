@@ -1,0 +1,65 @@
+{
+  "day": 86,
+  "project": "last30days",
+  "slug": "last30days",
+  "tagline": "A research agent skill for Reddit, Hacker News, GitHub and Polymarket, no keys required",
+  "source_url": "github.com/mvanhorn/last30days-skill",
+  "license": "MIT",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 86: last30days-skill, a free agent skill that searches Reddit, Hacker News, GitHub and Polymarket."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "An agent skill: ask it a topic, it researches the last 30 days",
+        "Keyless sources: Reddit, Hacker News, GitHub, Polymarket",
+        "Paid keys unlock X, TikTok and YouTube, but are optional"
+      ],
+      "narration": "You give last30days a topic, and it searches Reddit, Hacker News, GitHub and Polymarket in parallel, with no API key required."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {"id": "skillmd", "label": "SKILL.md", "sub": "264-line routing table", "pos": [0, 0], "span": 2},
+        {"id": "cli", "label": "last30days.py", "sub": "169 files, 130k lines", "pos": [0, 1], "span": 2},
+        {"id": "github", "label": "GitHub search", "sub": "api.github.com, gh-token aware", "pos": [0, 2], "span": 2},
+        {"id": "enrich", "label": "Star enrichment", "sub": "always anonymous tier", "pos": [0, 3]},
+        {"id": "ratelimit", "label": "Rate limit", "sub": "60 req/hour anonymous", "pos": [1, 3]},
+        {"id": "report", "label": "Ranked report", "sub": "evidence + sources", "pos": [0, 4], "span": 2}
+      ],
+      "edges": [
+        {"from": "skillmd", "to": "cli", "label": "dispatches"},
+        {"from": "cli", "to": "github", "label": "search"},
+        {"from": "github", "to": "enrich", "label": "per repo"},
+        {"from": "enrich", "to": "ratelimit", "label": "60/h cap"},
+        {"from": "enrich", "to": "report", "label": "ranked"}
+      ],
+      "steps": [
+        {"focus": ["skillmd", "cli"], "narration": "SKILL.md itself is only 264 lines. It just routes to a real engine: 169 Python files, over 130,000 lines."},
+        {"focus": ["cli", "github"], "narration": "We ran it keyless. GitHub search used an authenticated tier, detected automatically through the gh CLI."},
+        {"focus": ["enrich", "ratelimit"], "narration": "But star and comment enrichment always use the anonymous GitHub tier, to avoid leaking private repo visibility. It caps at 60 requests an hour."}
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "8 / 8",
+      "caption": "All 8 star-enrichment calls hit 403 rate limits. The search itself still returned 12 real results.",
+      "lines": [
+        "$ python3 last30days.py \"AI coding agent skills\" --search github",
+        "[GitHub] Star enrichment: fetching 8 repos",
+        "403 rate limited or forbidden ×8",
+        "Research complete: Github 12 results"
+      ],
+      "narration": "Every one of 8 star-enrichment calls came back 403. The search results themselves still came through fine, 12 real pull requests, fully ranked and sourced."
+    },
+    {
+      "type": "outro",
+      "narration": "The full write-up is linked below. Source: github dot com slash mvanhorn slash last30days-skill, MIT license."
+    }
+  ]
+}
