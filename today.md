@@ -2,21 +2,21 @@
 
 人間が通勤中などにここを書き換えてコミットする。実装Routineはこのファイルを読んで作業する。
 
-- Day: 086
-- 選んだ候補(backlog.mdのタイトルかURL): mvanhorn/last30days-skill — Reddit/HN/GitHub等を横断して「直近30日の話題」を調べるAIエージェント向けリサーチスキル — https://github.com/mvanhorn/last30days-skill
+- Day: 087
+- 選んだ候補(backlog.mdのタイトルかURL): lcy362/agnes-video-generator — 無料クラウド推論で動くセルフホスト型AI動画生成アプリ — https://github.com/lcy362/agnes-video-generator
 - 補足メモ(あれば):
-  - 出典: https://github.com/mvanhorn/last30days-skill (MIT。2026-12-22分リサーチPR #297で発見・記録)
-  - 概要: Claude Code/Codex/Cursor等50以上のコーディングエージェントに`/plugin marketplace add`または`npx skills add`で導入できるAIエージェント向けスキル。トピックを1つ与えると、関連するハンドル・subreddit・リポジトリを解決した上でReddit・Hacker News・Polymarket・GitHub(いずれもAPIキー不要)を並列検索し、重複する話題をマージして出典付きの要約を書く。X/TikTok/LinkedIn等キーが必要な任意ソースもあるが中核機能はキー不要で完結する。
-  - 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(2026-12-22分リサーチPR #297で確認。韓国語のwikidocs記事や使い方紹介の日本語ブログ記事〈knightli.com〉はあるが、Zenn/Qiita/noteでの日本語一次検証記事は無し)。
-  - ライセンスについての方針: リポジトリのLICENSEがMITであることを`experiments/day-086/README.md`で確認・記録する。
-  - APIキー・前提条件についての方針: 追加の有料APIキー・GPUは不要。中核ソース(Reddit/HN/Polymarket/GitHub)のみで動作確認するため、当面の方針(有料APIキー必須候補を選ばない)にも合致する。
+  - 出典: https://github.com/lcy362/agnes-video-generator (MIT。2026-12-23分リサーチPR #301で発見・記録。本日2026-12-23時点のGitHub Trending Pythonで+44star/日)
+  - 概要: テキストや画像から4〜12秒の720P動画、または1〜30ショットのマルチショット動画(ナレーション・字幕付き)を生成するセルフホスト型OSSアプリ。内部ではAgnes AI社の無料枠モデル(`agnes-video-2.5-flash`)をクラウド推論で呼び出すため、ローカルGPUは不要で通常のノートPCで動く。Webブラウザ版(video.lichuanyang.top)も提供される。
+  - 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(2026-12-23分リサーチPR #301で確認。中国語の技術メディア記事はあるが日本語の紹介・検証記事は未検出)。
+  - ライセンスについての方針: リポジトリ本体のLICENSEがMITであることを`experiments/day-087/README.md`で確認・記録する。
+  - APIキー・前提条件についての方針: 上流モデル呼び出しに「無料のAgnes AI APIキー」の取得(サインアップ)が必要だが、有料ではない。オプションの有料ゲートウェイ〈Infistar〉経由の追加モデル〈Kling/Vidu/Seedance等〉は使わず、無料枠の範囲に限定して検証する(当面の「有料APIキー必須候補を選ばない」方針を維持)。GPU不要。
   - 検証スコープ・手順(案):
-    1. `experiments/day-086/`にライセンス確認・検証スコープを明記したREADMEを作る。
-    2. `/plugin marketplace add mvanhorn/last30days-skill` → `/plugin install last30days` でClaude Codeにスキルを導入する。
-    3. 本チャレンジに関係するトピック(例:「AI coding agent news」「LLM agent benchmark」等)で実際に`/last30days <topic>`を実行する。
-    4. 出力されたレポート(出典・要約)をそのまま`results.md`に記録する。本リサーチRoutineが今朝(2026-12-22分PR #297)手作業のWebSearch/WebFetch巡回で見つけた候補・出典と突き合わせ、カバレッジ・出典の正確性・重複排除の質を比較する。動かなかった部分・キーが無く試せなかった任意ソースも正直に書く。
-    5. 本Routine自身が毎朝行っている「情報源を1つずつ巡回してbacklog.mdに追記する」作業と、このスキル1つに任せた場合の質・速度の違いを自己言及的なBefore/After比較としてまとめる。
-  - 記事化の切り口: 「AIニュースを毎日拾うリサーチRoutine」自身の仕事を、既製のリサーチスキルに任せたらどう変わるかという自己言及的な検証記事にする。
-  - 注記: この候補は2026-12-22分のリサーチPR(#297、backlog.mdへの追記)で発見・記録した。本PR作成時点でPR #297はmainに未マージのため、backlog.md側の状態更新(未選択→採用済み(day-086))はPR #297のマージ後に別途行う(Day 074〜085と同じ扱い)。本PRではbacklog.mdを変更せず、#297との競合を避ける。
+    1. `experiments/day-087/`にライセンス確認・検証スコープ(無料枠限定であること)を明記したREADMEを作る。
+    2. 無料のAgnes AI APIキーを取得し、公式READMEの手順でセットアップする(有料ゲートウェイInfistarは使わない)。
+    3. テキストプロンプトからの短尺動画(4〜12秒、720P)を1〜2本、マルチショット動画(2〜3ショット程度)を1本、実際に生成する。
+    4. 生成にかかった時間・出力ファイルの仕様(解像度・秒数・ファイルサイズ)・実行コマンドと出力ログをそのまま`results.md`に記録する。無料枠の制限(生成本数・解像度上限等)に実際に引っかかった場合もそのまま記録する。
+    5. 本リポジトリ自身のSNS用解説動画レンダラー(`tools/video/render.py`、内製・ローカルレンダリング)と、agnes-video-generator(クラウドAI生成)という2つの「動画を作る」アプローチの違い(所要時間・映像の自由度・コスト構造)を自己言及的に比較する切り口で記事化する。
+  - 記事化の切り口: 「AI動画生成をノートPCだけで試せるか」。無料枠の範囲でどこまでの動画が作れるかを実測し、本チャレンジ自身が使っている内製動画レンダラーとの違いを比較する。
+  - 注記: この候補は2026-12-23分のリサーチPR(#301、backlog.mdへの追記)で発見・記録した。本PR作成時点でPR #301はmainに未マージのため、backlog.md側の状態更新(未選択→採用済み(day-087))はPR #301のマージ後に別途行う(Day 074〜086と同じ扱い)。本PRではbacklog.mdを変更せず、#301との競合を避ける。
 
 状態: 設定済み
