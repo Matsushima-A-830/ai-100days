@@ -1,7 +1,7 @@
 # Day 086 results — mvanhorn/last30days-skill
 
 - 出典: https://github.com/mvanhorn/last30days-skill (MIT, v5.1.2)
-- 検証日: 2026-12-23(実装Routine, クラウド実行環境)
+- 検証日: 2026-12-23(実装Routineのクラウド実行環境での一次検証 + 同日ローカルPCでの追試)
 - 検証対象: `/last30days <topic>` として導入するリサーチ用Agent Skill本体(`skills/last30days/`)
 
 全ログの生出力は [`logs/`](./logs/) にそのまま置いた(`run1-broad-topic.log` / `run2-diagnose.log` /
@@ -53,11 +53,26 @@ Reddit unreachable: no path served; search down; brave down; ddg down; startpage
 Polymarket auth-failed: URL Error: Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)
 ```
 
-エラー文に「agent proxy: no rule or network setting allows this host」と明記されている通り、これは
-ツール自体の不具合ではなく本Routineのクラウド実行環境のネットワーク許可リスト(`www.reddit.com` /
-`hn.algolia.com` / `gamma-api.polymarket.com` が未許可)による制約。CLAUDE.mdの「Routine環境の制約」に
-該当するため、この3ソース自体の評価は本記事では扱わない(ローカル検証時にこの3ソースも含めて
-再実行することを推奨)。
+エラー文に「agent proxy: no rule or network setting allows this host」とある通り、この3ソースの失敗は
+ツール自体の不具合ではなくRoutine環境のネットワーク制約によるもの(CLAUDE.mdの「Routine環境の制約」に
+該当)。記事等には書かず、ローカル検証にエスカレーションした。
+
+### ローカル追試(同日・ローカルPC, キーなし)
+
+同じコマンドをローカルPCで再実行した生ログを [`logs/local-run4-4source.log`](./logs/local-run4-4source.log) に置いた。結果は次の通りで、Routine環境での失敗の大半は環境固有だったことが分かった。
+
+- GitHub: 成功(PR 12件)。
+- **Hacker News: 成功(12 stories)。** Routine環境のproxyブロックが原因だったと確認できた。
+- **Polymarket: エラーなく応答(このトピックに該当市場が無く0件)。** これもRoutine環境固有の失敗だった。
+- **Reddit: ローカルでも失敗。ただし理由が別**で、Reddit自身が未認証アクセスに `HTTP 403: Blocked` を返し、フォールバックの検索エンジン経由(Brave/DDG/Startpage)もレート制限で弾かれた。キーなしでは安定しない、という読者も遭遇しうる現実的な制約。
+
+```
+[RedditSearch] global page 1 failed: HTTP 403: Blocked
+[RedditSearch] site search is blocked for this network (HTTP 403: Blocked); skipping the remaining searches
+[RedditWeb] 0 threads from 1 web queries (brave throttled, ddg throttled, startpage throttled; 0 non-thread links skipped)
+```
+
+→ 記事・X・noteは「GitHub/HN/Polymarketはキーなしで動作、Redditだけはキーなしでは安定しない」というローカル検証結果を主役にし、Routine環境のproxy制約そのものには触れない。
 
 ## 4. 動作確認(2) — 今朝の手動リサーチ(PR #297)と同じ話題で突き合わせ
 
@@ -103,14 +118,16 @@ enrichmentは以下のように403で軒並み失敗した。
 [GitHub] Star enrichment: fetching 8 repos
 [GitHub] 403 rate limited or forbidden: https://api.github.com/repos/serenity-js/serenity-js
 [GitHub] 403 rate limited or forbidden: https://api.github.com/repos/SyuanTsai/SyuanTsai.github.io
-...(6件中5件が403)
+...(fetching 8 repos の8件すべてが403。`logs/run1-broad-topic.log` L28-36)
 ```
 
 GitHub非公開リポジトリの可視性を誤って認証済みトークンで確認してしまうことを避けるための意図的な
-設計トレードオフだが、結果として「追加キーなしでも動く」と謳われているGitHub経路でも、1クエリで
-複数リポジトリのスター数を集めようとするとすぐ匿名レート制限(60回/時)に当たることが分かった。
-検索結果のランキング自体(スコア・抜粋)には影響しないが、出力中のスター数などの補足情報が
-欠落する形で表面化する。
+設計トレードオフ。このRoutine実行時は匿名枠(60回/時)を使い切っていたため、1クエリ内の8件すべてが
+403で弾かれた。一方、ローカルPCで匿名枠が新鮮な状態で同じコマンドを実行すると、enrichmentはそのまま
+成功した([`logs/local-run4-4source.log`](./logs/local-run4-4source.log): `Star enrichment: annotated 13 candidates`、
+[`logs/local-run5-garak.log`](./logs/local-run5-garak.log): `annotated 6 candidates`、どちらも403ゼロ)。
+つまりこの403は恒常的な不具合ではなく匿名枠の残り回数しだいの挙動で、記事では「匿名枠を使い切ると
+そこだけ403で落ちる(枠が残っていれば成功する)」と表現した。検索結果のランキング自体(スコア・抜粋)には影響しない。
 
 ## 6. 動作確認(4) — discovery(トレンド一覧)モードの誠実な失敗
 
@@ -123,6 +140,10 @@ $ python3 scripts/last30days.py --discover --auto-resolve --emit md
 ランキングされたノイズを出すよりは、正直に空の結果を報告する)」という空レポートを返した。ソースが
 落ちているときに適当な話題をでっち上げず正直に「何もない」と言う設計は、検証対象として好印象だった。
 
+ローカルPCで同じモードを実行すると(Hacker Newsが生きている状態)、`Starship Caught`・`Claude Code`等の
+実際のトレンド候補を並べた非空レポートを返した([`logs/local-run6-discover.log`](./logs/local-run6-discover.log))。
+空レポートはあくまで依存ソースが全滅したときの挙動で、HNが生きていれば通常どおりトレンドを返すことを確認した。
+
 ## 7. まとめ
 
 - ライセンス: MIT、追加の有料APIキー・GPU不要で確認完了。
@@ -130,4 +151,4 @@ $ python3 scripts/last30days.py --discover --auto-resolve --emit md
   (GitHub Trendingボットのissue)で裏取りできた。
 - 一方で「キー不要」を謳うGitHub経路も、スター数などのenrichmentは意図的に匿名tierを使うため
   複数リポジトリを1クエリで扱うとすぐ匿名レート制限に当たる。
-- Reddit/Hacker News/Polymarketは本Routine環境のネットワーク制約で未検証。ローカル検証待ち。
+- Hacker News/Polymarketはローカル追試でキーなし動作を確認(Routineでの失敗は環境固有)。Redditはローカルでもキーなしでは403で安定しない。
