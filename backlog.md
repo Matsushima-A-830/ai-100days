@@ -3392,3 +3392,39 @@
 - 検証難易度: 高。著者らが使うVarLoopモデルの重み公開有無は不明で、評価コードも未公開と見られる。本リポジトリの方針(APIキー不要・6時間以内)に合わせるなら、ループ構造を持つ公開モデル(例: 既存チャレンジで扱ったNanbeige4.3等のループ型Transformer)か、reasoning on/off切り替え可能な小型オープンモデルで代替し、多肢選択式(正誤が機械的に判定できる)ベンチマークの小規模サブセットに絞って「推論量を増やす」vs「ループ回数を増やす」場合の確信度較正の違いを縮小再現する必要がある。judgeモデルに有料APIを使わない設計が必須。
 - 見栄え: 中〜高。「LLMに自分の回答への自信度を言わせ、それがどれだけ的中しているか」という確信度較正の可視化はグラフ映えしやすく、本チャレンジで既出のループ型Transformer(day-084 Nanbeige4.3)との接続も作れる。ただし縮小再現の設計次第で説得力が左右されるため、採用する場合は検証スコープをtoday.md側で具体的に絞り込む必要がある。
 - 状態: 未選択
+
+### [2026-12-24] kalil0321/reverse-api-engineer — ウェブサイトの通信を型付きAPIクライアントに自動変換するCLI(本日GitHub Trending Pythonで+851star/日)
+
+- 出典: https://github.com/kalil0321/reverse-api-engineer (MIT)
+- 概要: ブラウザ(Chrome/Playwright)で捕捉した通信(HAR)をもとに、コーディングエージェント(Claude Code/Codex/Cursor/OpenCode等)に型付きのAPIクライアントコードを生成させるCLIツール。手動操作でHARを保存する「manual」モード、AIがブラウザを自律操作して探索する「agent」モード、保存済みHARから再生成するだけの「engineer」モードの3種を持つ。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索した範囲では日本語の紹介・検証記事は未検出。著者自身による英語のDEV.to解説記事はあり)
+- 検証難易度: 低(MIT。`uv tool install reverse-api-engineer`または`pip install`のみで導入可能。「manual」モードなら保存済みHARファイルを使うだけでブラウザ自動操作は不要、コード生成はClaude Code自身の機能を使えるため追加の有料APIキーも不要。GPU不要。「agent」モードはPlaywright/Chromeでのブラウザ自律操作が必要だが、本リポジトリの実行環境には既にPlaywrightが用意されている)
+- 見栄え: 高。公開APIを持つ無料Webサービス(天気・公開データ等)に対し実行し、「素のcurl/ブラウザ操作」と「生成された型付きクライアントコードでの呼び出し」のBefore/Afterを実演しやすい。
+- 状態: 未選択
+
+### [2026-12-24] google/skills — Google公式のAgent Skillsリポジトリ(本日GitHub Trending Pythonで+265star/日)
+
+- 出典: https://github.com/google/skills (Apache-2.0)
+- 概要: Google Cloud Next 2026で発表された、Google公式のAgent Skills集。AlloyDB・BigQuery・Cloud Run・Cloud SQL・Firebase・Gemini API・GKE等のGoogle Cloud関連スキルを収録し、`npx skills install github.com/google/skills`でGemini CLI・Antigravity等のエージェントに導入できる。Agent Skills形式自体はAnthropicのSkills(day-013で検証したknowledge-work-plugins等と同系統)と互換の素朴なMarkdown+メタデータ構成のため、Claude Code側からも読み込める可能性がある。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(google/skills自体を検証した日本語記事は検索した範囲では未検出。G-gen社のブログやCodeZineに紹介記事はあるがZenn/Qiita/noteでの一次検証記事ではない)
+- 検証難易度: 低(Apache-2.0。導入コマンド1つで、スキルの指示内容・構成自体を検証する範囲に絞ればGoogle Cloudアカウント・有料APIキーも不要。GPU不要)
+- 見栄え: 中〜高。day-013で検証したAnthropic公式Skills集との「設計思想の違い(Google Cloud特化 vs 職種特化)」を比較する切り口が作りやすく、本チャレンジの自己言及的な文脈(Claude Code Routineで運営)にも合う。
+- 状態: 未選択
+
+### [2026-12-24] NVIDIA/NOCA — デスクトップ/ブラウザ/ターミナルを操作するAIエージェントの安全性研究用サンドボックス(本日GitHub Trending Pythonで本日+1,654starと急伸)
+
+- 出典: https://github.com/NVIDIA/NOCA (Apache-2.0。関連論文: arXiv:2612.29645)
+- 概要: NVIDIAが公開した、AIエージェントによる安全なコンピュータ操作(デスクトップアプリ・ブラウザ・ターミナル)を研究するための実験的ツールキット。プランナー・エグゼキューター・アセッサーの3役割構成のエージェントを、NVIDIA OpenShellが提供するサンドボックス内で動かし、操作対象は別のターゲットマシンに分離する設計(認証情報がサンドボックスに入らない)。Native自律モード・Codex(Responses API)モード・Lite(他エージェント制御)モードの3種を持つ。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索した範囲では日本語の紹介・検証記事は未検出。イタリア語メディアの日本語版記事が1件見つかったのみ)
+- 検証難易度: 高。公式セットアップはNVIDIA OpenShellサンドボックス+操作対象の別ターゲットVMという2台構成が前提でDockerや互換マシンも必要。本リポジトリの方針(6時間以内・大掛かりなインフラ不要)に合わせるなら、本格的なサンドボックス構築は見送り、READMEのアーキテクチャ(プランナー/エグゼキューター/アセッサーの3役割分離)をコードレベルで読み解く、またはターゲットをlocalhostに簡略化した最小構成に絞る等、検証スコープの大幅な縮小が前提になる。有料APIキーは必須ではない(Claude Code自身のモデルを使うLiteモードであれば検証できる可能性がある)。
+- 見栄え: 高。本日のGitHub Trending上位かつ急伸中というニュース性が強く、「エージェントにPCを操作させる際の安全設計をNVIDIAがどう考えたか」という切り口は関心を引きやすい。ただしインフラ構築のハードルが高いため、採用する場合はtoday.mdで検証スコープを具体的に絞り込む必要がある。
+- 状態: 未選択
+
+### [2026-12-24] HKUDS/Vibe-Trading — 自然言語の取引アイデアをルール・コードに変換するOSSトレーディングエージェント(本日GitHub Trending Pythonで+485star/日)
+
+- 出典: https://github.com/HKUDS/Vibe-Trading (MIT)
+- 概要: 香港大学data science lab(HKUDS)が公開した、「1,200 USDTでSOLを押し目で買う」のような自然言語の取引アイデアをバックテスト・ルール・コードに変換するOSSトレーディングエージェント。株式(yfinance)・暗号資産(OKX公開API)は無料でデータ取得でき、LLM部分はOpenAI互換API(OpenRouter/DeepSeek等)のほかローカルのOllamaでも動作する。複数エージェントによるスワーム機能や一部のプレミアム情報源(Finnhub/Alpha Vantage等)はオプションで有料キーが必要だが無料の代替も用意されている。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索した範囲ではこのリポジトリ自体を扱った日本語記事は未検出。「バイブトレーディング」という用語自体を解説する日本語記事〈bitsgap・blockeden等の企業ブログ〉はあるが、このOSSを実際に動かした検証記事ではない)
+- 検証難易度: 中。MITで、無料のOllama+無料データソース(yfinance/OKX公開API)の組み合わせなら追加の有料APIキー不要、GPUも不要(ローカルLLMの精度次第で応答品質に制約がある可能性あり)。検証は実運用の自動売買ではなく紙上のバックテスト・ペーパートレーディングの範囲に限定し、実資金での売買は行わない前提で進める必要がある。
+- 見栄え: 高。自然言語の指示→生成されたルール/コード→バックテスト結果(損益曲線等)という一連の流れはBefore/After的に見せやすい。ただし金融(投資助言と誤解されない表現)に注意が必要で、採用する場合は記事中で「検証はバックテスト・ペーパートレーディングに限り実資金の売買は行っていない」旨を明記する必要がある。
+- 状態: 未選択
