@@ -1,0 +1,74 @@
+{
+  "day": 87,
+  "project": "Agnes Video Generator",
+  "slug": "agnes-video-generator",
+  "tagline": "A self-hosted AI video app that claims no GPU, no subscription",
+  "source_url": "github.com/lcy362/agnes-video-generator",
+  "license": "MIT",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 87: Agnes Video Generator, a self-hosted AI video app that claims no GPU and no subscription, MIT licensed, trending on GitHub."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "A local FastAPI server, no GPU required",
+        "Calls Agnes AI's free cloud video model",
+        "Turns a text prompt into a short MP4 clip"
+      ],
+      "narration": "It runs a local server with no GPU, then calls Agnes AI's free cloud model to turn a text prompt into a short video clip."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {"id": "idea", "label": "Text prompt", "sub": "a cat walking in a garden", "pos": [0, 0], "span": 2},
+        {"id": "server", "label": "Local server", "sub": "FastAPI, CPU only", "pos": [0, 1]},
+        {"id": "tasks", "label": "Create task", "sub": "POST /api/tasks", "pos": [1, 1]},
+        {"id": "keycheck", "label": "API key check", "sub": "has_key: false", "pos": [0, 2]},
+        {"id": "agnesai", "label": "Agnes AI platform", "sub": "free sign-up required", "pos": [1, 2]},
+        {"id": "cloudmodel", "label": "Cloud video model", "sub": "agnes-video-2.5-flash", "pos": [0, 3], "span": 2}
+      ],
+      "edges": [
+        {"from": "idea", "to": "server", "label": "prompt"},
+        {"from": "server", "to": "tasks", "label": "handles"},
+        {"from": "tasks", "to": "keycheck", "label": "checks"},
+        {"from": "keycheck", "to": "agnesai", "label": "blocked"},
+        {"from": "agnesai", "to": "cloudmodel", "label": "unlocks"}
+      ],
+      "steps": [
+        {
+          "focus": ["idea", "server", "tasks"],
+          "narration": "We cloned the repo, installed CPU-only dependencies, and started the server. It ran fine and accepted a request to create a video task."
+        },
+        {
+          "focus": ["tasks", "keycheck"],
+          "narration": "But before doing anything else, the server checked for an API key, and found none configured."
+        },
+        {
+          "focus": ["keycheck", "agnesai", "cloudmodel"],
+          "narration": "The response pointed us to Agnes AI's own site for a free key, required before any request reaches the cloud video model."
+        }
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "0",
+      "caption": "Video clips actually generated. The server itself needs no GPU, but calling the cloud model needs a free Agnes AI account we did not create mid-run.",
+      "lines": [
+        "$ curl -X POST /api/tasks -F idea=...",
+        "detail: configure API key first",
+        "free key: platform.agnes-ai.com"
+      ],
+      "narration": "Zero clips came out of this run. The app itself needs no GPU, but generating even one video needs a free Agnes AI account we chose not to create automatically."
+    },
+    {
+      "type": "outro",
+      "heading": "Full write-up on Zenn (Japanese)",
+      "narration": "Free app, real cloud account wall. The write-up, license and sources are linked below."
+    }
+  ]
+}
