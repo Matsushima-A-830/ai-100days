@@ -1,0 +1,75 @@
+1
+00:00:00,000 --> 00:00:02,419
+Day 87: Agnes Video Generator,
+
+2
+00:00:02,419 --> 00:00:06,371
+a self-hosted AI video app that claims no GPU and
+
+3
+00:00:06,371 --> 00:00:10,403
+no subscription, MIT licensed, trending on GitHub.
+
+4
+00:00:10,853 --> 00:00:13,352
+It runs a local server with no GPU,
+
+5
+00:00:13,352 --> 00:00:17,637
+then calls Agnes AI's free cloud model to turn a text prompt
+
+6
+00:00:17,637 --> 00:00:19,351
+into a short video clip.
+
+7
+00:00:19,801 --> 00:00:23,491
+We cloned the repo, installed CPU-only dependencies,
+
+8
+00:00:23,491 --> 00:00:25,124
+and started the server.
+
+9
+00:00:25,124 --> 00:00:29,240
+It ran fine and accepted a request to create a video task.
+
+10
+00:00:29,690 --> 00:00:31,646
+But before doing anything else,
+
+11
+00:00:31,646 --> 00:00:35,495
+the server checked for an API key, and found none configured.
+
+12
+00:00:35,945 --> 00:00:39,616
+The response pointed us to Agnes AI's own site for a free key,
+
+13
+00:00:39,616 --> 00:00:43,050
+required before any request reaches the cloud video model.
+
+14
+00:00:43,500 --> 00:00:45,910
+Zero clips came out of this run.
+
+15
+00:00:45,910 --> 00:00:48,019
+The app itself needs no GPU,
+
+16
+00:00:48,019 --> 00:00:52,689
+but generating even one video needs a free Agnes AI account we
+
+17
+00:00:52,689 --> 00:00:55,250
+chose not to create automatically.
+
+18
+00:00:55,700 --> 00:00:58,170
+Free app, real cloud account wall.
+
+19
+00:00:58,170 --> 00:01:01,876
+The write-up, license and sources are linked below.
