@@ -12,7 +12,8 @@
 - 検証に使ったローカルLLM `Qwen2.5-3B-Instruct-GGUF` は **Qwen RESEARCH LICENSE AGREEMENT**
   (非商用・研究/評価目的限定)。本検証は技術検証目的であり商用利用ではない。
 - `llama-cpp-python`: MIT。
-- 検証用データセット `gokulalex/top10-crypto-daily-ohlcv-2024-2026`: CC0-1.0。
+- 検証用データセット `gokulalex/top10-crypto-daily-ohlcv-2024-2026`: CC BY 4.0(要出典表示。原データはBinance由来)。
+  ※データセットのREADMEには "CC0-1.0" とあるが、同梱のLICENSE.txtは "CC BY 4.0"(かつ原データ提供元=Binanceの規約順守を利用者責任とする)と記載しており表記が食い違う。より保守的にCC BY 4.0として扱う。
 
 ## 再現手順
 
@@ -60,7 +61,7 @@ MAX_RETRIES=1
 
 ### 4. ローカルの市場データ(無料、ネットワーク不要)
 
-`gokulalex/top10-crypto-daily-ohlcv-2024-2026`(CC0-1.0, Hugging Face Datasets)から
+`gokulalex/top10-crypto-daily-ohlcv-2024-2026`(CC BY 4.0, Hugging Face Datasets)から
 SOL-USDTの日足のみを抽出し、Vibe-Tradingの `local:` データソース用フォーマット
 (`date,open,high,low,close,volume`)に変換したものを `data/sol_usdt_daily.csv` に同梱している。
 
@@ -121,5 +122,5 @@ python backtest/runner.py ~/.vibe-trading/runs/manual-sol-rsi
 - `manual_engine_run_output.json` — 手動実行したバックテストエンジンの生出力
 - `manual_engine_trades.csv` — 同上のトレード明細
 - `strategy/config.json`, `strategy/code/signal_engine.py` — 手書きした戦略コード
-- `data/sol_usdt_daily.csv` — 検証に使った実データ(SOL-USDT日足, CC0-1.0由来)
+- `data/sol_usdt_daily.csv` — 検証に使った実データ(SOL-USDT日足, CC BY 4.0のデータセット由来)
 - `llm_transcripts/` — ローカルLLMとのやり取りの生ログ(試行1・試行2)

@@ -19,10 +19,12 @@ today.md / backlog.md の方針どおり、有料LLM APIキー・有料プレミ
 - 市場データ: Vibe-Trading組み込みのOKX/yfinance等のネットワーク越し取得ではなく、
   **`local:`データソース**(Vibe-Trading公式にドキュメント化された、CSV/Parquetを直接読ませる機能、
   ネットワークに一切フォールバックしない)を使用。CSVの中身は Hugging Face Datasets の
-  `gokulalex/top10-crypto-daily-ohlcv-2024-2026`(**CC0-1.0**)からSOL-USDTの日足880本
+  `gokulalex/top10-crypto-daily-ohlcv-2024-2026`(**CC BY 4.0**、出典明記のうえ使用。原データはBinance由来)からSOL-USDTの日足880本
   (2024-01-01〜2026-05-29)を抽出したもの。today.mdの例示(「SOLを押し目で買う」)に合わせてSOLを選んだ。
 
 この構成であれば、Vibe-Trading自体・LLM・データのいずれにも有料APIキーは不要。
+
+> (内部メモ・引き継ぎ用) 公式案内のOllamaは、Routine実行環境からは配布元(ollama.com)への接続経路の都合でセットアップできず、同じ「無料・ローカル・キー不要」の条件を満たすllama-cpp-python経路を採用した。ローカルPCではollama.comに到達可能(HTTP 200)で、これはRoutine環境固有の制約のため記事・X・note・カード・動画には記載しない(CLAUDE.md方針)。検証内容(ローカルLLMでのtool calling)はどちらの経路でも成立する。
 
 ## 1. ライセンス確認
 
@@ -31,7 +33,8 @@ today.md / backlog.md の方針どおり、有料LLM APIキー・有料プレミ
   が同梱されている旨の記載あり。
 - Qwen2.5-3B-Instruct-GGUF: **Qwen RESEARCH LICENSE AGREEMENT**(非商用・研究/評価目的限定)。
 - llama-cpp-python: MIT。
-- crypto OHLCVデータセット(`gokulalex/top10-crypto-daily-ohlcv-2024-2026`): CC0-1.0。
+- crypto OHLCVデータセット(`gokulalex/top10-crypto-daily-ohlcv-2024-2026`): **CC BY 4.0**(要出典表示。原データはBinance由来)。
+  なお、このデータセットはREADMEに "CC0-1.0"、同梱のLICENSE.txtに "CC BY 4.0"(かつ原データ=Binanceの規約順守を利用者責任とする)とあり、自身のライセンス表記が食い違っている。ローカル追試でLICENSE.txtを確認し、より保守的なCC BY 4.0として扱い、出典を明記して使用した。
 
 ## 2. 自然言語→バックテストの実行(ローカルLLM経由)
 
