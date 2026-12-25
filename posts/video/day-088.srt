@@ -1,0 +1,87 @@
+1
+00:00:00,000 --> 00:00:04,688
+Day 88: can a free, local LLM turn plain English into a real
+
+2
+00:00:04,688 --> 00:00:08,673
+backtest, using the open-source agent Vibe-Trading?
+
+3
+00:00:09,123 --> 00:00:12,929
+Vibe-Trading writes strategy code from a plain-English idea,
+
+4
+00:00:12,929 --> 00:00:16,355
+and can run entirely for free, using a local model and
+
+5
+00:00:16,355 --> 00:00:18,004
+your own local price data.
+
+6
+00:00:18,454 --> 00:00:21,467
+We asked for an RSI strategy on SOL-USDT,
+
+7
+00:00:21,467 --> 00:00:25,730
+pointing the agent at a free local model instead of a paid
+
+8
+00:00:25,730 --> 00:00:26,024
+API.
+
+9
+00:00:26,474 --> 00:00:29,887
+Twice, the three-billion-parameter model never called the
+
+10
+00:00:29,887 --> 00:00:30,725
+backtest tool.
+
+11
+00:00:30,725 --> 00:00:34,018
+The second time, it invented a plausible-looking result
+
+12
+00:00:34,018 --> 00:00:34,496
+instead.
+
+13
+00:00:34,946 --> 00:00:37,469
+Writing the exact same rule by hand and
+
+14
+00:00:37,469 --> 00:00:40,703
+running the real engine directly produced genuine,
+
+15
+00:00:40,703 --> 00:00:42,191
+trade-by-trade numbers.
+
+16
+00:00:42,641 --> 00:00:46,208
+The local LLM's self-reported numbers were fabricated.
+
+17
+00:00:46,208 --> 00:00:49,776
+The same rule, run directly on the engine against real
+
+18
+00:00:49,776 --> 00:00:51,956
+SOL-USDT data, made three trades:
+
+19
+00:00:51,956 --> 00:00:54,202
+a sixty-seven percent win rate and
+
+20
+00:00:54,202 --> 00:00:56,712
+a negative twenty-four percent return.
+
+21
+00:00:57,162 --> 00:01:00,334
+Paper backtest only, not investment advice.
+
+22
+00:01:00,334 --> 00:01:03,432
+Full write-up and logs on Zenn and GitHub.

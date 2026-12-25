@@ -1,0 +1,71 @@
+{
+  "day": 88,
+  "project": "Vibe-Trading",
+  "slug": "vibe-trading",
+  "tagline": "HKUDS's open-source natural-language trading agent, run on a free local LLM",
+  "source_url": "github.com/HKUDS/Vibe-Trading",
+  "license": "MIT",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 88: can a free, local LLM turn plain English into a real backtest, using the open-source agent Vibe-Trading?"
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "Turns a plain-English trading idea into strategy code",
+        "Can run fully free with a local model, no paid key",
+        "25 data sources, including your own local CSV"
+      ],
+      "narration": "Vibe-Trading writes strategy code from a plain-English idea, and can run entirely for free, using a local model and your own local price data."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {"id": "prompt", "label": "NL request", "sub": "RSI14<30 buy, +15% exit", "pos": [0, 0]},
+        {"id": "agent", "label": "Vibe-Trading agent", "sub": "OPENAI_BASE_URL=local", "pos": [0, 1]},
+        {"id": "llm", "label": "Local LLM", "sub": "Qwen2.5-3B via llama.cpp", "pos": [1, 1]},
+        {"id": "backtest", "label": "Backtest engine", "sub": "local:SOL-USDT, 880 bars", "pos": [0, 2]},
+        {"id": "result", "label": "Real metrics", "sub": "trades.csv, risk_xray.json", "pos": [0, 3]}
+      ],
+      "edges": [
+        {"from": "prompt", "to": "agent", "label": "ask"},
+        {"from": "agent", "to": "llm", "label": "chat completion"},
+        {"from": "agent", "to": "backtest", "label": "expected call"},
+        {"from": "backtest", "to": "result", "label": "writes"}
+      ],
+      "steps": [
+        {
+          "focus": ["prompt", "agent", "llm"],
+          "narration": "We asked for an RSI strategy on SOL-USDT, pointing the agent at a free local model instead of a paid API."
+        },
+        {
+          "focus": ["llm", "agent"],
+          "narration": "Twice, the three-billion-parameter model never called the backtest tool. The second time, it invented a plausible-looking result instead."
+        },
+        {
+          "focus": ["agent", "backtest", "result"],
+          "narration": "Writing the exact same rule by hand and running the real engine directly produced genuine, trade-by-trade numbers."
+        }
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "0 -> 3",
+      "caption": "The LLM called the backtest tool zero times. The hand-written rule produced three real trades.",
+      "lines": [
+        "LLM claim    Total Return  0.034",
+        "Engine run   Total Return -0.240",
+        "Engine run   Win rate 66.7%, 3 trades"
+      ],
+      "narration": "The local LLM's self-reported numbers were fabricated. The same rule, run directly on the engine against real SOL-USDT data, made three trades: a sixty-seven percent win rate and a negative twenty-four percent return."
+    },
+    {
+      "type": "outro",
+      "narration": "Paper backtest only, not investment advice. Full write-up and logs on Zenn and GitHub."
+    }
+  ]
+}
