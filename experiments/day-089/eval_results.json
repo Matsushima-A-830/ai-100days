@@ -1,0 +1,25 @@
+[
+  {
+    "task": "train tunnel -> miles",
+    "tool_used": "km_to_miles",
+    "expected_tool_chain": [
+      "calculator",
+      "km_to_miles"
+    ],
+    "tool_match": false,
+    "got_answer": 113.09,
+    "expected_answer": 103.77,
+    "answer_match": false
+  },
+  {
+    "task": "(12*7)-9",
+    "tool_used": "km_to_miles",
+    "expected_tool_chain": [
+      "calculator"
+    ],
+    "tool_match": false,
+    "got_answer": 7.46,
+    "expected_answer": 75.0,
+    "answer_match": false
+  }
+]

@@ -1,0 +1,71 @@
+1
+00:00:00,000 --> 00:00:04,956
+Day 89: future-agi, a self-hostable LLM observability
+
+2
+00:00:04,956 --> 00:00:08,510
+platform, with no paid API key at all.
+
+3
+00:00:08,960 --> 00:00:13,055
+Future-agi traces every step an agent takes, scores the runs,
+
+4
+00:00:13,055 --> 00:00:16,681
+and can self-host the whole stack with Docker Compose.
+
+5
+00:00:17,131 --> 00:00:21,658
+A tiny local agent, running a half-billion parameter model on
+
+6
+00:00:21,658 --> 00:00:23,958
+CPU, picks a tool and calls it.
+
+7
+00:00:23,958 --> 00:00:26,407
+No paid key is involved anywhere.
+
+8
+00:00:26,857 --> 00:00:31,294
+Every agent, LLM, and tool span is sent over OpenTelemetry to
+
+9
+00:00:31,294 --> 00:00:33,185
+the self-hosted collector.
+
+10
+00:00:33,635 --> 00:00:35,275
+Spans land in ClickHouse,
+
+11
+00:00:35,275 --> 00:00:39,015
+and a plain code script checks the final answer against a
+
+12
+00:00:39,015 --> 00:00:40,786
+hand-computed ground truth.
+
+13
+00:00:41,236 --> 00:00:43,263
+All eight spans arrived correctly.
+
+14
+00:00:43,263 --> 00:00:46,900
+But the half-billion-parameter model picked a unit-conversion
+
+15
+00:00:46,900 --> 00:00:49,762
+tool when it needed a calculator, on both tasks,
+
+16
+00:00:49,762 --> 00:00:52,684
+so the deterministic eval scored zero out of two.
+
+17
+00:00:53,134 --> 00:00:55,482
+The observability layer worked perfectly.
+
+18
+00:00:55,482 --> 00:00:58,347
+It just proved the model under test was too small.
