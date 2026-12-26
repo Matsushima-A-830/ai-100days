@@ -10,7 +10,7 @@ GROUND_TRUTH = [
     {
         "task": "train tunnel -> miles",
         "expected_tool_chain": ["calculator", "km_to_miles"],
-        "expected_answer": round((182 - 15) * 0.621371, 2),  # 103.68
+        "expected_answer": round((182 - 15) * 0.621371, 2),  # 103.77
         "tolerance": 0.5,
     },
     {

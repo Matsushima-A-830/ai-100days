@@ -203,21 +203,6 @@
     </div>
   </section>
 
-  <section class="block">
-    <div class="block-label">Docker-in-Docker環境で踏んだ唯一の設定問題(ツール本体のバグではない)</div>
-    <div class="terminal">
-      <div class="term-row">
-        <span class="term-tag">error</span>
-        <span class="toks">clickhouse: "error setting rlimit type 7: operation not permitted"</span>
-      </div>
-      <div class="term-row">
-        <span class="term-tag">cause</span>
-        <span class="toks">host nofile hard limit 20000 &lt; compose要求 262144</span>
-      </div>
-      <div class="term-foot">docker-compose.override.ymlでnofileを20000/20000に下げたら解消。通常ホストでは上限がもっと高く発生しないと見込まれる。</div>
-    </div>
-  </section>
-
   <div class="caveat">
     <span class="mark">⚠</span>
     <p>今回有料キーなしで検証できたのはTrace(完全動作)とEvaluate(決定論的evalのみ)。公式が前提とするLLMベースのSimulate/Improve/Protectは今回の検証スコープ外。</p>
