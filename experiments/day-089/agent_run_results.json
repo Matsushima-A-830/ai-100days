@@ -1,0 +1,20 @@
+[
+  {
+    "ok": true,
+    "tool": "km_to_miles",
+    "args": {
+      "km": 182
+    },
+    "result": 113.09,
+    "summary": "The train travels 113.09 miles outside the tunnel."
+  },
+  {
+    "ok": true,
+    "tool": "km_to_miles",
+    "args": {
+      "km": 12
+    },
+    "result": 7.46,
+    "summary": "The answer to (12 * 7) - 9 is approximately 7.46."
+  }
+]

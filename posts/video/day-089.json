@@ -1,0 +1,71 @@
+{
+  "day": 89,
+  "project": "future-agi",
+  "slug": "future-agi-selfhost",
+  "tagline": "Self-hosted trace, eval, and self-improvement loop for LLM agents",
+  "source_url": "github.com/future-agi/future-agi",
+  "license": "Apache-2.0",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 89: future-agi, a self-hostable LLM observability platform, with no paid API key at all."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "Traces every agent step with OpenTelemetry",
+        "Scores runs and reruns failures",
+        "Self-hosted with Docker Compose"
+      ],
+      "narration": "Future-agi traces every step an agent takes, scores the runs, and can self-host the whole stack with Docker Compose."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {"id": "agent", "label": "Toy agent", "sub": "Qwen2.5-0.5B, local CPU", "pos": [0, 0], "span": 2},
+        {"id": "sdk", "label": "OTel SDK", "sub": "fi-instrumentation-otel", "pos": [0, 1]},
+        {"id": "collector", "label": "Collector", "sub": "self-hosted :4318", "pos": [1, 1]},
+        {"id": "clickhouse", "label": "ClickHouse", "sub": "spans table", "pos": [0, 2]},
+        {"id": "eval", "label": "Deterministic eval", "sub": "no LLM judge", "pos": [1, 2]}
+      ],
+      "edges": [
+        {"from": "agent", "to": "sdk", "label": "spans"},
+        {"from": "sdk", "to": "collector", "label": "OTLP/HTTP"},
+        {"from": "collector", "to": "clickhouse", "label": "store"},
+        {"from": "clickhouse", "to": "eval", "label": "read back"}
+      ],
+      "steps": [
+        {
+          "focus": ["agent", "sdk"],
+          "narration": "A tiny local agent, running a half-billion parameter model on CPU, picks a tool and calls it. No paid key is involved anywhere."
+        },
+        {
+          "focus": ["sdk", "collector"],
+          "narration": "Every agent, LLM, and tool span is sent over OpenTelemetry to the self-hosted collector."
+        },
+        {
+          "focus": ["collector", "clickhouse", "eval"],
+          "narration": "Spans land in ClickHouse, and a plain code script checks the final answer against a hand-computed ground truth."
+        }
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "8 / 8",
+      "caption": "Every span of two traces was stored with the right parent-child shape. But the model under test got both tasks wrong.",
+      "lines": [
+        "task1: expected 103.77mi got 113.09mi",
+        "task2: expected 75 got 7.46",
+        "eval: 0/2 correct, wrong tool picked"
+      ],
+      "narration": "All eight spans arrived correctly. But the half-billion-parameter model picked a unit-conversion tool when it needed a calculator, on both tasks, so the deterministic eval scored zero out of two."
+    },
+    {
+      "type": "outro",
+      "narration": "The observability layer worked perfectly. It just proved the model under test was too small."
+    }
+  ]
+}
