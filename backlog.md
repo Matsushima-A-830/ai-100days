@@ -3473,3 +3473,39 @@
 - 検証難易度: 中。公式コード・ベンチマークの具体的なURLを本調査時点で特定できなかった点がリスク(採用前にローカルでarXiv本文の参照リストを確認し実在のリポジトリかを確かめる必要がある)。ただし論文の中核的な安全性は「コードとして強制されるタイント追跡・アクセス制御」というモデルに依存しない部分であるため、公式コードが見つからない場合でも、Claude Code自身のサブエージェント機能で2〜3体の簡易エージェント(信頼境界あり)を自作し、プロンプト感染が伝播するケースと、タイント追跡的なラベル付け・境界でのフィルタリングを入れた場合とをBefore/After比較する縮小自作実装であれば、GPU・有料APIキーなしで6時間以内に検証できる見込み。
 - 見栄え: 中〜高。「エージェント同士の何気ないメッセージ経由でインジェクションが波及していく様子」を実際に手を動かして再現し、防御を入れると止まることを見せるのはディフェンシブセキュリティの教材として分かりやすい。
 - 状態: 未選択
+
+### [2026-12-26] mbzuai-oryx/LoopedWSP — ClaudeがループTransformerの重みを勾配降下なしで手書きし迷路等で100%正解(Hugging Face Daily Papers本日17位・10 upvotes)
+
+- 出典: https://github.com/mbzuai-oryx/LoopedWSP (MIT。付随論文: arXiv:2612.41432「Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning」)
+- 概要: Claude Opus 5.5が「ループ型重み空間プログラミング」という手法で、小さなループ型Transformerブロック(約2万パラメータ)の重みを勾配降下なしで閉形式の式により直接手書きし、入力に応じてブロックを繰り返し適用することでアルゴリズム的推論を行わせる研究。Maze-Hardでは100%の正解率を達成した一方、同一アーキテクチャを勾配降下で学習したベースラインは0%に留まったと報告。Tower of Hanoi等8つの他ベンチマークでも100%を達成し、迷路タスクは10万×10万マスの巨大迷路にも汎化したという。リポジトリには学習済み重み10種・実行スクリプト(`run.py`、Python3+numpyのみで動作)・各実験でClaudeに与えた最初のプロンプト一式がMITで同梱されている。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(「Weight-Space Programming」という用語自体を扱う日本語記事〈ai-souken.com等、Zenn/Qiita/note外〉はあるが、本手法〈ループ構造・公開済み重み〉を扱った日本語記事は検索した範囲では未検出)
+- 検証難易度: 低。MITで、`weights/`配下の公開済み重みをPython3+numpyのみ・追加の有料APIキーやGPUなしでそのまま実行し(`python run.py maze --random 30`等)、Maze-Hard/Tower of Hanoi等の結果を再現できる。さらに本リポジトリの方針(Claude自身の機能だけで検証できるもの)に沿って、Claude Code自身で同じ手法に倣い小規模な独自タスク向けのループ型Transformerの重みを手書きしてみる発展検証も、有料APIキーなしで6時間以内に可能と見込まれる。
+- 見栄え: 高。巨大な迷路を一瞬で解く様子や「学習ゼロで100%正解 vs 勾配降下で0%正解」という対比は視覚的にもインパクトが強く、本チャレンジ既出の「ループ型Transformer」系テーマ(day-084 Nanbeige4.3)とも接続しやすい。
+- 状態: 未選択
+
+### [2026-12-26] sergebulaev/linkedin-skills — 自分の編集履歴から採点基準を学習していくLinkedIn運用自動化Agent Skills(本日GitHub Trending Pythonで+214star/日)
+
+- 出典: https://github.com/sergebulaev/linkedin-skills (MIT)
+- 概要: Claude Code/Codex向けに、LinkedIn運用を自動化する12種のAgent Skillsバンドル(投稿・コメント・返信のドラフト作成、文体のAIらしさ監査、バズ投稿のフック分析、週間投稿計画、プロフィール最適化等)。各スキルは下書きを提示し人間の承認を待つ設計。加えて、人間が承認・編集した過去の下書きから「ルーブリック(採点基準)」を学習し提案するlearn/judgeモードを持つ。外部読み取り(Apify)・自動投稿(Publora)・画像生成(Pixfaro)は任意のAPI/MCP連携で、キーが無ければ手動コピペで代替できる。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索した範囲では日本語記事は未検出。著者本人によるdev.to記事はある)
+- 検証難易度: 低。MITで`npx skills add sergebulaev/linkedin-skills`等で導入でき、下書き作成等の中核機能はClaude Code自身の機能で完結し追加の有料APIキー不要。Apify/Publora/Pixfaroの任意連携は使わずに検証する。GPU不要。
+- 見栄え: 中〜高。「スキルが自分の過去の編集を見て採点基準を自分で書き換えていく」というlearn/judgeモードは、本チャレンジで繰り返し出てくる「エージェントの自己改善」系テーマ(day-084, day-086, day-089等)と接続しやすく、LinkedIn運用という実務的な題材で分かりやすいデモになる。
+- 状態: 未選択
+
+### [2026-12-26] nextlevelbuilder/ui-ux-pro-max-skill — ネットワーク通信なしでUI/UXデザイン知能を提供するAgent Skill(本日GitHub Trending Pythonで約17.3万star・本日+1,280starと急伸)
+
+- 出典: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill (MIT)
+- 概要: Claude Code/Cursor/Copilot等向けのUI/UXデザイン知能を提供するAgent Skill。UIスタイル・配色・フォント組み合わせ・ランディングページパターン・業種別ガイドラインのデータセットを、ネットワーク通信を一切行わないPython標準ライブラリのみの検索処理で参照し、デザインシステムとアンチパターン・納品前チェックリストを生成する。約22フレームワーク向けのスタック別ガイドラインも含む。
+- 日本語記事件数: Zenn 1件(2026年2月、nenenemo氏による紹介記事。Claude Code/Cursorへのアドオンとしての使い方と、スキルが実際に呼ばれているか確認する必要がある旨の注意点を紹介) / Qiita 0件 / note 0件。既に紹介記事が1件あるため優先度はやや下げるが0件ではない。
+- 検証難易度: 低。MITでネットワーク通信なし・Python標準ライブラリのみのため有料APIキー・GPUとも不要。`npx uipro-cli init --ai claude`等で導入できる。
+- 見栄え: 中。星数17万超(本日+1,280)というニュース性はあるが、既存のZenn記事と差別化する切り口(生成されたデザインシステムを具体的なUIモックに適用して比較する、既存記事が触れていない業種別ガイドラインやアンチパターン検知を深掘りする等)を用意する必要がある。
+- 状態: 未選択
+
+### [2026-12-26] 0x0funky/agent-sprite-forge — 自然言語から2Dゲーム用スプライト・マップ・ブラウザゲームを生成するAgent Skills(本日GitHub Trending Pythonで+519star/日)
+
+- 出典: https://github.com/0x0funky/agent-sprite-forge (MIT。コード・ドキュメントのみ。生成物自体は利用した各画像/動画生成プロバイダーの利用規約に従う)
+- 概要: Claude Code/Codex/Grok/Antigravity向けのAgent Skillsで、自然言語の指示から2Dゲーム用アセット(アニメーション付きキャラクタースプライト、衝突判定付きマップ、ブラウザで遊べる単一HTMLゲーム)を生成するパイプライン。人間が1枚の静止画を承認した後は、image-to-video生成→ゲート/マット処理→フレーム整列→ループ選定→仕上げという決定的なPythonスクリプト群が自動でスプライトシートに変換する。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索した範囲では日本語記事は未検出。中国語のHackMDレビュー記事はある)
+- 検証難易度: 中。コード自体はMITだが、画像/動画生成部分はOpenAI・Gemini・xAI・BytePlus・fal.aiのいずれかのAPIキー、またはサインアップ済みのCodex/Antigravity/Grok CLI(サブスクリプション枠消費)が前提になっており、本リポジトリの「当面は有料APIキー必須の候補を選ばない」方針との整合性を、採用前に無料枠のみで完結できるプロバイダーがあるか確認する必要がある。GPU必須ではない(動画生成はクラウドAPI任せ)。
+- 見栄え: 高。生成されたスプライトシートやブラウザゲームそのものがX投稿・シェアカードの題材になりやすく視覚的インパクトが強い。ただし有料APIキー要否の確認が検証前提になるため、採用する場合はtoday.md側で無料枠内に収まる構成を具体的に詰める必要がある。
+- 状態: 未選択
