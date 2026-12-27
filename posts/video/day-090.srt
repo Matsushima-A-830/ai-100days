@@ -1,0 +1,79 @@
+1
+00:00:00,000 --> 00:00:04,374
+Day 90: Agent Sprite Forge, an MIT licensed sprite generator,
+
+2
+00:00:04,374 --> 00:00:07,314
+tested through its no-key code art route.
+
+3
+00:00:07,764 --> 00:00:11,346
+Agent Sprite Forge turns a prompt into 2D sprites and
+
+4
+00:00:11,346 --> 00:00:12,359
+playable games.
+
+5
+00:00:12,359 --> 00:00:14,995
+Its real pipeline needs a paid API key,
+
+6
+00:00:14,995 --> 00:00:19,049
+but it also ships a deterministic, no-key code art renderer.
+
+7
+00:00:19,499 --> 00:00:22,973
+Route media tries a paid API key first,
+
+8
+00:00:22,973 --> 00:00:26,001
+then a signed-in CLI subscription.
+
+9
+00:00:26,451 --> 00:00:29,925
+With neither set up here, it falls back to code art:
+
+10
+00:00:29,925 --> 00:00:33,533
+no image model, just numpy and Pillow rendering specs.
+
+11
+00:00:33,983 --> 00:00:36,844
+We ran render pixelspec for a walk sprite,
+
+12
+00:00:36,844 --> 00:00:40,183
+and rig animate for an SVG rig with planted feet.
+
+13
+00:00:40,633 --> 00:00:44,450
+Export engine then packaged the clips into a Godot sprite
+
+14
+00:00:44,450 --> 00:00:46,995
+frames resource and an Aseprite atlas.
+
+15
+00:00:47,445 --> 00:00:51,840
+Render pixelspec passed with a QA warning, zero failed checks.
+
+16
+00:00:51,840 --> 00:00:55,101
+Rig animate passed cleanly over eleven frames.
+
+17
+00:00:55,101 --> 00:00:58,858
+Export engine packaged everything with a pass status,
+
+18
+00:00:58,858 --> 00:01:02,190
+for Godot and Aseprite, no paid API call spent.
+
+19
+00:01:02,640 --> 00:01:06,112
+So a paid-API headline feature can still be checked end to
+
+20
+00:01:06,112 --> 00:01:08,746
+end, through the free route it ships itself.

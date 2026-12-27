@@ -1,0 +1,67 @@
+{
+  "day": 90,
+  "project": "Agent Sprite Forge",
+  "slug": "codeart-fallback",
+  "tagline": "2D game sprite generator, checked through its paid-API-free code art route",
+  "source_url": "github.com/0x0funky/agent-sprite-forge",
+  "license": "MIT",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 90: Agent Sprite Forge, an MIT licensed sprite generator, tested through its no-key code art route."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "Turns a prompt into 2D sprites, maps and playable games",
+        "Its real pipeline needs a paid image or video API key",
+        "Also ships a deterministic, no-key code art renderer"
+      ],
+      "narration": "Agent Sprite Forge turns a prompt into 2D sprites and playable games. Its real pipeline needs a paid API key, but it also ships a deterministic, no-key code art renderer."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {"id": "route", "label": "Route media", "sub": "route_media.py", "pos": [0, 0], "span": 2},
+        {"id": "api", "label": "Paid API", "sub": "OpenAI / Gemini / xAI", "pos": [0, 1]},
+        {"id": "cli", "label": "Local CLI", "sub": "Codex / Grok sign-in", "pos": [1, 1]},
+        {"id": "codeart", "label": "Code art", "sub": "codeart2d, no image model", "pos": [0, 2], "span": 2},
+        {"id": "pixelspec", "label": "PixelSpec", "sub": "render_pixelspec.py", "pos": [0, 3]},
+        {"id": "rig", "label": "SVG rig", "sub": "rig_animate.py", "pos": [1, 3]},
+        {"id": "export", "label": "Export engine", "sub": "export_engine.py", "pos": [0, 4], "span": 2}
+      ],
+      "edges": [
+        {"from": "route", "to": "api", "label": "1st try"},
+        {"from": "route", "to": "cli", "label": "2nd try"},
+        {"from": "route", "to": "codeart"},
+        {"from": "codeart", "to": "pixelspec"},
+        {"from": "codeart", "to": "rig"},
+        {"from": "pixelspec", "to": "export", "label": "clips"}
+      ],
+      "steps": [
+        {"focus": ["route", "api", "cli"], "narration": "Route media tries a paid API key first, then a signed-in CLI subscription."},
+        {"focus": ["route", "codeart"], "narration": "With neither set up here, it falls back to code art: no image model, just numpy and Pillow rendering specs."},
+        {"focus": ["codeart", "pixelspec", "rig"], "narration": "We ran render pixelspec for a walk sprite, and rig animate for an SVG rig with planted feet."},
+        {"focus": ["pixelspec", "export"], "narration": "Export engine then packaged the clips into a Godot sprite frames resource and an Aseprite atlas."}
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "0 → 3/3",
+      "caption": "Zero paid API calls, three pipeline steps run end to end, all with zero failed checks.",
+      "lines": [
+        "render_pixelspec  qa=warn checks_failed=0",
+        "rig_animate       qa=pass checks_failed=0",
+        "export_engine     status=pass"
+      ],
+      "narration": "Render pixelspec passed with a QA warning, zero failed checks. Rig animate passed cleanly over eleven frames. Export engine packaged everything with a pass status, for Godot and Aseprite, no paid API call spent."
+    },
+    {
+      "type": "outro",
+      "narration": "So a paid-API headline feature can still be checked end to end, through the free route it ships itself."
+    }
+  ]
+}
