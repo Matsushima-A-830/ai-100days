@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="SpriteFrames" path="walker-forest.tres" id="1_frames"]
+
+[node name="walker-forest" type="AnimatedSprite2D"]
+texture_filter = 1
+sprite_frames = ExtResource("1_frames")
+animation = &"walk_down"
+autoplay = "walk_down"
+centered = false
+offset = Vector2(-8.0, -23.0)

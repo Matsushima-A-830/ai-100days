@@ -1,0 +1,1140 @@
+{
+  "schema": "codeart2d.rig_report.v1",
+  "route": "pixel",
+  "frame_size": [
+    64,
+    64
+  ],
+  "anchor_px": [
+    32.0,
+    59.0
+  ],
+  "ground_px": 59.0,
+  "zoom": 1,
+  "palette": [
+    "#1a1c2c",
+    "#29366f",
+    "#333c57",
+    "#3b5dc9",
+    "#3d2618",
+    "#4a5a85",
+    "#5a3a2a",
+    "#6b3d2e",
+    "#73464c",
+    "#c8845e",
+    "#f0b98c"
+  ],
+  "clips": {
+    "walk": {
+      "frames": [
+        {
+          "id": "walk-00",
+          "t": 0.0,
+          "qa": {
+            "visible": 650,
+            "partial_alpha": 0,
+            "colors": 9,
+            "off_palette": 0,
+            "orphans": 39,
+            "l_corners": 6,
+            "outline_gaps": 0,
+            "bbox": [
+              22,
+              13,
+              46,
+              59
+            ]
+          },
+          "ground": {
+            "grounded": true,
+            "edge": 59,
+            "gap_px": 0
+          },
+          "margin_px": 5,
+          "contacts": {
+            "leg_f": {
+              "planted": true,
+              "grounded": true,
+              "ankle": [
+                39.5,
+                56.0
+              ],
+              "target": [
+                39.5,
+                56.0
+              ],
+              "angle": 0.0,
+              "lowest_y": 59.0,
+              "toe_x": 45.0,
+              "heel_x": 37.0,
+              "clamp_px": 0.0
+            },
+            "leg_b": {
+              "planted": true,
+              "grounded": true,
+              "ankle": [
+                25.5,
+                56.0
+              ],
+              "target": [
+                25.5,
+                56.0
+              ],
+              "angle": 0.0,
+              "lowest_y": 59.0,
+              "toe_x": 31.0,
+              "heel_x": 23.0,
+              "clamp_px": 0.0
+            }
+          },
+          "clamps": [],
+          "file": "frames/walk-00.png",
+          "stored_as": "walk-00"
+        },
+        {
+          "id": "walk-01",
+          "t": 0.125,
+          "qa": {
+            "visible": 633,
+            "partial_alpha": 0,
+            "colors": 9,
+            "off_palette": 0,
+            "orphans": 29,
+            "l_corners": 6,
+            "outline_gaps": 0,
+            "bbox": [
+              21,
+              12,
+              44,
+              59
+            ]
+          },
+          "ground": {
+            "grounded": true,
+            "edge": 59,
+            "gap_px": 0
+          },
+          "margin_px": 5,
+          "contacts": {
+            "leg_f": {
+              "planted": true,
+              "grounded": true,
+              "ankle": [
+                36.5,
+                56.0
+              ],
+              "target": [
+                36.5,
+                56.0
+              ],
+              "angle": 0.0,
+              "lowest_y": 59.0,
+              "toe_x": 42.0,
+              "heel_x": 34.0,
+              "clamp_px": 0.0
+            },
+            "leg_b": {
+              "planted": false,
+              "grounded": true,
+              "ankle": [
+                25.004809,
+                53.95168
+              ],
+              "target": [
+                25.004809,
+                53.95168
+              ],
+              "angle": 7.5,
+              "lowest_y": 57.5,
+              "toe_x": 30.501082,
+              "heel_x": 22.417609,
+              "clamp_px": 0.0
+            }
+          },
+          "clamps": [],
+          "file": "frames/walk-01.png",
+          "stored_as": "walk-01"
+        },
+        {
+          "id": "walk-02",
+          "t": 0.25,
+          "qa": {
+            "visible": 550,
+            "partial_alpha": 0,
+            "colors": 9,
+            "off_palette": 0,
+            "orphans": 26,
+            "l_corners": 6,
+            "outline_gaps": 0,
+            "bbox": [
+              26,
+              11,
+              44,
+              59
+            ]
+          },
+          "ground": {
+            "grounded": true,
+            "edge": 59,
+            "gap_px": 0
+          },
+          "margin_px": 5,
+          "contacts": {
+            "leg_f": {
+              "planted": true,
+              "grounded": true,
+              "ankle": [
+                33.5,
+                56.0
+              ],
+              "target": [
+                33.5,
+                56.0
+              ],
+              "angle": 0.0,
+              "lowest_y": 59.0,
+              "toe_x": 39.0,
+              "heel_x": 31.0,
+              "clamp_px": 0.0
+            },
+            "leg_b": {
+              "planted": false,
+              "grounded": true,
+              "ankle": [
+                31.5,
+                51.925575
+              ],
+              "target": [
+                31.5,
+                51.925575
+              ],
+              "angle": 15.0,
+              "lowest_y": 56.0,
+              "toe_x": 36.91989,
+              "heel_x": 28.848478,
+              "clamp_px": 0.0
+            }
+          },
+          "clamps": [],
+          "file": "frames/walk-02.png",
+          "stored_as": "walk-02"
+        },
+        {
+          "id": "walk-03",
+          "t": 0.375,
+          "qa": {
+            "visible": 605,
+            "partial_alpha": 0,
+            "colors": 9,
+            "off_palette": 0,
+            "orphans": 28,
+            "l_corners": 7,
+            "outline_gaps": 0,
+            "bbox": [
+              26,
+              12,
+              44,
+              59
+            ]
+          },
+          "ground": {
+            "grounded": true,
+            "edge": 59,
+            "gap_px": 0
+          },
+          "margin_px": 5,
+          "contacts": {
+            "leg_f": {
+              "planted": true,
+              "grounded": true,
+              "ankle": [
+                30.5,
+                56.0
+              ],
+              "target": [
+                30.5,
+                56.0
+              ],
+              "angle": 0.0,
+              "lowest_y": 59.0,
+              "toe_x": 36.0,
+              "heel_x": 28.0,
+              "clamp_px": 0.0
+            },
+            "leg_b": {
+              "planted": false,
+              "grounded": true,
+              "ankle": [
+                37.995191,
+                53.95168
+              ],
+              "target": [
+                37.995191,
+                53.95168
+              ],
+              "angle": 7.5,
+              "lowest_y": 57.5,
+              "toe_x": 43.491463,
+              "heel_x": 35.40799,
+              "clamp_px": 0.0
+            }
+          },
+          "clamps": [],
+          "file": "frames/walk-03.png",
+          "stored_as": "walk-03"
+        },
+        {
+          "id": "walk-04",
+          "t": 0.5,
+          "qa": {
+            "visible": 631,
+            "partial_alpha": 0,
+            "colors": 10,
+            "off_palette": 0,
+            "orphans": 38,
+            "l_corners": 4,
+            "outline_gaps": 0,
+            "bbox": [
+              24,
+              13,
+              44,
+              59
+            ]
+          },
+          "ground": {
+            "grounded": true,
+            "edge": 59,
+            "gap_px": 0
+          },
+          "margin_px": 5,
+          "contacts": {
+            "leg_f": {
+              "planted": true,
+              "grounded": true,
+              "ankle": [
+                27.5,
+                56.0
+              ],
+              "target": [
+                27.5,
+                56.0
+              ],
+              "angle": 0.0,
+              "lowest_y": 59.0,
+              "toe_x": 33.0,
+              "heel_x": 25.0,
+              "clamp_px": 0.0
+            },
+            "leg_b": {
+              "planted": true,
+              "grounded": true,
+              "ankle": [
+                37.5,
+                56.0
+              ],
+              "target": [
+                37.5,
+                56.0
+              ],
+              "angle": 0.0,
+              "lowest_y": 59.0,
+              "toe_x": 43.0,
+              "heel_x": 35.0,
+              "clamp_px": 0.0
+            }
+          },
+          "clamps": [],
+          "file": "frames/walk-04.png",
+          "stored_as": "walk-04"
+        },
+        {
+          "id": "walk-05",
+          "t": 0.625,
+          "qa": {
+            "visible": 594,
+            "partial_alpha": 0,
+            "colors": 9,
+            "off_palette": 0,
+            "orphans": 35,
+            "l_corners": 4,
+            "outline_gaps": 0,
+            "bbox": [
+              23,
+              12,
+              44,
+              59
+            ]
+          },
+          "ground": {
+            "grounded": true,
+            "edge": 59,
+            "gap_px": 0
+          },
+          "margin_px": 5,
+          "contacts": {
+            "leg_f": {
+              "planted": false,
+              "grounded": true,
+              "ankle": [
+                27.004809,
+                53.95168
+              ],
+              "target": [
+                27.004809,
+                53.95168
+              ],
+              "angle": 7.5,
+              "lowest_y": 57.5,
+              "toe_x": 32.501082,
+              "heel_x": 24.417609,
+              "clamp_px": 0.0
+            },
+            "leg_b": {
+              "planted": true,
+              "grounded": true,
+              "ankle": [
+                34.5,
+                56.0
+              ],
+              "target": [
+                34.5,
+                56.0
+              ],
+              "angle": 0.0,
+              "lowest_y": 59.0,
+              "toe_x": 40.0,
+              "heel_x": 32.0,
+              "clamp_px": 0.0
+            }
+          },
+          "clamps": [],
+          "file": "frames/walk-05.png",
+          "stored_as": "walk-05"
+        },
+        {
+          "id": "walk-06",
+          "t": 0.75,
+          "qa": {
+            "visible": 585,
+            "partial_alpha": 0,
+            "colors": 9,
+            "off_palette": 0,
+            "orphans": 28,
+            "l_corners": 6,
+            "outline_gaps": 0,
+            "bbox": [
+              26,
+              11,
+              44,
+              59
+            ]
+          },
+          "ground": {
+            "grounded": true,
+            "edge": 59,
+            "gap_px": 0
+          },
+          "margin_px": 5,
+          "contacts": {
+            "leg_f": {
+              "planted": false,
+              "grounded": true,
+              "ankle": [
+                33.5,
+                51.925575
+              ],
+              "target": [
+                33.5,
+                51.925575
+              ],
+              "angle": 15.0,
+              "lowest_y": 56.0,
+              "toe_x": 38.91989,
+              "heel_x": 30.848478,
+              "clamp_px": 0.0
+            },
+            "leg_b": {
+              "planted": true,
+              "grounded": true,
+              "ankle": [
+                31.5,
+                56.0
+              ],
+              "target": [
+                31.5,
+                56.0
+              ],
+              "angle": 0.0,
+              "lowest_y": 59.0,
+              "toe_x": 37.0,
+              "heel_x": 29.0,
+              "clamp_px": 0.0
+            }
+          },
+          "clamps": [],
+          "file": "frames/walk-06.png",
+          "stored_as": "walk-06"
+        },
+        {
+          "id": "walk-07",
+          "t": 0.875,
+          "qa": {
+            "visible": 647,
+            "partial_alpha": 0,
+            "colors": 9,
+            "off_palette": 0,
+            "orphans": 27,
+            "l_corners": 8,
+            "outline_gaps": 0,
+            "bbox": [
+              25,
+              12,
+              46,
+              59
+            ]
+          },
+          "ground": {
+            "grounded": true,
+            "edge": 59,
+            "gap_px": 0
+          },
+          "margin_px": 5,
+          "contacts": {
+            "leg_f": {
+              "planted": false,
+              "grounded": true,
+              "ankle": [
+                39.995191,
+                53.95168
+              ],
+              "target": [
+                39.995191,
+                53.95168
+              ],
+              "angle": 7.5,
+              "lowest_y": 57.5,
+              "toe_x": 45.491463,
+              "heel_x": 37.40799,
+              "clamp_px": 0.0
+            },
+            "leg_b": {
+              "planted": true,
+              "grounded": true,
+              "ankle": [
+                28.5,
+                56.0
+              ],
+              "target": [
+                28.5,
+                56.0
+              ],
+              "angle": 0.0,
+              "lowest_y": 59.0,
+              "toe_x": 34.0,
+              "heel_x": 26.0,
+              "clamp_px": 0.0
+            }
+          },
+          "clamps": [],
+          "file": "frames/walk-07.png",
+          "stored_as": "walk-07"
+        }
+      ],
+      "loop": true,
+      "duration_ms": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "seam": {
+        "frames": 8,
+        "seam": 5.465881,
+        "adjacent_median": 5.489014,
+        "adjacent_p95": 6.31665,
+        "adjacent_max": 6.420837,
+        "seam_over_median": 0.995786,
+        "seam_over_p95": 0.865313,
+        "method": "premultiplied RGBA mean absolute difference (0-255); seam = last -> first"
+      },
+      "contact": {
+        "leg_f": {
+          "planted_frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "runs": [
+            {
+              "frames": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "world_x": 39.5,
+              "drift_x_px": 0.0,
+              "drift_y_px": 0.0
+            }
+          ],
+          "drift_x_px": 0.0,
+          "drift_y_px": 0.0
+        },
+        "leg_b": {
+          "planted_frames": [
+            0,
+            4,
+            5,
+            6,
+            7
+          ],
+          "runs": [
+            {
+              "frames": [
+                4,
+                5,
+                6,
+                7,
+                0
+              ],
+              "world_x": 49.5,
+              "drift_x_px": 0.0,
+              "drift_y_px": 0.0
+            }
+          ],
+          "drift_x_px": 0.0,
+          "drift_y_px": 0.0
+        }
+      },
+      "entry_frame": 2,
+      "stride_world_units": 24.0,
+      "stride_px_per_frame": 3.0,
+      "events": [
+        {
+          "at": 0,
+          "name": "step_r"
+        },
+        {
+          "at": 4,
+          "name": "step_l"
+        }
+      ]
+    },
+    "idle": {
+      "frames": [
+        {
+          "id": "idle-00",
+          "t": 0.0,
+          "qa": {
+            "visible": 610,
+            "partial_alpha": 0,
+            "colors": 9,
+            "off_palette": 0,
+            "orphans": 13,
+            "l_corners": 2,
+            "outline_gaps": 0,
+            "bbox": [
+              25,
+              11,
+              43,
+              59
+            ]
+          },
+          "ground": {
+            "grounded": true,
+            "edge": 59,
+            "gap_px": 0
+          },
+          "margin_px": 5,
+          "contacts": {
+            "leg_f": {
+              "planted": true,
+              "grounded": true,
+              "ankle": [
+                35.0,
+                56.0
+              ],
+              "target": [
+                35.0,
+                56.0
+              ],
+              "angle": 0.0,
+              "lowest_y": 59.0,
+              "toe_x": 40.5,
+              "heel_x": 32.5,
+              "clamp_px": 0.0
+            },
+            "leg_b": {
+              "planted": true,
+              "grounded": true,
+              "ankle": [
+                29.0,
+                56.0
+              ],
+              "target": [
+                29.0,
+                56.0
+              ],
+              "angle": 0.0,
+              "lowest_y": 59.0,
+              "toe_x": 34.5,
+              "heel_x": 26.5,
+              "clamp_px": 0.0
+            }
+          },
+          "clamps": [],
+          "file": "frames/idle-00.png",
+          "stored_as": "idle-00"
+        },
+        {
+          "id": "idle-01",
+          "t": 0.25,
+          "qa": {
+            "visible": 600,
+            "partial_alpha": 0,
+            "colors": 9,
+            "off_palette": 0,
+            "orphans": 17,
+            "l_corners": 2,
+            "outline_gaps": 0,
+            "bbox": [
+              25,
+              12,
+              43,
+              59
+            ]
+          },
+          "ground": {
+            "grounded": true,
+            "edge": 59,
+            "gap_px": 0
+          },
+          "margin_px": 5,
+          "contacts": {
+            "leg_f": {
+              "planted": true,
+              "grounded": true,
+              "ankle": [
+                35.0,
+                56.0
+              ],
+              "target": [
+                35.0,
+                56.0
+              ],
+              "angle": 0.0,
+              "lowest_y": 59.0,
+              "toe_x": 40.5,
+              "heel_x": 32.5,
+              "clamp_px": 0.0
+            },
+            "leg_b": {
+              "planted": true,
+              "grounded": true,
+              "ankle": [
+                29.0,
+                56.0
+              ],
+              "target": [
+                29.0,
+                56.0
+              ],
+              "angle": 0.0,
+              "lowest_y": 59.0,
+              "toe_x": 34.5,
+              "heel_x": 26.5,
+              "clamp_px": 0.0
+            }
+          },
+          "clamps": [],
+          "file": "frames/idle-01.png",
+          "stored_as": "idle-01"
+        },
+        {
+          "id": "idle-02",
+          "t": 0.5,
+          "qa": {
+            "visible": 590,
+            "partial_alpha": 0,
+            "colors": 9,
+            "off_palette": 0,
+            "orphans": 19,
+            "l_corners": 1,
+            "outline_gaps": 0,
+            "bbox": [
+              25,
+              13,
+              43,
+              59
+            ]
+          },
+          "ground": {
+            "grounded": true,
+            "edge": 59,
+            "gap_px": 0
+          },
+          "margin_px": 5,
+          "contacts": {
+            "leg_f": {
+              "planted": true,
+              "grounded": true,
+              "ankle": [
+                35.0,
+                56.0
+              ],
+              "target": [
+                35.0,
+                56.0
+              ],
+              "angle": 0.0,
+              "lowest_y": 59.0,
+              "toe_x": 40.5,
+              "heel_x": 32.5,
+              "clamp_px": 0.0
+            },
+            "leg_b": {
+              "planted": true,
+              "grounded": true,
+              "ankle": [
+                29.0,
+                56.0
+              ],
+              "target": [
+                29.0,
+                56.0
+              ],
+              "angle": 0.0,
+              "lowest_y": 59.0,
+              "toe_x": 34.5,
+              "heel_x": 26.5,
+              "clamp_px": 0.0
+            }
+          },
+          "clamps": [],
+          "file": "frames/idle-02.png",
+          "stored_as": "idle-02"
+        },
+        {
+          "id": "idle-03",
+          "t": 0.75,
+          "qa": {
+            "visible": 600,
+            "partial_alpha": 0,
+            "colors": 9,
+            "off_palette": 0,
+            "orphans": 17,
+            "l_corners": 2,
+            "outline_gaps": 0,
+            "bbox": [
+              25,
+              12,
+              43,
+              59
+            ]
+          },
+          "ground": {
+            "grounded": true,
+            "edge": 59,
+            "gap_px": 0
+          },
+          "margin_px": 5,
+          "contacts": {
+            "leg_f": {
+              "planted": true,
+              "grounded": true,
+              "ankle": [
+                35.0,
+                56.0
+              ],
+              "target": [
+                35.0,
+                56.0
+              ],
+              "angle": 0.0,
+              "lowest_y": 59.0,
+              "toe_x": 40.5,
+              "heel_x": 32.5,
+              "clamp_px": 0.0
+            },
+            "leg_b": {
+              "planted": true,
+              "grounded": true,
+              "ankle": [
+                29.0,
+                56.0
+              ],
+              "target": [
+                29.0,
+                56.0
+              ],
+              "angle": 0.0,
+              "lowest_y": 59.0,
+              "toe_x": 34.5,
+              "heel_x": 26.5,
+              "clamp_px": 0.0
+            }
+          },
+          "clamps": [],
+          "file": "frames/idle-01.png",
+          "stored_as": "idle-01"
+        }
+      ],
+      "loop": true,
+      "duration_ms": [
+        220,
+        180,
+        220,
+        180
+      ],
+      "seam": {
+        "frames": 4,
+        "seam": 2.288696,
+        "adjacent_median": 2.391357,
+        "adjacent_p95": 2.391357,
+        "adjacent_max": 2.391357,
+        "seam_over_median": 0.95707,
+        "seam_over_p95": 0.95707,
+        "method": "premultiplied RGBA mean absolute difference (0-255); seam = last -> first"
+      },
+      "contact": {
+        "leg_f": {
+          "planted_frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "runs": [
+            {
+              "frames": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "world_x": 35.0,
+              "drift_x_px": 0.0,
+              "drift_y_px": 0.0
+            }
+          ],
+          "drift_x_px": 0.0,
+          "drift_y_px": 0.0
+        },
+        "leg_b": {
+          "planted_frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "runs": [
+            {
+              "frames": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "world_x": 29.0,
+              "drift_x_px": 0.0,
+              "drift_y_px": 0.0
+            }
+          ],
+          "drift_x_px": 0.0,
+          "drift_y_px": 0.0
+        }
+      },
+      "entry_frame": 0,
+      "stride_world_units": null,
+      "stride_px_per_frame": null,
+      "events": []
+    }
+  },
+  "ik_clamps": [],
+  "ground_failures": [],
+  "margin_failures": [],
+  "build_clips": {
+    "returncode": 0,
+    "output": "compiled-clips/animation-clips.json"
+  },
+  "review": {
+    "walk": {
+      "sheet": "review/walk.png",
+      "onion": "review/walk-onion.png",
+      "travel": "review/walk-travel.png"
+    },
+    "idle": {
+      "sheet": "review/idle.png",
+      "onion": "review/idle-onion.png"
+    }
+  },
+  "godot": null,
+  "qa": {
+    "status": "pass",
+    "method": "rig_animate: FK and two-bone IK sampled per clip; pixel route: codeart_core.qa_pixels on every published frame against the route palette (partial alpha, exact palette, outline gaps, L-corners per codeart_core.QA_PIXEL_GATES); forge_core.seam_report (premultiplied MAE, seam over median adjacent step) on each loop of 3+ frames; planted-foot drift measured on the rig geometry (ankle x + stride * t, ankle y) per run of planted frames; IK clamps; lowest alpha row of grounded frames against the ground line; transparent margin; optional build_animation_clips run",
+    "notProven": [
+      "Appeal, silhouette, anatomy and readability at game scale: look at review/*.png.",
+      "Timing, weight and acting in motion: the checks measure geometry, not feel.",
+      "Planted-foot drift is measured on rig geometry; rendered pixels may still differ by coverage rounding or anti-aliasing when the per-frame travel is not a whole number of pixels."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "pass",
+        "value": 8,
+        "threshold": 10
+      },
+      {
+        "id": "seam:walk",
+        "status": "pass",
+        "value": 0.9958,
+        "threshold": [
+          0.8,
+          1.25
+        ]
+      },
+      {
+        "id": "seam:idle",
+        "status": "pass",
+        "value": 0.9571,
+        "threshold": [
+          0.8,
+          1.25
+        ]
+      },
+      {
+        "id": "ik_foot_drift",
+        "status": "pass",
+        "value": 0.0,
+        "threshold": 0.0
+      },
+      {
+        "id": "ik_clamp",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "ground_row",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "margins",
+        "status": "pass",
+        "value": 0,
+        "threshold": 1
+      },
+      {
+        "id": "build_clips",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../repo/skills/codeart2d/examples/hero.rig.svg",
+        "sha256": "b5206c309440fdb33b43e5a8f7203475805963327ef804d115e1f142eb59507d",
+        "bytes": 3295
+      },
+      {
+        "path": "../repo/skills/codeart2d/examples/hero.anim.json",
+        "sha256": "708ec5ade4799d55af51b434bc52d34db28da17d6e3fc92088badca42962addc",
+        "bytes": 2216
+      }
+    ],
+    "outputs": [
+      {
+        "path": "frames/walk-00.png",
+        "sha256": "ed7a5cd59af13f1068e6562735af30d3d156b0d43b11daac6d977414bb91acc9",
+        "bytes": 672
+      },
+      {
+        "path": "frames/walk-01.png",
+        "sha256": "6b77e77d785bfbb277379ff551fd3e59e48ba58b6d5564a443ffa8e462ca6a5c",
+        "bytes": 648
+      },
+      {
+        "path": "frames/walk-02.png",
+        "sha256": "3295c7247e0d55293002faf73abcca835a244b509c395a6cac1b28b4ecb2404b",
+        "bytes": 609
+      },
+      {
+        "path": "frames/walk-03.png",
+        "sha256": "83a192efdb8264eb2b0f83044365fec73a6ac9f6e6d3f55789d373be7cb7fb79",
+        "bytes": 647
+      },
+      {
+        "path": "frames/walk-04.png",
+        "sha256": "82e18618242077ac0f74abac7ffab0e05e053cfcc305f8c54a01dd1101df1942",
+        "bytes": 680
+      },
+      {
+        "path": "frames/walk-05.png",
+        "sha256": "6c5c478a874b78efa5a11a157b7a9ac9b9b6ba6e0872e6c7523d508c35c89b24",
+        "bytes": 643
+      },
+      {
+        "path": "frames/walk-06.png",
+        "sha256": "a5a0e7efff38fa4a2f965e86926c9784c7bddcdff95774980eeb2d688611f0e6",
+        "bytes": 632
+      },
+      {
+        "path": "frames/walk-07.png",
+        "sha256": "437b0b66b89eea121a02e89c34bedf4a656f52dd782a60d1884cb15ec9d7f96c",
+        "bytes": 679
+      },
+      {
+        "path": "frames/idle-00.png",
+        "sha256": "e288ce7bd9c87dd26d617bbbcb606ce8e312fed528a924da65b5afea9074d859",
+        "bytes": 556
+      },
+      {
+        "path": "frames/idle-01.png",
+        "sha256": "2cb14de1d0d266dc7b22a9edbb0bd73dd4950cce4dcf719cd3c61d6b89dc4440",
+        "bytes": 582
+      },
+      {
+        "path": "frames/idle-02.png",
+        "sha256": "d7ce9653ef7e3572be0c5b6e4cf3634ac7a64170b8cb70bd3bff336ec1f36034",
+        "bytes": 587
+      },
+      {
+        "path": "clips.json",
+        "sha256": "2385cfc42f3bc0a63b9ab72086bfaa2d0a6895830db5375354a757fef9dc34c3",
+        "bytes": 1918
+      }
+    ],
+    "tool": {
+      "name": "codeart2d/rig_animate.py",
+      "version": "1.0.2"
+    }
+  }
+}
