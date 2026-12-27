@@ -3509,3 +3509,39 @@
 - 検証難易度: 中。コード自体はMITだが、画像/動画生成部分はOpenAI・Gemini・xAI・BytePlus・fal.aiのいずれかのAPIキー、またはサインアップ済みのCodex/Antigravity/Grok CLI(サブスクリプション枠消費)が前提になっており、本リポジトリの「当面は有料APIキー必須の候補を選ばない」方針との整合性を、採用前に無料枠のみで完結できるプロバイダーがあるか確認する必要がある。GPU必須ではない(動画生成はクラウドAPI任せ)。
 - 見栄え: 高。生成されたスプライトシートやブラウザゲームそのものがX投稿・シェアカードの題材になりやすく視覚的インパクトが強い。ただし有料APIキー要否の確認が検証前提になるため、採用する場合はtoday.md側で無料枠内に収まる構成を具体的に詰める必要がある。
 - 状態: 採用済み(day-090)
+
+### [2026-12-27] Panniantong/Agent-Reach — Twitter/Reddit/YouTube/GitHub等をAPI課金なしでAIエージェントに読ませるCLIツール
+
+- 出典: https://github.com/Panniantong/Agent-Reach (本日GitHub Trending Pythonで+1,925star/日)
+- 概要: 「AIエージェントにインターネット全体を見る目を与える」がコンセプトのMIT CLIで、X/Twitter・Reddit・YouTube・GitHub・Bilibili・小紅書・V2EX・雪球など14チャネルを単一コマンド(`agent-reach <channel> <action>`)で横断検索・閲覧できる。GitHub・Bilibili・V2EX・YouTube字幕・Web検索などのコアチャネルはAPIキー不要で動作し(有料なのはYouTube文字起こし用のGroq/OpenAIキー等、任意機能のみ)、Reddit/Twitter/小紅書などログイン必須のサイトはローカルChromeのログインセッションを対象サイト分だけコピーして使う設計(`~/.agent-reach/`に状態を保存)。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索した範囲では日本語の一次検証記事は未検出。x-cmd.comに日本語の機能紹介ページ、韓国語のレビュー記事はある)
+- 検証難易度: 低〜中。コアチャネル(GitHub/Bilibili/V2EX/YouTube字幕/Web検索)はAPIキー・ログイン不要でそのまま動作確認できる。Reddit/Twitter連携まで試す場合はローカルPCの実Chromeログインセッションが必要になるため、クラウドRoutine環境では検証できず人間のローカルPC検証にエスカレーションする前提になる。GPU不要。
+- 見栄え: 中〜高。本Routine自身が毎朝「海外の情報源を巡回する」という作業をしており、Reddit/Hacker Newsへの直接アクセスがクラウド環境のネットワーク制限で阻まれた経験(本PRの作業中にも news.ycombinator.com・reddit.com への直接フェッチが拒否された)とちょうど重なる自己言及的な題材になる。「このツールを使えばRoutineの情報収集はどう変わるか/変わらないか」という切り口で書きやすい。
+- 状態: 未選択
+
+### [2026-12-27] heygen-com/hyperframes — HTMLを書くだけでMP4動画をレンダリングするAIエージェント向け動画編集フレームワーク
+
+- 出典: https://github.com/heygen-com/hyperframes (本日GitHub Trending TypeScriptで+590star/日。HeyGenが2026年4月17日にOSS公開した既存プロジェクトだが、本日のGitHub Trendingで再浮上)
+- 概要: HeyGen発のApache-2.0動画編集フレームワーク。HTML(+GSAP/CSS/Lottie/Three.js等のタイムライン実装)で書いた「コンポジション」をHeadless Chrome(Puppeteer)でフレームごとにキャプチャし、FFmpegでMP4へエンコードする。決定的レンダリング(同じ入力は同じ出力)が売りで、`init`/`preview`/`render`のローカルCLIはNode.js 22.19+とFFmpegのみが要件、HeyGenアカウントや課金なしで動く。クラウド共有・プレミアム素材生成等のオプション機能のみHeyGenアカウント/Proプランが必要。
+- 日本語記事件数: Zenn 0件 / Qiita 2件(「HyperFrames入門」系の記事が2本あり、インストール・CLIの流れ・Remotionとの比較〈約6分45秒・Claude Code利用料約$2.48という実測値〉まで既に検証済み) / note 0件。Qiitaに既にハンズオン記事があるため優先度は下げる(ただし0件ではないため除外はしない)。
+- 検証難易度: 低。ローカルCLIはAPIキー不要、GPU不要。Node.js+FFmpegのみで完結する。ただしHeadless Chrome(Puppeteer)を内部で使うため、クラウドRoutine環境にブラウザが無い場合はレンダリングがRoutine環境の制約で止まる可能性があり、その場合は人間のローカルPC検証にエスカレーションする(記事等には書かない)。
+- 見栄え: 高。本リポジトリ自身が`tools/video/render.py`で毎日SNS用解説動画を作っており、「HTMLを書いてAIエージェントに動画を作らせる」という発想が直接比較できる自己言及的な題材。既存のdigitalsamba/agent-video-toolkit(2026-12-18 backlog記載)と似た文脈だが、レンダリング方式(HTML+Headless Chrome vs 他ツール)が異なるため書き分けられる。
+- 状態: 未選択
+
+### [2026-12-27] cheaper-inference/OmniRoute — 複数LLMプロバイダーの無料枠を1つのOpenAI互換エンドポイントに束ねるAIゲートウェイ
+
+- 出典: https://github.com/cheaper-inference/OmniRoute (本日GitHub Trending TypeScriptで+321star/日)
+- 概要: MITライセンスのAIゲートウェイ。`http://localhost:20128/v1`という単一のOpenAI互換エンドポイントを立て、22種類のルーティング戦略とSubscription→API Key→Cheap→Freeの4段階フォールバックで複数プロバイダーの無料枠・安価枠を自動選択する。サーキットブレーカー・キークールダウン・トークン圧縮(RTK/Caveman、15〜95%削減を謳う)・AES-256-GCMによるローカルキー暗号化・Claude Code/Codex/Cursor/Cline/Copilot連携・MCP/A2A対応・利用量ダッシュボードを備える。
+- 日本語記事件数: Zenn 0件(検索でヒットしたZenn記事は無関係なOpenRouter記事) / Qiita 0件 / note 0件(韓国語・中国語圏のSEO寄り紹介サイトはあるが、日本語の一次検証記事は検索範囲では未検出)
+- 検証難易度: 中。ゲートウェイ自体はAPIキー無しでも起動できるが、実際のルーティング・フォールバック挙動を確認するには最低1つの無料枠プロバイダーのアカウント(例: Google Geminiの無料枠)が必要。本リポジトリの「有料APIキー必須の候補は選ばない」方針とは矛盾しない(無料枠のみで検証可能)が、プロバイダーアカウント登録の下準備が要る。GPU不要。
+- 見栄え: 中。ダッシュボードのスクリーンショットや「無料枠を使い切ったときに自動フォールバックする様子」のログがシェアカード向きの題材になる。
+- 状態: 未選択
+
+### [2026-12-27] chi2liu/awe-bench (論文 arXiv:2612.06726) — 勾配学習なしでLLMエージェントにモデルの重みを直接編集させて信頼性を測るベンチマーク
+
+- 出典: https://arxiv.org/abs/2612.06726 (論文、2026年12月投稿) / コード: https://github.com/chi2liu/awe-bench (Apache-2.0)
+- 概要: 編集役のLLMエージェントが、サンドボックス化されたPythonカーネル経由でQwen3.5-0.8Bの重みテンソルを直接読み書きし(勾配・最適化・ネットワーク実行は禁止、フォワードパス回数も50回まで)、推論ループの不具合修正や行動上の欠陥除去などのタスクをどれだけ確実にこなせるかを測るベンチマーク。論文では5エディタでのパイロット試行のうち、参照編集とのギャップを75%以上埋めた成功は10/69回、全数値ゲート通過は4回、LLM審査パネルによる厳格な監査まで通過したのは1回のみで、再現性(3セッションにまたがって同じ結果が出るか)も低かったと報告されている。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(関連する「Weight Space Programming」という研究テーマ自体はst-hakky等で日本語記事があるが、AWE-bench本体を扱った日本語記事は検索範囲では未検出)
+- 検証難易度: 高。リポジトリにタスク定義・ハーネス・採点ルーブリックはあるが、README自身が「GPUでQwen3.5-0.8Bをサービングし、ベンダー製エージェントCLIを編集役として使う」という論文側のインフラを前提にしており「インストール可能なツールとしてはまだパッケージ化されていない」と明記、フラグシップのグリッド実験(Amendment 10)も結果を出す前に打ち切られている。6時間以内にフルベンチマークを再現するのは難しく、挑戦する場合は「タスク4種のうち1つだけを手動で縮小再現する」といった絞り込みが前提になる。GPU無しでも0.8Bモデルなら動く可能性はあるが未確認。APIキーは不要(ローカルモデル+ローカルエージェントCLI/Claude Code自身で代替できる見込み)。
+- 見栄え: 中〜高。「LLMエージェントが自分で別のモデルの重みを手術する」という絵はニュース性・インパクトともに高いが、検証難易度の高さとのトレードオフがある。採用する場合はtoday.mdで対象タスクを1つに絞ることを明記すべき。
+- 状態: 未選択
