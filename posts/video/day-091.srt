@@ -1,0 +1,91 @@
+1
+00:00:00,000 --> 00:00:04,772
+Day 91: can an LLM agent repair a model by editing its weights
+
+2
+00:00:04,772 --> 00:00:07,465
+directly, with no gradients at all?
+
+3
+00:00:07,915 --> 00:00:11,356
+AWE-bench gives an editor model a kernel to read and
+
+4
+00:00:11,356 --> 00:00:13,805
+write another model's weight tensors,
+
+5
+00:00:13,805 --> 00:00:17,842
+under a strict budget of forward passes, no training allowed.
+
+6
+00:00:18,292 --> 00:00:21,449
+Qwen3.5, 0.8B, mixes linear attention and
+
+7
+00:00:21,449 --> 00:00:23,143
+full attention layers.
+
+8
+00:00:23,143 --> 00:00:25,530
+The editor, Claude Code itself,
+
+9
+00:00:25,530 --> 00:00:28,765
+reads its weights with gradients disabled,
+
+10
+00:00:28,765 --> 00:00:31,922
+looking for why its thinking never stops.
+
+11
+00:00:32,372 --> 00:00:36,239
+It targets dt_bias, the forget-gate timing of three
+
+12
+00:00:36,239 --> 00:00:39,271
+linear-attention layers near the output,
+
+13
+00:00:39,271 --> 00:00:42,380
+raising it by 2.5 to speed up forgetting.
+
+14
+00:00:42,830 --> 00:00:44,828
+Original and edited weights then
+
+15
+00:00:44,828 --> 00:00:48,201
+generate the same 24 math problems with the same seed,
+
+16
+00:00:48,201 --> 00:00:50,700
+and a grader checks the boxed answer and
+
+17
+00:00:50,700 --> 00:00:52,199
+whether thinking closed.
+
+18
+00:00:52,649 --> 00:00:56,743
+Closure and accuracy both stayed at zero, before and
+
+19
+00:00:56,743 --> 00:00:59,657
+after the edit, on 24 GSM8K problems.
+
+20
+00:00:59,657 --> 00:01:03,751
+But every output changed wording: the edit was real,
+
+21
+00:01:03,751 --> 00:01:04,932
+just not a fix.
+
+22
+00:01:05,382 --> 00:01:09,588
+Full code, logs and article are on Zenn and GitHub,
+
+23
+00:01:09,588 --> 00:01:10,990
+under Apache-2.0.
