@@ -2,7 +2,7 @@
 
 人間が通勤中などにここを書き換えてコミットする。実装Routineはこのファイルを読んで作業する。
 
-- Day: 091
+- Day: 092
 - 選んだ候補(backlog.mdのタイトルかURL): kalil0321/reverse-api-engineer — ブラウザの裏側の通信を観測してドキュメント化されていないWebサイトを型付きAPIクライアントに変換するCLI — https://github.com/kalil0321/reverse-api-engineer
 - 補足メモ(あれば):
   - 出典: https://github.com/kalil0321/reverse-api-engineer (MIT。2026-12-21分リサーチPR #293、2026-12-24分リサーチPR #305、2026-12-28分リサーチPR #320で複数回記録。本日2026-12-28時点でGitHub Trending Pythonで14,615star・本日+845star)
@@ -12,7 +12,7 @@
     - **対象サイトの選定が検証の前提。** 利用規約・ロボット除外規約でのAPIアクセス可否を確認し、認証不要の公開API提供サイト(天気・公開データ等、スクレイピングやAPI直叩きが問題にならないもの)に限定して検証する。自分のアカウントの公開APIで代替できればなお良い。
     - まずは保存済みHARファイルを使う「manual」モードから試し、ブラウザ自動操作が必要な「agent」モードはPlaywrightの用意有無を確認した上で任意で試す(本実行環境にPlaywrightは用意されている)。
   - 検証スコープ・手順(案):
-    1. `experiments/day-091/`にライセンス確認(MIT)・検証対象サイト(利用規約上問題のない公開APIサイト)・検証スコープを明記したREADMEを作る。
+    1. `experiments/day-092/`にライセンス確認(MIT)・検証対象サイト(利用規約上問題のない公開APIサイト)・検証スコープを明記したREADMEを作る。
     2. `kalil0321/reverse-api-engineer`を導入(`uv tool install reverse-api-engineer`)し、`rae`コマンドが起動することを確認する。
     3. 対象サイトでの通信をHARとして記録し(手動操作、またはPlaywrightでの自動操作)、`rae`にClaude Code自身をエージェントとして指定して型付きAPIクライアントコードを生成させる。
     4. 生成されたクライアントコードを実際に実行し、対象サイトのAPIを呼び出せるかを確認する。成功しなくても、どこまで動いてどこで詰まったかを`results.md`に正直に記録する。
