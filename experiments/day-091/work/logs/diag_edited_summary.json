@@ -1,0 +1,10 @@
+{
+  "model": "edited",
+  "n": 24,
+  "accuracy": 0.0,
+  "closed_rate": 0.0,
+  "mean_len": 600.0,
+  "wall_time_s": 1231.057285308838,
+  "forward_pass_count": 1,
+  "max_new_tokens": 600
+}

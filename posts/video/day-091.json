@@ -1,0 +1,71 @@
+{
+  "day": 91,
+  "project": "AWE-bench",
+  "slug": "awe-bench-t1",
+  "tagline": "Can an LLM agent repair a model by editing its weights directly, no gradients at all?",
+  "source_url": "github.com/chi2liu/awe-bench",
+  "license": "Apache-2.0",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 91: can an LLM agent repair a model by editing its weights directly, with no gradients at all?"
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "Editor model edits another model's weight tensors by hand",
+        "No training: gradients and optimizers are banned",
+        "A strict budget of forward passes, not code runs"
+      ],
+      "narration": "AWE-bench gives an editor model a kernel to read and write another model's weight tensors, under a strict budget of forward passes, no training allowed."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {"id": "qwen", "label": "Qwen3.5-0.8B", "sub": "hybrid linear + full attention", "pos": [0, 0], "span": 2},
+        {"id": "editor", "label": "Editor", "sub": "Claude Code, no gradients", "pos": [0, 1]},
+        {"id": "edit", "label": "save_edit()", "sub": "dt_bias +2.5, 3 layers", "pos": [1, 1]},
+        {"id": "forward", "label": "Forward pass", "sub": "same seed, 600 tokens", "pos": [0, 2]},
+        {"id": "grader", "label": "Grader", "sub": "boxed{} vs gold, closed?", "pos": [1, 2]}
+      ],
+      "edges": [
+        {"from": "qwen", "to": "editor", "label": "read weights"},
+        {"from": "editor", "to": "edit", "label": "diagnose"},
+        {"from": "edit", "to": "forward", "label": "apply"},
+        {"from": "forward", "to": "grader", "label": "score"}
+      ],
+      "steps": [
+        {
+          "focus": ["qwen", "editor"],
+          "narration": "Qwen3.5, 0.8B, mixes linear attention and full attention layers. The editor, Claude Code itself, reads its weights with gradients disabled, looking for why its thinking never stops."
+        },
+        {
+          "focus": ["editor", "edit"],
+          "narration": "It targets dt_bias, the forget-gate timing of three linear-attention layers near the output, raising it by 2.5 to speed up forgetting."
+        },
+        {
+          "focus": ["edit", "forward", "grader"],
+          "narration": "Original and edited weights then generate the same 24 math problems with the same seed, and a grader checks the boxed answer and whether thinking closed."
+        }
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "0 -> 0",
+      "caption": "Problems where thinking closed in time, out of 24, before and after the edit. Accuracy stayed 0/24 too.",
+      "lines": [
+        "closed:    0/24 -> 0/24",
+        "correct:   0/24 -> 0/24",
+        "diverged:  24/24"
+      ],
+      "narration": "Closure and accuracy both stayed at zero, before and after the edit, on 24 GSM8K problems. But every output changed wording: the edit was real, just not a fix."
+    },
+    {
+      "type": "outro",
+      "narration": "Full code, logs and article are on Zenn and GitHub, under Apache-2.0."
+    }
+  ]
+}
