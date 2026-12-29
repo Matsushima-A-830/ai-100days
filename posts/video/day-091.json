@@ -1,0 +1,64 @@
+{
+  "day": 91,
+  "project": "rae",
+  "slug": "rae-hidden-api",
+  "tagline": "reverse-api-engineer: an agent that turns a website's hidden traffic into a typed API client",
+  "source_url": "github.com/kalil0321/reverse-api-engineer",
+  "license": "MIT",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 91: reverse-api-engineer, an AI agent that turns a website's hidden traffic into a typed API client, MIT licensed."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "Browses a target page with an AI-driven browser",
+        "Records every request as a HAR file",
+        "Writes a Python or TypeScript client from it"
+      ],
+      "narration": "rae drives a browser to a target page, records the traffic as a HAR file, and asks a coding agent to write a typed client from it."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {"id": "browser", "label": "Headless browser", "sub": "Playwright MCP", "pos": [0, 0], "span": 2},
+        {"id": "target", "label": "Target page", "sub": "huggingface.co/papers", "pos": [0, 1]},
+        {"id": "har", "label": "HAR capture", "sub": "recording.har", "pos": [1, 1]},
+        {"id": "agent", "label": "Coding agent", "sub": "claude_agent_sdk", "pos": [0, 2], "span": 2},
+        {"id": "client", "label": "Generated client", "sub": "api_client.py", "pos": [0, 3]},
+        {"id": "verify", "label": "Verification", "sub": "diff vs. embedded JSON", "pos": [1, 3]}
+      ],
+      "edges": [
+        {"from": "browser", "to": "target", "label": "loads"},
+        {"from": "browser", "to": "har", "label": "logs"},
+        {"from": "har", "to": "agent", "label": "traffic"},
+        {"from": "agent", "to": "client", "label": "writes"},
+        {"from": "agent", "to": "verify", "label": "checks"}
+      ],
+      "steps": [
+        {"focus": ["browser", "target", "har"], "narration": "A headless browser opens the target page while rae logs every request into a HAR file."},
+        {"focus": ["har", "agent"], "narration": "Claude Code, running locally with no extra API key, reads that HAR, and here also probed a candidate endpoint directly first."},
+        {"focus": ["agent", "client", "verify"], "narration": "It writes a Python client, then checks its output against JSON already embedded in the page."}
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "0",
+      "caption": "Extra network calls for the paper list, out of 134 logged requests -- the page embeds that data server side.",
+      "lines": [
+        "HAR: GET /papers, assets, POST /api/event",
+        "agent: GET /api/daily_papers -> 200",
+        "check: 21/21 papers match embedded JSON"
+      ],
+      "narration": "The page never made a hidden request for its list; the data was embedded in the HTML. The agent still found GET api slash daily_papers, matched 21 of 21 papers against it, and our own rerun returned the same 21 results."
+    },
+    {
+      "type": "outro",
+      "narration": "The client worked, but it came from the agent's own knowledge, not from watching hidden traffic. Source and write-up linked below, MIT licensed."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+1
+00:00:00,000 --> 00:00:02,508
+Day 91: reverse-api-engineer,
+
+2
+00:00:02,508 --> 00:00:07,869
+an AI agent that turns a website's hidden traffic into a typed
+
+3
+00:00:07,869 --> 00:00:10,031
+API client, MIT licensed.
+
+4
+00:00:10,481 --> 00:00:13,087
+rae drives a browser to a target page,
+
+5
+00:00:13,087 --> 00:00:15,418
+records the traffic as a HAR file,
+
+6
+00:00:15,418 --> 00:00:19,258
+and asks a coding agent to write a typed client from it.
+
+7
+00:00:19,708 --> 00:00:23,403
+A headless browser opens the target page while
+
+8
+00:00:23,403 --> 00:00:26,535
+rae logs every request into a HAR file.
+
+9
+00:00:26,985 --> 00:00:30,956
+Claude Code, running locally with no extra API key,
+
+10
+00:00:30,956 --> 00:00:35,395
+reads that HAR, and here also probed a candidate endpoint
+
+11
+00:00:35,395 --> 00:00:36,563
+directly first.
+
+12
+00:00:37,013 --> 00:00:38,576
+It writes a Python client,
+
+13
+00:00:38,576 --> 00:00:42,123
+then checks its output against JSON already embedded in the
+
+14
+00:00:42,123 --> 00:00:42,423
+page.
+
+15
+00:00:42,873 --> 00:00:46,286
+The page never made a hidden request for its list;
+
+16
+00:00:46,286 --> 00:00:48,607
+the data was embedded in the HTML.
+
+17
+00:00:48,607 --> 00:00:51,951
+The agent still found GET api slash daily_papers,
+
+18
+00:00:51,951 --> 00:00:54,340
+matched 21 of 21 papers against it,
+
+19
+00:00:54,340 --> 00:00:57,548
+and our own rerun returned the same 21 results.
+
+20
+00:00:57,998 --> 00:01:01,719
+The client worked, but it came from the agent's own knowledge,
+
+21
+00:01:01,719 --> 00:01:03,699
+not from watching hidden traffic.
+
+22
+00:01:03,699 --> 00:01:06,520
+Source and write-up linked below, MIT licensed.
