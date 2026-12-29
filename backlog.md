@@ -3581,3 +3581,39 @@
 - 検証難易度: 中〜高。論文のフル評価再現にはτ²-bench用のGPT-4.1ユーザーシミュレータや、A100級GPUでのQwen3-8B(vLLM)サービングが要るため6時間以内では難しい。ただしリポジトリの`notebooks/quickstart.ipynb`・`examples/quickstart/demo.py`は「数秒で終わる」と明記されたLLM呼び出し無しの最小例を含んでおり、ポリシーチェッカー単体(`steer.check(...)`)の動作確認と、1ドメインに絞った簡易ポリシーを自作してチェッカーに通す縮小検証であれば、有料APIキー・GPUなしで6時間以内に可能と見込まれる。
 - 見栄え: 中。「エージェントのツール呼び出しを事前にルールでブロックする仕組み」は、2026-12-25分backlogのBeyond a Single Agent(IFC系)とも接続できるディフェンシブセキュリティ色の強いテーマ。採用する場合はフル評価の再現ではなくポリシーチェッカー単体の縮小検証である旨を記事中で明記する必要がある。
 - 状態: 未選択
+
+### [2026-12-29] google/langextract — LLMで非構造化テキストから根拠位置付きの構造化データを抽出するGoogle製Pythonライブラリ
+
+- 出典: https://github.com/google/langextract (Apache-2.0。本日GitHub Trending Pythonで40,107star・本日+122star)
+- 概要: Googleが公開したPythonライブラリ。LLM(Gemini/OpenAI、またはOllama経由のローカルモデル)に抽出プロンプトと少数のfew-shot例を与えるだけでテキストから構造化データを抽出しつつ、各抽出結果を元テキストの文字位置に紐付け(grounding)、結果をブラウザで確認できるインタラクティブHTMLビジュアライゼーションとして出力できる。
+- 日本語記事件数: Zenn 2件(trustart_dev氏の医療情報抽出サンプル検証、retrieva_tech社の114ページPDF検証〈無料枠のレートリミットに言及〉) / Qiita 2件(環境構築+API抽出の基本チュートリアル、Google Colab上での書籍メタデータ抽出) / note 0件。既にZenn/Qiitaに複数の基本チュートリアルがあるため優先度はやや下げるが、Ollama経由のローカルモデルでのAPIキー不要検証、またはグラウンディングの可視化HTML自体を切り口にすれば差別化できる。
+- 検証難易度: 低。Apache-2.0。Ollama経由のローカルモデルを使えば有料APIキー不要(Gemini/OpenAIを使う場合はAPIキーが必要で、無料枠でも大規模利用時はレートリミットに注意、と既存Zenn記事も報告している)。GPU不要。
+- 見栄え: 中〜高。抽出結果を元テキストの該当箇所にハイライト表示するインタラクティブHTMLビジュアライゼーションがそのままシェアカード・スクリーンショット向きの題材になる。
+- 状態: 未選択
+
+### [2026-12-29] opendatalab/MinerU — PDF/Office文書をLLM・RAG向けのMarkdown/JSONに変換するドキュメント解析エンジン
+
+- 出典: https://github.com/opendatalab/MinerU (本日GitHub Trending Pythonで89,009star・本日+1,150star。ライセンスは2026年6月頃にAGPLv3からApache-2.0ベースの独自ライセンス「MinerU Open Source License」〈追加条件付き〉に変更されたとQiita記事が報告しており、採用する場合は現行LICENSEファイルの追加条件を事前に確認する必要がある)
+- 概要: PDF・Word/PowerPoint等のOffice文書・WPS・LaTeX・EPUB等をOCR込みで解析し、LLMエージェント向けのMarkdown/JSON形式に変換するドキュメントパーサー。`mineru-kit parse`というCLIのみでローカルCPU推論が可能(GPUはIntel/AMD/NVIDIA/Apple Siliconでオプションの高速化として利用可能)。
+- 日本語記事件数: Zenn 0件(検索範囲でMinerUそのものを扱うZenn記事は未検出) / Qiita 2件(OpenDataLab発であることの紹介とCLI/MCPサーバーの無料範囲比較、4ページPDFでの他OCRツールとの速度比較) / note 0件。Qiitaに概要紹介はあるが実際にCLIで複数文書を検証した日本語記事は少なく優先度を下げすぎる必要はない。
+- 検証難易度: 低。`pip install uv`→`uv pip install "mineru>=4.0,<5"`のみで導入でき、ローカルCPU推論のため追加の有料APIキー・GPU不要(初回実行時にモデルを自動ダウンロード)。
+- 見栄え: 中。複雑なレイアウト(図表・数式混在の論文PDF等)のBefore(元PDF)/After(生成Markdown/JSON)比較がシェアカード向き。Qiita記事が指摘するとおり図表はテキストとしてではなく画像として抽出される点など限界も含めて書くと検証らしさが出る。
+- 状態: 未選択
+
+### [2026-12-29] usestrix/strix — Dockerサンドボックス内で自律的に脆弱性診断とPoC検証まで行うOSSのAIペネトレーションテストエージェント
+
+- 出典: https://github.com/usestrix/strix (Apache-2.0。本日GitHub Trending Pythonで83,235star・本日+268star)
+- 概要: コードやアプリを対象に、自律的なAIエージェントが動的に動作させながら脆弱性を探索し、実際に動くPoCエクスプロイトで検証まで行うOSSペネトレーションテストツール。CLI・マルチエージェント連携・自動修正提案・レポート生成を備え、Docker上の隔離サンドボックスで実行される(初回実行時にサンドボックス用イメージをpull)。LLMはOpenAI/Anthropic/Google等のAPIキーのほか、Ollama/LM Studioのローカルモデル、ChatGPT Plus/Proサブスクリプションでのサインインにも対応。READMEは「所有している、または明示的な書面許可があるシステム・アプリのみを対象とし、合意した範囲内に留めること」を明記している。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索範囲では日本語の一次検証記事は未検出。knightli.com・dashen-tech.com等に英語圏/中国語圏寄りの日本語紹介記事はあるが、実際に手を動かした検証記事ではない)
+- 検証難易度: 中。Apache-2.0。Ollama等のローカルモデルを使えば有料APIキー不要(ローカルモデルでの精度は未検証)。Docker必須。**採用する場合、対象は実在の外部システムには一切向けず、自分がローカルに構築した意図的に脆弱なサンドボックス(DVWA等の自作ローカル環境)に限定する必要がある**(2026-12-28分backlogのBitterSecurity/Decepticonと同様の注意)。GPU不要。
+- 見栄え: 中〜高。自律エージェントが脆弱性を発見しPoCを生成する様子と生成レポートはデモ映えする。採用する場合は許可された自己所有のローカル脆弱環境のみで検証したことを記事中に明記し、ディフェンシブセキュリティ・教育目的の文脈を明確にする必要がある。
+- 状態: 未選択
+
+### [2026-12-29] ruvnet/ruflo(旧claude-flow) — Claude Code/Codexにマルチエージェント・スウォーム編成と永続メモリを追加するエージェント・メタハーネス
+
+- 出典: https://github.com/ruvnet/ruflo (MIT。本日GitHub Trending TypeScriptで85,618star・本日+89star。2026年にClaude Flowから改名)
+- 概要: Claude Code/Codexに100種以上の専門サブエージェント・スウォーム協調・永続ベクトルメモリ・自己学習ループ・複数マシン間の連携機能を追加するエージェント・メタハーネス。`npx ruflo@latest init`で対象リポジトリに導入でき、以降はClaude Code自身にスウォームへのタスク(例:「最もリスクの高いモジュールを見つけてテストを書く」)を指示するだけで動く。MCPサーバーとしても追加可能(`claude mcp add claude-flow -- npx ruflo@latest mcp start`)。
+- 日本語記事件数: Zenn 0件(改名前の「Claude Flow」単体の記事はあるが「ruflo」表記では未検出。類似コンセプトのCC-Flowという別ツールの記事はあるが別プロジェクト) / Qiita 0件 / note 0件。改名後のruflo名義での日本語記事は検索範囲では見つからず優先度は下げなくてよい。
+- 検証難易度: 低。MIT。LLMはClaude Code自身(本Routine環境)を使えば追加の有料APIキー不要。ベクトルメモリの埋め込みにはモデルが要るが、ローカル埋め込みモデルで代替できる見込み(要確認)。GPU不要(オプションのruvectorプラグインのみGPU高速化に対応)。
+- 見栄え: 高。本Routine自身がClaude Codeで動いているため、「マルチエージェント・スウォームを自分の検証ワークフローに導入したら何が変わるか」という自己言及的な切り口で書きやすい。スウォームが並行して複数タスクをこなす様子はログ・ダッシュボードともにシェアカード向き。
+- 状態: 未選択
