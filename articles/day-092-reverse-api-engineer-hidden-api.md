@@ -114,4 +114,4 @@ $ python3 generated/api_client.py
 
 - ツール: [kalil0321/reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer)(MIT License)
 - 検証対象: [Hugging Face Daily Papers](https://huggingface.co/papers)
-- 検証ログ・生成コード・HARファイル全文: 本リポジトリの `experiments/day-091/`
+- 検証ログ・生成コード・HARファイル全文: 本リポジトリの `experiments/day-092/`

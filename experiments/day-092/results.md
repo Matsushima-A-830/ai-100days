@@ -1,4 +1,4 @@
-# Day 091 検証結果: reverse-api-engineer (rae) 0.20.0
+# Day 092 検証結果: reverse-api-engineer (rae) 0.20.0
 
 ## 環境
 

@@ -1,5 +1,5 @@
 {
-  "day": 91,
+  "day": 92,
   "project": "rae",
   "slug": "rae-hidden-api",
   "tagline": "reverse-api-engineer: an agent that turns a website's hidden traffic into a typed API client",
@@ -8,7 +8,7 @@
   "scenes": [
     {
       "type": "title",
-      "narration": "Day 91: reverse-api-engineer, an AI agent that turns a website's hidden traffic into a typed API client, MIT licensed."
+      "narration": "Day 92: reverse-api-engineer, an AI agent that turns a website's hidden traffic into a typed API client, MIT licensed."
     },
     {
       "type": "overview",

@@ -1,4 +1,4 @@
-# Day 091: reverse-api-engineer (rae) で Hugging Face Daily Papers の裏側APIを型付きクライアントに変換する
+# Day 092: reverse-api-engineer (rae) で Hugging Face Daily Papers の裏側APIを型付きクライアントに変換する
 
 - 対象ツール: [kalil0321/reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer) (MIT license)
 - 検証日: 2026-12-29
