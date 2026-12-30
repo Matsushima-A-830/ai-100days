@@ -1,0 +1,75 @@
+1
+00:00:00,000 --> 00:00:05,190
+Day 93: MinerU, an open-source tool that turns PDFs into
+
+2
+00:00:05,190 --> 00:00:10,379
+Markdown and JSON for LLMs, tested fully offline on CPU.
+
+3
+00:00:10,829 --> 00:00:15,358
+MinerU detects a page's layout, pulls out text, tables and
+
+4
+00:00:15,358 --> 00:00:18,169
+formulas, and writes clean Markdown.
+
+5
+00:00:18,169 --> 00:00:20,199
+No GPU, no API key needed.
+
+6
+00:00:20,649 --> 00:00:24,974
+A layout model first splits every page into regions: headings,
+
+7
+00:00:24,974 --> 00:00:28,183
+paragraphs, a table, a formula, a chart image.
+
+8
+00:00:28,633 --> 00:00:31,125
+Text regions take one of two paths:
+
+9
+00:00:31,125 --> 00:00:34,755
+the default mode reads the PDF's own embedded text,
+
+10
+00:00:34,755 --> 00:00:38,386
+or a forced OCR mode re-reads the page as an image.
+
+11
+00:00:38,836 --> 00:00:42,063
+Formulas go through a separate recognition model,
+
+12
+00:00:42,063 --> 00:00:45,686
+and every region merges into one Markdown or JSON file.
+
+13
+00:00:46,136 --> 00:00:48,215
+On our Japanese test PDF,
+
+14
+00:00:48,215 --> 00:00:52,956
+default mode split English words around the letter i nine
+
+15
+00:00:52,956 --> 00:00:55,451
+times: MinerU became M i nerU.
+
+16
+00:00:55,451 --> 00:00:57,697
+Forced OCR mode fixed that,
+
+17
+00:00:57,697 --> 00:01:00,857
+but misread capital O as zero instead.
+
+18
+00:01:01,307 --> 00:01:03,706
+Full write-up in Japanese on Zenn.
+
+19
+00:01:03,706 --> 00:01:05,963
+Source and license linked below.

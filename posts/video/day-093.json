@@ -1,0 +1,74 @@
+{
+  "day": 93,
+  "project": "MinerU",
+  "slug": "mineru-pdf-markdown",
+  "tagline": "Open-source document parser that turns PDFs into Markdown and JSON for LLMs",
+  "source_url": "github.com/opendatalab/MinerU",
+  "license": "Apache 2.0 + terms",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 93: MinerU, an open-source tool that turns PDFs into Markdown and JSON for LLMs, tested fully offline on CPU."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "Detects a page's layout: headings, text, tables, formulas",
+        "Converts each region into clean Markdown or JSON",
+        "Runs on CPU only, no GPU and no API key"
+      ],
+      "narration": "MinerU detects a page's layout, pulls out text, tables and formulas, and writes clean Markdown. No GPU, no API key needed."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {"id": "pdf", "label": "PDF input", "sub": "day093-test-doc.pdf", "pos": [0, 0], "span": 3},
+        {"id": "layout", "label": "Layout model", "sub": "ONNX layout detector", "pos": [0, 1], "span": 3},
+        {"id": "textlayer", "label": "Text layer path", "sub": "auto: PDF embedded text", "pos": [0, 2]},
+        {"id": "ocr", "label": "OCR path", "sub": "ocr: text_det + text_rec", "pos": [1, 2]},
+        {"id": "mfr", "label": "Formula model", "sub": "PP-FormulaNet (MFR)", "pos": [2, 2]},
+        {"id": "output", "label": "Markdown / JSON", "sub": "mineru-kit parse output", "pos": [0, 3], "span": 3}
+      ],
+      "edges": [
+        {"from": "pdf", "to": "layout", "label": "page image"},
+        {"from": "layout", "to": "textlayer", "label": "text"},
+        {"from": "layout", "to": "ocr", "label": "text"},
+        {"from": "layout", "to": "mfr", "label": "formula"},
+        {"from": "textlayer", "to": "output", "label": "text"},
+        {"from": "ocr", "to": "output", "label": "text"},
+        {"from": "mfr", "to": "output", "label": "LaTeX"}
+      ],
+      "steps": [
+        {
+          "focus": ["pdf", "layout"],
+          "narration": "A layout model first splits every page into regions: headings, paragraphs, a table, a formula, a chart image."
+        },
+        {
+          "focus": ["layout", "textlayer", "ocr"],
+          "narration": "Text regions take one of two paths: the default mode reads the PDF's own embedded text, or a forced OCR mode re-reads the page as an image."
+        },
+        {
+          "focus": ["mfr", "output"],
+          "narration": "Formulas go through a separate recognition model, and every region merges into one Markdown or JSON file."
+        }
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "9 → 0",
+      "caption": "Same Japanese test PDF. Default mode split English words around the letter i; forced OCR fixed that, but misread O as zero instead.",
+      "lines": [
+        "auto  MinerU -> M i nerU   (9 splits)",
+        "ocr   Office -> 0ffice     (O -> 0)"
+      ],
+      "narration": "On our Japanese test PDF, default mode split English words around the letter i nine times: MinerU became M i nerU. Forced OCR mode fixed that, but misread capital O as zero instead."
+    },
+    {
+      "type": "outro",
+      "narration": "Full write-up in Japanese on Zenn. Source and license linked below."
+    }
+  ]
+}
