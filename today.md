@@ -2,21 +2,20 @@
 
 人間が通勤中などにここを書き換えてコミットする。実装Routineはこのファイルを読んで作業する。
 
-- Day: 092
-- 選んだ候補(backlog.mdのタイトルかURL): kalil0321/reverse-api-engineer — ブラウザの裏側の通信を観測してドキュメント化されていないWebサイトを型付きAPIクライアントに変換するCLI — https://github.com/kalil0321/reverse-api-engineer
+- Day: 093
+- 選んだ候補(backlog.mdのタイトルかURL): opendatalab/MinerU — PDF/Office文書をLLM・RAG向けのMarkdown/JSONに変換するドキュメント解析エンジン — https://github.com/opendatalab/MinerU
 - 補足メモ(あれば):
-  - 出典: https://github.com/kalil0321/reverse-api-engineer (MIT。2026-12-21分リサーチPR #293、2026-12-24分リサーチPR #305、2026-12-28分リサーチPR #320で複数回記録。本日2026-12-28時点でGitHub Trending Pythonで14,615star・本日+845star)
-  - 概要: ドキュメント化されていないWebサイトに対し、ブラウザ操作(人間が手動で操作する「manual」モード、AIエージェントが自律的にブラウザを操作して探索する「agent」モード、保存済みHARから再生成するだけの「engineer」モード)の裏側で発行される実際のHTTPリクエストをHARファイルとして観測し、手元のコーディングエージェント(Claude Code/Codex/Cursor/OpenCode/Copilot等)に指示してPython/TypeScript/Go等複数言語の型付きAPIクライアントコードを生成させるCLIツール「rae」。認識した認証情報はデフォルトでモデルから隠す機能も備える。
-  - 日本語記事件数: Zenn 0件 / Qiita 0件(2026-12-21分のGitHubトレンド日報まとめでの短い言及のみ) / note 0件(複数回〈2026-12-21, 12-24, 12-28〉の検索で確認。本リポジトリを主題にした日本語の一次検証記事は検索範囲では未検出)
-  - 検証難易度: 低。MITで`uv tool install reverse-api-engineer`のみで導入でき、コード生成エージェントにClaude Code自身を使えば追加の有料APIキー不要。GPU不要。
-    - **対象サイトの選定が検証の前提。** 利用規約・ロボット除外規約でのAPIアクセス可否を確認し、認証不要の公開API提供サイト(天気・公開データ等、スクレイピングやAPI直叩きが問題にならないもの)に限定して検証する。自分のアカウントの公開APIで代替できればなお良い。
-    - まずは保存済みHARファイルを使う「manual」モードから試し、ブラウザ自動操作が必要な「agent」モードはPlaywrightの用意有無を確認した上で任意で試す(本実行環境にPlaywrightは用意されている)。
+  - 出典: https://github.com/opendatalab/MinerU (2026-12-29分リサーチPR #325で記録。同日時点でGitHub Trending Pythonで89,009star・本日+1,150star)
+  - 概要: PDF・Word/PowerPoint等のOffice文書・WPS・LaTeX・EPUB等をOCR込みで解析し、LLMエージェント向けのMarkdown/JSON形式に変換するドキュメントパーサー。`mineru-kit parse`というCLIのみでローカルCPU推論が可能(GPUはIntel/AMD/NVIDIA/Apple Siliconでオプションの高速化として利用可能)。初回実行時にモデルを自動ダウンロードする。
+  - 日本語記事件数: Zenn 0件 / Qiita 2件(OpenDataLab発であることの紹介とCLI/MCPサーバーの無料範囲比較、4ページPDFでの他OCRツールとの速度比較) / note 0件。
+  - **ライセンス要確認。** 2026年6月頃にAGPLv3からApache-2.0ベースの独自ライセンス「MinerU Open Source License」(追加条件付き)に変更されたとQiita記事が報告している。検証開始前に現行リポジトリのLICENSEファイルを実際に読み、追加条件(商用利用・再配布・派生物の扱い等)に問題がないことを確認し、`experiments/day-093/README.md`に確認結果を明記すること。
+  - 検証難易度: 低。`pip install uv` → `uv pip install "mineru>=4.0,<5"` のみで導入でき、ローカルCPU推論のため追加の有料APIキー・GPU不要。
   - 検証スコープ・手順(案):
-    1. `experiments/day-092/`にライセンス確認(MIT)・検証対象サイト(利用規約上問題のない公開APIサイト)・検証スコープを明記したREADMEを作る。
-    2. `kalil0321/reverse-api-engineer`を導入(`uv tool install reverse-api-engineer`)し、`rae`コマンドが起動することを確認する。
-    3. 対象サイトでの通信をHARとして記録し(手動操作、またはPlaywrightでの自動操作)、`rae`にClaude Code自身をエージェントとして指定して型付きAPIクライアントコードを生成させる。
-    4. 生成されたクライアントコードを実際に実行し、対象サイトのAPIを呼び出せるかを確認する。成功しなくても、どこまで動いてどこで詰まったかを`results.md`に正直に記録する。
-    5. 「素のネットワークタブ読み解き/curlでの手動再現」と「railの自動生成クライアント」のBefore/Afterを比較できる形でログを残す。
-  - 記事化の切り口: 「ドキュメントの無いWebサイトのAPIを、AIエージェントにネットワーク通信の観測だけから型付きクライアントとして自動生成させられるか」という切り口で、Claude Code自身をコード生成エージェントに見立てて検証する。有料APIキーを使わずにどこまで自動化できるかという、本チャレンジ共通の切り口とも接続する。対象サイトの選定理由(利用規約上問題ない公開API)も明記する。
+    1. `experiments/day-093/`にライセンス確認結果(MinerU Open Source Licenseの追加条件を読んだ上での判断)・検証対象文書・検証スコープを明記したREADMEを作る。
+    2. `uv`で`mineru`を導入し、`mineru-kit parse`コマンドが起動することを確認する。
+    3. 複雑なレイアウトを含む文書(図表・数式混在の論文PDFなど、ライセンス上問題のない自作または公開ライセンスの文書)を用意し、Markdown/JSONへの変換を実行する。
+    4. 生成されたMarkdown/JSONを確認し、見出し・表・数式・図版がどこまで正しく変換されるか、崩れた箇所も含めて`results.md`に正直に記録する(Qiita記事が指摘する「図表はテキストではなく画像として抽出される」という限界点も実際に確認できれば書く)。
+    5. 元のPDF(Before)と生成されたMarkdown/JSON(After)を並べて比較できる形でログ・スクリーンショットを残す。
+  - 記事化の切り口: 「ドキュメントの無いAPIではなく、複雑なレイアウトのPDFをどこまで正確にLLM向けMarkdown/JSONへ変換できるか」を、APIキー・GPUなしのローカルCPU推論で検証する。既存のQiita記事が触れていない複数文書での横断比較や、崩れたケースの具体的な記録を差別化点にする。ライセンス変更の経緯(AGPLv3→独自ライセンス)にも触れ、採用判断の根拠を明記する。
 
 状態: 設定済み
