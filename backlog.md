@@ -261,7 +261,7 @@
 - 日本語記事件数: Zenn 2件以上 / Qiita 1件以上 / note 数件(2026年5月の発表直後から解説記事が複数公開されており、ある程度認知は進んでいる)
 - 検証難易度: 低(Apache-2.0。`--no-llm`フラグで静的解析のみに限定すればAPIキー不要、GPUも不要。Python 3.12+で導入可能)
 - 見栄え: 意図的に危険な指示(プロンプトインジェクション等)を仕込んだ自作のダミーSkillファイルを用意し、SkillSpectorでスキャンしてリスクスコアや検出項目を見せるBefore/Afterデモが作りやすい。既に扱ったHexStrike AI・OpenShellと同じ「AIエージェント安全性」系の関連作として語れるが、日本語記事が複数あるため切り口の差別化が必要。
-- 状態: 未選択
+- 状態: 採用済み(day-094)
 
 ### [2026-10-02] Soup — 単一YAMLでLLMファインチューニングを完結させるCLI(Layer Streamingで4GB GPUでも8Bモデル学習)
 
@@ -1747,7 +1747,7 @@
 - 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索した範囲では本ツール名でのZenn/Qiita/note記事は未検出。類似の日本語記事としてClassmethod社の技術ブログ〈dev.classmethod.jp〉がSkillSpectorとCisco Skill Scannerを比較検証した記事が既に存在するが、Zenn/Qiita/note上の記事ではない)
 - 検証難易度: 低(Apache-2.0。`uv tool install git+https://github.com/NVIDIA/skillspector.git`で導入可能。`--no-llm`オプションで静的解析のみなら追加のAPIキー不要・GPU不要。LLMによるセマンティックレビューは既定でNVIDIA製クラウドAPIキーが必要だがローカルのOllama等にも切り替え可能なため、静的解析のみに絞れば本リポジトリの「有料APIキー必須の候補を選ばない」方針に抵触しない)
 - 見栄え: 本リポジトリ自身がClaude Code Routineで運用されているため、`tools/card-template.html`のような実在のSKILL.md相当ファイルや、意図的に脆弱性を仕込んだサンプルSkillを用意してスキャンし、「安全なSkill」と「脆弱なSkill」のスキャン結果・リスクスコアを比較するBefore/After実験が作りやすい。読者もClaude Codeユーザーが多く見込まれ、自分の導入しているSkillを同じ手順でスキャンできる実用性がある。
-- 状態: 未選択
+- 状態: 採用済み(day-094)
 
 ### [2026-11-12] CopilotKit/OpenBot — 専用の「コンピュータ」を持つAI「同僚」を自前ホストできるOSSプラットフォーム
 
