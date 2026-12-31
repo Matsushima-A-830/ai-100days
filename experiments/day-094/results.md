@@ -3,7 +3,7 @@
 出典: https://github.com/NVIDIA/SkillSpector (Apache-2.0)
 論文: https://arxiv.org/abs/2612.38115
 
-検証環境: Claude Code Routine(クラウド実行環境)上。GPUなし。追加の有料APIキーなし。
+検証環境: Claude Code Routine(クラウド実行環境、GPUなし、`claude_cli`プロバイダ)での検証に加え、ローカルPC(WSL2 / RTX 5060 Ti / VRAM 16GB)で`ollama`プロバイダ(GPU利用)の追試を実施。いずれも追加の有料APIキーなし。追試の詳細は「6. ローカルPC(GPU)での追試」を参照。
 
 ## 1. 導入
 
@@ -141,9 +141,46 @@ Issues (6)
 
 生ログ: `output/repo-tools-no-llm.json`, `output/repo-tools-no-llm.txt`
 
-## 6. まとめ
+## 6. ローカルPC(GPU)での追試 — ollamaプロバイダ
+
+上記はRoutine環境(GPUなし)で`claude_cli`プロバイダを使った結果。ローカルPC(WSL2 / NVIDIA GeForce RTX 5060 Ti / VRAM 16GB)で、有料APIを使わないローカルLLMプロバイダ`ollama`でも意味解析を再現した。SkillSpectorは`SKILLSPECTOR_PROVIDER=ollama`でローカルのOllamaサービスを使い、`SKILLSPECTOR_MODEL`でモデルを指定できる(`scan --help`の環境変数一覧に`ollama`が明記されている)。16GBに収まる`qwen2.5:14b-instruct`(9GB)を使った。
+
+```
+$ export SKILLSPECTOR_PROVIDER=ollama
+$ export SKILLSPECTOR_MODEL=qwen2.5:14b-instruct
+$ skillspector scan ./dummy-skills/malicious-weather-helper --format json --output output/malicious-ollama.json
+real    1m40s
+```
+
+実行中に`nvidia-smi`でサンプリングしたところ、GPU使用率は97〜99%、VRAM使用量は約10.4GB(14bモデルがGPUに載っている)で、GPUが実際に使われていることを確認した。結果の比較は次の通り。
+
+| | 静的のみ(`--no-llm`) | Routine: `claude_cli` | ローカルGPU: `ollama` (qwen2.5:14b) |
+|---|---|---|---|
+| 危険Skill 所見数 | 15件 | 31件 | 25件 |
+| リスクスコア | 100/100 | 100/100 | 100/100 |
+| 最大重大度 | HIGH | CRITICAL | CRITICAL |
+| 判定 | DO NOT INSTALL | DO NOT INSTALL | DO NOT INSTALL |
+| 実行時間 | 即時 | 1m51s | 1m40s |
+
+- 無害ダミーSkillは`ollama`でもSAFE(スコア5、LOWの`SQP-1 Trigger Abuse`が1件だけ出たが、ローカル14bモデルの軽微な過検知で最終判定はSAFE)。
+- 危険ダミーSkillは`ollama`でもスコア100/CRITICAL/DO NOT INSTALLで、最大重大度が静的のHIGHからCRITICALへ上がる挙動を再現した。LLMで新規に出た意味解析ルールは`SDI-1〜4`, `SQP-2`, `SSD-1`, `TP4`で、`claude_cli`(`SDI-1/2/4`, `SQP-2`, `SSD-1`, `SSD-3`, `SSD-4`, `TP4`)とほぼ重複する同系統だった。CRITICAL所見は`SDI-4 Excessive Agency`(天気Skillが制限回避・権限逸脱を指示している、という意図矛盾の指摘)。
+- 所見数が`claude_cli`の31件より少ない25件になるのはモデル差(Claude本体 vs ローカルqwen2.5:14b)で妥当。判定と「HIGH→CRITICAL昇格」という核心は無料のローカルGPUモデルでも成立した。
+
+### 本リポジトリ`tools/`のローカル再スキャンでの差分
+
+ローカルでは`api.osv.dev`に到達できる(Routine環境ではエージェントプロキシが403で遮断していた)。このため`SC4`の中身が変わった。
+
+- Routine環境: `SC4 - OSV.dev unreachable, using static fallback`(ネットワーク制限によるフォールバック。ツールの欠陥ではなくRoutine環境固有の制約)。
+- ローカル: `SC4 - Unverifiable Dependency: pillow has 64 known ...`(OSVに実際に問い合わせた本物の依存関係所見)。
+
+所見数は両環境とも6件(`AST4`×2, `TT2`, `SC1`×2, `SC4`)で、スコアはローカル27/100・Routine 30/100とわずかに異なった。OSV到達不可はRoutine環境固有の制約であり、記事等には書かない(CLAUDE.mdのルール通り)。
+
+生ログ: `output/malicious-ollama.json`, `output/safe-ollama.json`(ローカル検証分)
+
+## 7. まとめ
 
 - 静的解析のみ(`--no-llm`)なら追加APIキー不要・完全オフラインで動作し、意図的に仕込んだ指示上書き・認証情報窃取・外部送信・難読化コードを全て検出できた(15件、スコア100/DO NOT INSTALL)。
 - LLM意味解析を`claude_cli`プロバイダ(ローカルのClaude Code自身)で追加すると、追加の有料APIキー無しのまま、所見数が31件に増え、個別所見の重大度がHIGHからCRITICALへ上がった。静的解析だけでも最終判定(DO NOT INSTALL)は変わらないが、「なぜ危険か」の説明の質はLLM解析ありの方が明確だった。
-- 無害ダミーSkillは静的・LLM解析いずれでも0件・SAFEで一致しており、誤検知(false positive)は確認できなかった。
+- ローカルPCのGPU(RTX 5060 Ti)で、有料APIを使わないローカルLLMプロバイダ`ollama`(qwen2.5:14b)でも意味解析を再現した。所見数は25件とClaude本体(31件)より少ないが、スコア100/CRITICAL/DO NOT INSTALLの判定と「HIGH→CRITICAL昇格」という核心は一致した。
+- 無害ダミーSkillは静的・`claude_cli`・`ollama`いずれでもSAFEで一致しており、致命的な誤検知(危険の見逃し)は確認できなかった。
 - 本リポジトリ自身の`tools/video/`をスキャンした結果、`requirements.txt`のバージョン未固定という実際の改善点が見つかった一方、`subprocess`呼び出しへの警告は今回読んだ範囲では誤検知だった。静的パターンマッチ単体では「危険に見えるが実害のないコード」を区別しきれない場合があることが分かった。

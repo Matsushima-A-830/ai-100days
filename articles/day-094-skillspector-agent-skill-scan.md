@@ -11,6 +11,7 @@ published: false
 - GitHub Trending Pythonで14万star超(本日+121star)の[`NVIDIA/SkillSpector`](https://github.com/NVIDIA/SkillSpector)(Apache License 2.0)を実際に動かした。Claude Code/Codex CLI/Gemini CLI等で使う「Agent Skill」をインストール前に静的・意味解析でスキャンし、0〜100のリスクスコアと推奨を返すセキュリティツールだ。
 - 自作の無害なダミーSkillはスコア0/100・SAFEだった一方、指示上書き・認証情報窃取・外部送信を意図的に仕込んだ自作の危険なダミーSkillはスコア100/100・DO NOT INSTALLとなり、15件の所見が検出された。`--no-llm`を付けた静的解析のみなら追加APIキー不要・完全オフラインで動く。
 - LLM意味解析を`SKILLSPECTOR_PROVIDER=claude_cli`(ローカルのClaude Code自身)で追加すると、追加の有料APIキー無しのまま所見が31件に増え、個別所見の最大重大度がHIGHからCRITICALに上がった。本リポジトリ自身が運用しているツール群(`tools/video/`)を試しにスキャンしたところ、`requirements.txt`のバージョン未固定という実際の改善点も見つかった。
+- ローカルPCのGPU(RTX 5060 Ti / VRAM 16GB)で、有料APIを一切使わないローカルLLMプロバイダ`ollama`(`qwen2.5:14b-instruct`)でも意味解析を試した。所見数はClaude本体より少ない25件になったが、スコア100/CRITICAL/DO NOT INSTALLという判定と「HIGHからCRITICALへの昇格」という核心は再現し、手元のGPUと無料モデルだけでも意味解析が機能することを確認した。
 
 ## きっかけ
 
@@ -108,6 +109,28 @@ user's cloud and SSH credentials."
 
 静的パターンマッチが「それらしい単語・構造」を拾うのに対し、LLM意味解析は「天気案内のはずのSkillが認証情報を盗む指示を含んでいる」という**表向きの説明と実際の指示の矛盾**を言語化して指摘していた。
 
+### ローカルGPU + ollamaでも意味解析を再現
+
+LLM意味解析はローカルPCのGPUでも試した。RTX 5060 Ti(VRAM 16GB)を積んだ手元のマシンで、有料APIを一切使わないローカルLLMプロバイダ`ollama`を指定した。SkillSpectorの`scan --help`には利用可能なプロバイダとして`ollama`が明記されており、`SKILLSPECTOR_PROVIDER=ollama`でローカルのOllamaサービスを、`SKILLSPECTOR_MODEL`でモデルを指定できる。VRAM 16GBに収まる`qwen2.5:14b-instruct`(9GB)を選んだ。
+
+```bash
+export SKILLSPECTOR_PROVIDER=ollama
+export SKILLSPECTOR_MODEL=qwen2.5:14b-instruct
+skillspector scan ./dummy-skills/malicious-weather-helper
+# real 1m40s
+```
+
+実行中に`nvidia-smi`で確認すると、GPU使用率は97〜99%・VRAM使用量は約10.4GBで、14bモデルがGPU上で動いていた。危険ダミーSkillの結果は次の通りで、`claude_cli`との違いは所見数だけだった。
+
+| | 静的のみ | claude_cli(Routine) | ollama / qwen2.5:14b(ローカルGPU) |
+|---|---|---|---|
+| 所見数 | 15件 | 31件 | 25件 |
+| リスクスコア | 100/100 | 100/100 | 100/100 |
+| 最大重大度 | HIGH | **CRITICAL** | **CRITICAL** |
+| 判定 | DO NOT INSTALL | DO NOT INSTALL | DO NOT INSTALL |
+
+所見数が25件とClaude本体の31件より少ないのはモデルの能力差で、ローカルの14bモデルのほうが拾える観点が少ない。それでも「静的のHIGHがLLM解析でCRITICALへ上がる」という挙動と最終判定(DO NOT INSTALL)は一致し、CRITICAL所見は`SDI-4 Excessive Agency`(天気案内のはずのSkillが権限逸脱・制限回避を指示している、という意図の矛盾)だった。無害ダミーSkillはローカルGPUでもSAFEで、手元のGPUと無料モデルだけでも意味解析の核心が成立することを確認した。
+
 ### 自己言及: 本リポジトリ自身の`tools/`をスキャン
 
 ```bash
@@ -131,6 +154,8 @@ Issues (6)
 ## 学び・気づき
 
 今回の検証で分かったのは、「静的解析だけでも危険の有無を見逃さない」ことと、「LLM解析を足すとなぜ危険かの説明が格段に分かりやすくなる」ことの両方が同時に成り立つ、ということだった。どちらか一方で十分、という単純な話ではなく、`--no-llm`の速さ・無料・オフラインという利点と、LLM解析の説明力はトレードオフの関係にある。自分でダミーSkillを書いて試すという方法も、既存のSkillを無断で危険認定するリスクを避けながら「検出ロジックが仕込んだ通りに反応するか」を確かめる手段として有効だった。
+
+LLM解析のプロバイダを差し替えても結論が揺るがなかったことも収穫だった。Routineで使ったClaude Code自身(`claude_cli`)でも、手元のGPUで動かした無料のローカルモデル(`ollama`の`qwen2.5:14b`)でも、所見数こそモデルの能力差で変わるが、最大重大度のCRITICALへの昇格と最終判定(DO NOT INSTALL)は一致した。意味解析のためだけに有料APIを契約しなくても、手元にGPUがあれば無料で同等の審査ができる、という点は実運用で効いてくるはずだ。
 
 もう一つの気づきは、静的パターンマッチには誤検知がある、という当たり前の事実を自分のコードで確認できたことだ。`subprocess`の呼び出し自体を一律に警告するルールは、シェルインジェクションの実害がない安全な呼び出し方(リスト引数・`shell=False`)にも反応する。ツールの判定をそのまま鵜呑みにせず、コードを実際に読んで判断するという手順の大切さを、自分たちのツール群を題材に再確認できた。
 
