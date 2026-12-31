@@ -3653,3 +3653,39 @@
 - 検証難易度: 高・要コード確認。arXiv/Hugging Face Daily Papersページ、paperswithcode等の集約サイトを検索した範囲では、著者(Ziming Li他)によるコード公開リポジトリのURLを確認できなかった(集約サイトの1つは「コード公開済み」と記載しているが、リンク先が確認できていない)。コードが見つからない場合、論文のフル再現は6時間以内では難しく、採用する場合はまず著者のGitHub/Hugging Faceページでコード公開の有無を確認し、無ければ「評価資源の動的配分」というアイデア自体を小規模な自作タスク(例: 複数の候補コード生成に対し簡易スコアラーで固定予算 vs 適応的打ち切りを比較する疑似再現)で検証する方針に絞る必要がある。
 - 見栄え: 中。「評価コストを減らしつつ改善を取りこぼさない」という具体的な削減率・捕捉率の数値はグラフ化しやすいが、再現性のリスクが高いため、採用する場合はtoday.mdで「論文のアイデアの縮小再現であり著者コードの直接実行ではない」旨を明記すべき。
 - 状態: 未選択
+
+### [2026-12-31] huggingface/speech-to-speech — Hugging Face公式、完全ローカル完結の音声対話エージェント(OpenAI Realtime API互換サーバー)
+
+- 出典: https://github.com/huggingface/speech-to-speech (Apache-2.0。本日2026-12-31時点のGitHub Trending Pythonで14,357star・本日+214star)
+- 概要: VAD(Silero VAD)→STT(Parakeet-TDT 0.6B)→LLM(既定はGemma 4、Apple SiliconではQwen3.5-4B/MLX)→TTS(Qwen3-TTS)という4段のカスケード構成で、OpenAI Realtime API互換のWebSocket/WebRTCサーバーを自分のPC上に完全ローカルで立てられる音声対話エージェント。各段は差し替え可能で、OpenAI Realtime向けに書かれた既存アプリをそのままローカルサーバーに接続できる。Reachy Miniロボット数千台の対話バックエンドとして本番運用されている。
+- 日本語記事件数: Zenn 0件 / Qiita 1件(コマンド1つで動かす導入記事) / note 0件(他にsmartscope.blogという日本語技術ブログの紹介記事が1件あるが、Zenn/Qiita/note外)。単体ツールとしての一次検証記事はまだ少ない。
+- 検証難易度: 中。Apache-2.0。追加の有料APIキー不要・クラウドサービス不要(README記載)。GPUはNVIDIA機で24GB VRAM・Apple Siliconで16GB統合メモリを推奨しているが、CPUのみでも動作する(README注記では応答が遅くなる)。6時間以内に収めるため、採用する場合はフルのリアルタイム対話ループではなく、短い音声ファイル1本を使ったVAD→STT→TTSの個別動作確認、または既定LLMをより軽量なモデルに差し替えた短い対話1往復の確認に検証範囲を絞る必要がある。
+- 見栄え: 中〜高。音声入力→テキスト化→応答生成→音声合成という一連の流れを実際の音声ファイルと書き起こし結果で示せる。本チャレンジで多く扱ってきたテキストベースのエージェントと違い、音声I/Oという切り口の新規性がある。
+- 状態: 未選択
+
+### [2026-12-31] MakazhanAlpamys/Soup — 単一YAMLでLLMファインチューニングを完結させるCLI(本日GitHub Trending Pythonで再浮上、CPUのみでのスモークテストをREADMEで確認)
+
+- 出典: https://github.com/MakazhanAlpamys/Soup (Apache-2.0。本日2026-12-31時点のGitHub Trending Pythonで11,494star・本日+36star。2026-10-02分backlogで既出だったが未選択のまま)
+- 概要: YAML1ファイルの設定だけでSFT/DPO/GRPO等のLLMファインチューニングを実行できるCLI。「Layer Streaming」により凍結したベースモデルの各デコーダ層をVRAMに置かずGPUへ1層ずつ流し込むことで、Llama-3.1-8B-InstructのNF4量子化ファインチューニングをRTX 3050 Laptop(4GB)で119.6 tok/sで実行できたと主張。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 1件(他ツールと並べた短い言及のみ。2026-10-02分backlogと同じ結果で、2026-12-31分の再検索でも増えていない)。
+- 検証難易度: 低(2026-10-02分backlogから更新)。`pip install soup-cli[train]`で導入。READMEに「全ての学習タスクはCPUでテストでき、量子化は自動で無効化される」「スモークテストは小型モデルをダウンロードして実際に学習する」と明記されており、GPU無し・有料APIキー無しでも6時間以内に動作確認が完結できることを確認した(本採用を妨げていた未確認点が解消)。CUDA GPUがあれば8GB+ VRAMで7Bモデルの本格的なQLoRA学習も試せる。
+- 見栄え: 中。小型モデルでのCPUスモークテストのログと、YAML設定1ファイルだけで完結する手軽さを示せる。「ファインチューニングCLI」というテーマは本チャレンジでまだ扱っていない切り口。
+- 状態: 未選択
+
+### [2026-12-31] NJU-LINK/OmniALE(論文 arXiv:2612.48994、Hugging Face Daily Papers本日92 upvotes)— 音声・映像の両方が必須な長時間のプロ向けタスクでフロンティアAIエージェントを評価する「Omni Agents' Last Exam」ベンチマーク
+
+- 出典: https://arxiv.org/abs/2612.48994 / コード・タスク・検証器: https://github.com/NJU-LINK/OmniALE / 公開トラジェクトリ: Hugging Face `NJU-LINK/OmniALE`
+- 概要: 「音と映像の両方が無ければプロ品質の成果物を作れない」8分野・88件の長時間タスクで構成されたベンチマーク。採点は(1)成果物の整合性・プロジェクト再生チェック、(2)決定論的なドメイン指標、(3)Gemini Heliumによるマルチモーダル判定、の3層。上位のClaude Opus 5.6でも平均62.34/100、GPT-6.3 Astraで59.30/100に留まり、0点の70.5%は成果物の欠落か検証ゲート失敗が原因と報告している。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索した範囲では日本語記事は未検出)。
+- 検証難易度: 中。評価用コード・タスク定義・検証スクリプトはMITライセンス(ベンチマーク素材自体は非商用の学術研究・エージェント評価限定、素材ごとの`source_license`はtask.toml参照)。`python host/verify_gt_release.py`はオフライン・APIキー不要で動作するとREADMEに明記されており、88件のタスク定義(`task.toml`/`instruction.md`/`tests/evaluator.py`)やREADME掲載のリーダーボード・ドメイン別マトリクスはGPU無しで読める。ただし公開トラジェクトリ(Claude Opus 5.6・GPT-6.3 Astra・Gemini 4 Neonの3構成、各ラウンドの抜粋)はHugging Face側でgated(要アクセス申請・`hf auth login`)なため、申請承認のタイミングによっては6時間以内に間に合わない可能性がある。新規にエージェントを走らせての評価は、NVIDIA GPU上のDockerコンテナ・24種のローカル専門モデル・Gemini Helium課金アカウントが必要で6時間以内は非現実的なため、採用する場合は「タスク設計・採点基準の読み解みと、アクセス承認が間に合えば公開トラジェクトリの実例分析」に検証範囲を絞る必要がある。
+- 見栄え: 中。「フロンティアモデルでも平均6割程度しか取れない」という具体的な数値と、0点の7割が成果物欠落・検証ゲート失敗という失敗パターンの内訳はグラフ化しやすい。ただし自分でエージェントを動かした一次検証ではなく、公開済みベンチマーク結果の読み解みが主体になる点を記事で明記すべき。
+- 状態: 未選択
+
+### [2026-12-31] l0ng-ai/openidea — 複数のコーディングエージェントを並列運用するRust/Tauri製の軽量IDE(IntelliJ IDEA風の操作感)
+
+- 出典: https://github.com/l0ng-ai/openidea (Apache-2.0。本日2026-12-31時点のGitHub Trending TypeScriptで18,335star・本日+219star)
+- 概要: 「知っているIDEをRustで再構築する」を掲げ、IntelliJ IDEAのキーマップ・ツールウィンドウ・search-everywhereの操作感をRustコアで再現したクロスプラットフォーム(macOS/Windows/Linux)デスクトップIDE。複数のコーディングエージェントを並列実行するワークスペース、コードインテリジェンス、デバッガ、Git、ターミナル、DB/HTTPクライアントを統合し、プラグインはサンドボックス化されたWebAssemblyコンポーネントとして動く(プラグインAPIはまだpreview)。現状はステータス「early alpha」で、コード処理自体は別プロセスのLSPが担い、フロントエンドはTypeScript製WebView。
+- 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索した範囲では日本語一次記事は未検出。中国語・ロシア語圏のニュースアグリゲータでの紹介記事はある)。
+- 検証難易度: 高。Apache-2.0。ビルドにはRustツールチェーン+Node.js/pnpmが必要(Cargo.toml/Cargo.lock/package.json/pnpm-lock.yaml混在)。Antumi(2026-12-30分backlog)と同様にネイティブデスクトップGUIアプリが本体のため、クラウドRoutine環境(ディスプレイ無し)ではGUI起動・操作感の確認ができない可能性が高い。採用する場合はまずソースからのビルド(`cargo build`等)が通るかまでをRoutine環境で確認し、実際のGUI操作・複数エージェント並列運用のデモは人間のローカルPCでの検証にエスカレーションする前提で進める必要がある。API keyは明記されておらず、並列運用する対象としてClaude Code自身を使えば追加の有料APIキーは不要と見込まれる。GPU不要。
+- 見栄え: 中〜高。「複数のコーディングエージェントを1つのIDEから並列運用する」というテーマは、本チャレンジ自身がClaude Code Routineで日々運用している体制と直接つながる自己言及的な切り口になる。ただしGUIデスクトップアプリという性質上、クラウドRoutine環境での検証範囲は限定的になりやすい点に注意(2026-12-30分のantumiと同じ制約)。
+- 状態: 未選択
