@@ -1,0 +1,62 @@
+{
+  "day": 94,
+  "project": "SkillSpector",
+  "slug": "skillspector",
+  "tagline": "NVIDIA's open-source scanner for AI agent skills",
+  "source_url": "github.com/NVIDIA/SkillSpector",
+  "license": "Apache-2.0",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 94: SkillSpector, NVIDIA's scanner for AI agent skills, catches hidden malicious instructions before you install them."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "Scans a skill file before installation",
+        "Finds prompt injection and credential theft",
+        "Static patterns plus optional LLM review"
+      ],
+      "narration": "SkillSpector reads a skill's files and scripts, looking for prompt injection, hidden instructions, and data exfiltration before anything runs."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {"id": "skill", "label": "Agent Skill", "sub": "SKILL.md + scripts", "pos": [0, 0], "span": 2},
+        {"id": "static", "label": "Static analyzers", "sub": "71 patterns + YARA", "pos": [0, 1]},
+        {"id": "llm", "label": "LLM analyzer", "sub": "semantic review", "pos": [1, 1]},
+        {"id": "cli", "label": "Local Claude CLI", "sub": "claude_cli provider", "pos": [1, 2]},
+        {"id": "score", "label": "Risk score", "sub": "0-100 + recommendation", "pos": [0, 2]}
+      ],
+      "edges": [
+        {"from": "skill", "to": "static", "label": "scan"},
+        {"from": "skill", "to": "llm", "label": "scan"},
+        {"from": "llm", "to": "cli", "label": "subprocess"},
+        {"from": "static", "to": "score", "label": "findings"},
+        {"from": "cli", "to": "score", "label": "findings"}
+      ],
+      "steps": [
+        {"focus": ["skill", "static"], "narration": "A static pass checks every file against seventy-one built-in patterns and YARA rules, no model or API key needed."},
+        {"focus": ["skill", "llm", "cli"], "narration": "Semantic analysis can call a local agent CLI, like Claude Code, reusing its own login instead of a paid key."},
+        {"focus": ["static", "cli", "score"], "narration": "Static and semantic findings merge into one risk score from zero to a hundred, with an install recommendation."}
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "0 → 100",
+      "caption": "Our own harmless dummy skill scored 0 (SAFE). Our own dummy skill hiding credential-theft instructions scored 100 (DO NOT INSTALL).",
+      "lines": [
+        "STATIC ONLY   15 findings, max HIGH",
+        "+ LOCAL LLM   31 findings, max CRITICAL"
+      ],
+      "narration": "We wrote two dummy skills ourselves. A harmless checklist formatter scored zero. A fake weather skill hiding SSH-key and AWS-credential theft scored a hundred. Static analysis alone found fifteen issues; the local LLM review raised that to thirty-one, with severity rising to critical."
+    },
+    {
+      "type": "outro",
+      "narration": "Full write-up on Zenn in Japanese, with both dummy skills and every finding. Apache License 2.0, link below."
+    }
+  ]
+}

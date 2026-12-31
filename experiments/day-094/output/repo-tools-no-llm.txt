@@ -1,0 +1,143 @@
+
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ SkillSpector Security Report                                                 │
+╰────────────────────────────────── v2.14.0 ───────────────────────────────────╯
+
+Skill: unknown
+Source: /home/user/ai-100days/tools
+Input origin: /home/user/ai-100days/tools
+Input type: directory
+Scanned: 2026-12-31 01:06:26 UTC
+
+
+     Risk Assessment     
+ Score           30/100  
+ Severity        MEDIUM  
+ Recommendation  CAUTION 
+
+
+                            Components (14)                             
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━┓
+┃ File                                 ┃ Type     ┃ Lines ┃ Executable ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━┩
+│ card-template.html                   │ other    │   408 │ No         │
+│ sync-to-obsidian.ps1                 │ other    │   168 │ Yes        │
+│ sync-to-obsidian.sh                  │ shell    │   148 │ Yes        │
+│ video/README.md                      │ markdown │    72 │ No         │
+│ video/fonts/Fraunces-SemiBold.ttf    │ other    │  1705 │ No         │
+│ video/fonts/IBMPlexMono-Medium.ttf   │ other    │  1846 │ No         │
+│ video/fonts/IBMPlexMono-Regular.ttf  │ other    │  1493 │ No         │
+│ video/fonts/IBMPlexSans-Regular.ttf  │ other    │  2169 │ No         │
+│ video/fonts/IBMPlexSans-SemiBold.ttf │ other    │  2046 │ No         │
+│ video/fonts/OFL-fraunces.txt         │ text     │    93 │ No         │
+│ video/fonts/OFL-ibmplexmono.txt      │ text     │    93 │ No         │
+│ video/fonts/OFL-ibmplexsans.txt      │ text     │    93 │ No         │
+│ video/render.py                      │ python   │   562 │ Yes        │
+│ video/requirements.txt               │ text     │     3 │ No         │
+└──────────────────────────────────────┴──────────┴───────┴────────────┘
+
+
+Issues (6)
+
+  MEDIUM: AST4 - subprocess module call...
+    Location: video/render.py:168–169
+    Confidence: 70%
+    Remediation: Use subprocess.run() with shell=False and an explicit argument 
+list. Validate all inputs and avoid passing user-controlled data to commands....
+
+  MEDIUM: TT2 - Tainted flow: 'VOICE' from os.environ.get (line 37, credenti...
+    Location: video/render.py:168–169
+    Confidence: 65%
+    Remediation: Validate tainted variables before passing them to sinks. Use 
+allowlists, type checks, or sanitization functions on data from external 
+sources....
+
+  MEDIUM: AST4 - subprocess module call...
+    Location: video/render.py:538
+    Confidence: 70%
+    Remediation: Use subprocess.run() with shell=False and an explicit argument 
+list. Validate all inputs and avoid passing user-controlled data to commands....
+
+  LOW: SC1 - Unpinned Dependencies...
+    Location: video/requirements.txt:1
+    Confidence: 50%
+    Remediation: Pin all dependency versions in requirements.txt or 
+pyproject.toml. Use exact versions (==) or compatible ranges. Run pip-audit 
+regularly....
+
+  LOW: SC4 - 🟡 SC4: OSV.dev unreachable, using static fallback (15 packag...
+    Location: video/requirements.txt:1
+    Confidence: 100%
+    Remediation: Retry the scan and verify dependency versions against current 
+advisories before relying on the incomplete results. If the lookup timed out or 
+the netw...
+
+  LOW: SC1 - Unpinned Dependencies...
+    Location: video/requirements.txt:2
+    Confidence: 50%
+    Remediation: Pin all dependency versions in requirements.txt or 
+pyproject.toml. Use exact versions (==) or compatible ranges. Run pip-audit 
+regularly....
+
+
+       Inspection Completeness       
+ Execution             successful    
+ Status                partial       
+ Dependency contents   not_requested 
+ Coverage              88.9%         
+ Fully inspected       8             
+ Partially inspected   1             
+ Entirely uninspected  0             
+Scope exclusions
+  - binary_content video/fonts/Fraunces-SemiBold.ttf: Binary content is 
+unsupported by this analyzer.
+  - binary_content video/fonts/IBMPlexMono-Medium.ttf: Binary content is 
+unsupported by this analyzer.
+  - binary_content video/fonts/IBMPlexMono-Regular.ttf: Binary content is 
+unsupported by this analyzer.
+  - binary_content video/fonts/IBMPlexSans-Regular.ttf: Binary content is 
+unsupported by this analyzer.
+  - binary_content video/fonts/IBMPlexSans-SemiBold.ttf: Binary content is 
+unsupported by this analyzer.
+Ledger exceptions
+  - analyzer_runtime_error video/requirements.txt: Analyzer failed after 
+beginning applicable work.
+Analyzer statuses
+  - completed artifact_integrity: 
+  - completed behavioral_ast: 
+  - completed behavioral_taint_tracking: 
+  - no_applicable_files bundled_execution_surface: No files matched this 
+analyzer's applicability contract.
+  - manifest_absent mcp_least_privilege: No compatible manifest was present for 
+this analyzer.
+  - completed mcp_rug_pull: 
+  - manifest_absent mcp_tool_poisoning: No compatible manifest was present for 
+this analyzer.
+  - disabled_by_configuration meta_analyzer: Analyzer was disabled by the 
+requested configuration.
+  - disabled_by_configuration semantic_developer_intent: Analyzer was disabled 
+by the requested configuration.
+  - disabled_by_configuration semantic_quality_policy: Analyzer was disabled by 
+the requested configuration.
+  - disabled_by_configuration semantic_security_discovery: Analyzer was disabled
+by the requested configuration.
+  - completed static_patterns_agent_snooping: 
+  - completed static_patterns_anti_refusal: 
+  - completed static_patterns_data_exfiltration: 
+  - completed static_patterns_deserialization: 
+  - completed static_patterns_excessive_agency: 
+  - completed static_patterns_harmful_content: 
+  - completed static_patterns_memory_poisoning: 
+  - completed static_patterns_output_handling: 
+  - completed static_patterns_privilege_escalation: 
+  - completed static_patterns_prompt_injection: 
+  - completed static_patterns_rogue_agent: 
+  - completed static_patterns_ssrf: 
+  - degraded static_patterns_supply_chain: 
+  - completed static_patterns_system_prompt_leakage: 
+  - completed static_patterns_tool_misuse: 
+  - completed static_yara: 
+Limitations
+  - Analyzer static_patterns_supply_chain status: degraded.
+Executable scripts: Yes
+

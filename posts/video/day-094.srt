@@ -1,0 +1,83 @@
+1
+00:00:00,000 --> 00:00:04,251
+Day 94: SkillSpector, NVIDIA's scanner for AI agent skills,
+
+2
+00:00:04,251 --> 00:00:08,719
+catches hidden malicious instructions before you install them.
+
+3
+00:00:09,169 --> 00:00:11,999
+SkillSpector reads a skill's files and scripts,
+
+4
+00:00:11,999 --> 00:00:15,009
+looking for prompt injection, hidden instructions,
+
+5
+00:00:15,009 --> 00:00:17,598
+and data exfiltration before anything runs.
+
+6
+00:00:18,048 --> 00:00:22,588
+A static pass checks every file against seventy-one built-in
+
+7
+00:00:22,588 --> 00:00:26,523
+patterns and YARA rules, no model or API key needed.
+
+8
+00:00:26,973 --> 00:00:30,562
+Semantic analysis can call a local agent CLI,
+
+9
+00:00:30,562 --> 00:00:35,507
+like Claude Code, reusing its own login instead of a paid key.
+
+10
+00:00:35,957 --> 00:00:39,991
+Static and semantic findings merge into one risk score from
+
+11
+00:00:39,991 --> 00:00:43,410
+zero to a hundred, with an install recommendation.
+
+12
+00:00:43,860 --> 00:00:46,387
+We wrote two dummy skills ourselves.
+
+13
+00:00:46,387 --> 00:00:49,406
+A harmless checklist formatter scored zero.
+
+14
+00:00:49,406 --> 00:00:52,144
+A fake weather skill hiding SSH-key and
+
+15
+00:00:52,144 --> 00:00:54,811
+AWS-credential theft scored a hundred.
+
+16
+00:00:54,811 --> 00:00:57,830
+Static analysis alone found fifteen issues;
+
+17
+00:00:57,830 --> 00:01:01,130
+the local LLM review raised that to thirty-one,
+
+18
+00:01:01,130 --> 00:01:03,446
+with severity rising to critical.
+
+19
+00:01:03,896 --> 00:01:08,920
+Full write-up on Zenn in Japanese, with both dummy skills and
+
+20
+00:01:08,920 --> 00:01:10,074
+every finding.
+
+21
+00:01:10,074 --> 00:01:12,627
+Apache License 2.0, link below.
