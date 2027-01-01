@@ -8,7 +8,7 @@
   "scenes": [
     {
       "type": "title",
-      "narration": "Day 95: Soup, a CLI that fine-tunes LLMs from a single YAML file, tested with no GPU and no paid API key."
+      "narration": "Day 95: Soup fine-tunes LLMs from one YAML file. We ran SFT, DPO and GRPO on CPU, then tested its Layer Streaming on a local GPU."
     },
     {
       "type": "overview",
@@ -51,14 +51,14 @@
     {
       "type": "finding",
       "heading": "What we found",
-      "stat": "4.2x",
-      "caption": "Slower, not faster: 6.67s -> 27.94s for the same 5 steps with Layer Streaming on, no GPU.",
+      "stat": "8.3 -> 1.4",
+      "caption": "VRAM in GB for the same Llama-3.1-8B (NF4) on a real GPU: resident needs 8.3 GB, too big for a 4 GB card; Layer Streaming cuts it to 1.4 GB.",
       "lines": [
-        "stream_layers: false   train_runtime 6.67s",
-        "stream_layers: true    train_runtime 27.94s",
-        "peak VRAM shown: ~1.89 GB (estimate, no GPU present)"
+        "stream_layers: false   GPU peak 8.3 GB",
+        "stream_layers: true    GPU peak 1.4 GB",
+        "base 5.70 GB pinned in RAM, ~1.8x slower"
       ],
-      "narration": "Layer Streaming fits huge models into tiny GPUs. With no GPU present, it still ran, but the same five steps took 27.94 seconds instead of 6.67."
+      "narration": "On a real GPU, Layer Streaming trained the same eight-billion Llama in 1.4 gigabytes of VRAM, down from 8.3. The frozen weights stay in RAM, streamed one layer at a time, about 1.8 times slower."
     },
     {
       "type": "outro",

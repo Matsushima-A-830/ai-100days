@@ -54,5 +54,26 @@ python3 -m venv .venv
 6. ライセンス(Apache-2.0)の確認
 
 GPUが無いため、README本来の主張である「RTX 3050 Laptop(4GB)でLlama-3.1-8Bを119.6 tok/sで
-ファインチューニング」という数値そのものは検証していない。これはツール自体の限界ではなく、
-今回の検証環境(クラウドRoutine、GPU非搭載)の制約であり、ローカルでCUDA GPUがあれば追加検証可能。
+ファインチューニング」という数値そのものは、クラウドRoutine環境(GPU非搭載)では検証していない。
+
+## ローカルGPUでの追試(`gpu_verify/`)
+
+上記のうちGPU固有の挙動を、ローカルのCUDA GPU(NVIDIA GeForce RTX 5060 Ti 16GB、sm_120 Blackwell)で
+追試した。結果は `results.md` の「6b. ローカルGPUでの追試」セクション、実行ログは `gpu_verify/*.txt`。
+
+```bash
+cd experiments/day-095   # .venv は上記手順で作成済み(soup-cli[train])
+# 1) GPUでは quantization: "4bit" が none に切り替わらず有効化されることを確認
+.venv/bin/soup train -c gpu_verify/gpu_sft_4bit.yaml -y            # TinyLlama-1.1B, 4bit, GPU
+
+# 2) 目玉のLayer Streamingを Llama-3.1-8B(非gatedミラー)で検証(resident vs streaming)
+.venv/bin/soup train -c gpu_verify/gpu_resident_8b.yaml -y         # stream_layers: false → GPU peak 8.3GB
+.venv/bin/soup train -c gpu_verify/gpu_stream_8b.yaml -y           # stream_layers: true  → GPU peak 1.4GB
+```
+
+- `gpu_verify/*.yaml` の `data.train` / `output` パスは `/home/user/ai-100days/...` のプレースホルダなので、
+  手元で実行する際は自分の絶対パスに置き換える(`data.train` は `quickstart_run/quickstart_data.jsonl`)。
+- 8Bモデルは gated な公式リポジトリではなく非gatedミラー `NousResearch/Meta-Llama-3.1-8B-Instruct`
+  (同一llamaアーキテクチャ)を使用。初回はモデル(約16GB)と、Layer Streaming用の層シャードキャッシュ
+  (`~/.soup/layer-stream/`、約21GB)が作られる。
+- VRAM実測には `nvidia-smi --query-gpu=memory.used` を0.5秒間隔でサンプリングした。

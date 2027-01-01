@@ -235,6 +235,96 @@ Layer Streaming OFF(通常のCPU学習)は`train_runtime: 6.3〜6.67秒`、Layer
 (層数・隠れ次元・batch/seq長)からの**理論見積もり**である点に注意。README主張の
 「RTX 3050 4GBで119.6 tok/s」という実測値そのものは、CUDA GPUが無い今回の環境では検証できない。
 
+## 6b. ローカルGPU(RTX 5060 Ti 16GB)での追試
+
+CPUのみのクラウドRoutine環境では検証できなかったGPU固有の挙動2点を、ローカルPC(WSL2、
+NVIDIA GeForce RTX 5060 Ti 16GB、sm_120 Blackwell、CUDA 13.2、soup-cli 0.78.1、torch 2.16.0+cu132)で
+追試した。`soup doctor`はこの環境のGPUを次のように認識した(CPU環境では「CPU only」だった箇所)。
+
+```
+$ soup doctor
+╭──────────────────────────────────── GPU ─────────────────────────────────────╮
+│ CUDA:     available (v13.2)                                                  │
+│ GPUs:     1                                                                  │
+│   GPU 0: NVIDIA GeForce RTX 5060 Ti (15.9 GB) — sm_120 (Blackwell)           │
+│ Precision features  BF16: hardware=yes                                       │
+╰──────────────────────────────────────────────────────────────────────────────╯
+All checks passed! Your environment is ready.
+```
+
+### 6b-1. 4bit量子化の有効化(CPUでの自動無効化の裏返し)
+
+CPU環境では`quantization: "4bit"`を指定しても`Switching to quantization: none`と無効化されたが、
+GPU環境では同じconfigで警告は出ず`Quant: 4bit`のまま実際にbitsandbytesで4bitロードして完走した。
+
+```
+$ soup train -c gpu_verify/gpu_sft_4bit.yaml -y   # TinyLlama-1.1B, quantization: "4bit", GPU
+│ Device:  NVIDIA GeForce RTX 5060 Ti                                          │
+│ Quant:   4bit                                                                │   ← noneへの切り替え無し
+{'train_runtime': '4.959', 'train_loss': '2.441', 'epoch': '1'}
+│ GPU peak: 1.1/15.9 GB                                                        │
+```
+
+### 6b-2. Layer Streaming + Llama-3.1-8B(NF4)の実機検証
+
+READMEの目玉である「ベースモデルの各層をVRAMに置かずGPUへ1層ずつ流し込む」Layer Streamingを、
+実際のCUDA GPUで8Bモデルに対して検証した。モデルはgated公式リポジトリではなく非gatedミラー
+`NousResearch/Meta-Llama-3.1-8B-Instruct`(同一のllamaアーキテクチャ)を使用。同一データ・同一設定で
+`stream_layers: true`(ストリーミング)と`false`(レジデント=全部VRAMに載せる通常学習)を比較した。
+
+**ストリーミング(`stream_layers: true`)** — 起動時のpre-flightと実測:
+
+```
+$ soup train -c gpu_verify/gpu_stream_8b.yaml -y
+╭─────────────────────────── training.stream_layers ───────────────────────────╮
+│ Layer streaming BETA — arch llama, tier ram                                  │
+│   base store   5.70 GB across 32 layers (pinned)                             │   ← ベース重みはRAM常駐
+│   VRAM buffers 2 x 113 MB + 1 x 1051 MB large-layer slot = 1276 MB           │
+│   peak VRAM    ~5.99 GB at batch 1 x seq 2048 (logits 3.68 GB)               │   ← seq2048前提の理論上限
+╰──────────────────────────────────────────────────────────────────────────────╯
+Layer streaming ready: 32 layers, 5.70 GB pinned RAM store
+{'eval_loss': '1.819', 'eval_mean_token_accuracy': '0.7508', 'epoch': '1'}
+{'train_runtime': '11.48', 'train_samples_per_second': '1.567', 'train_loss': '1.909', 'epoch': '1'}
+│ GPU peak: 1.4/15.9 GB                                                        │   ← soup報告のtorch割当ピーク
+```
+
+**レジデント(`stream_layers: false`、比較用)**:
+
+```
+$ soup train -c gpu_verify/gpu_resident_8b.yaml -y
+│ Predicted peak VRAM 29.9 GB (+10% margin = 32.9 GB) exceeds 17.1 GB          │   ← seq2048前提の上限見積もり(実際は下回る)
+│ weights 5.8 | optim 0.1 | grads 0.0 | activations 18.3 | logits 3.7 | overhead 1.9 GB │
+{'eval_mean_token_accuracy': '0.7508', 'epoch': '1'}
+{'train_runtime': '6.348', 'train_samples_per_second': '2.835', 'train_loss': '1.915', 'epoch': '1'}
+│ GPU peak: 8.3/15.9 GB                                                        │
+```
+
+**実測VRAM(nvidia-smiを0.5秒間隔でサンプリング、起動時ベースライン1377 MiBを含む生値):**
+
+| 実行 | soup報告 GPU peak | nvidia-smi ピーク | ベースライン差引後(正味) | train_runtime |
+|---|---|---|---|---|
+| Layer Streaming ON | **1.4 GB** | 3155 MiB | **約1.74 GB** | 11.48秒 |
+| Layer Streaming OFF(resident) | 8.3 GB | 9106 MiB | 約7.55 GB | 6.348秒 |
+
+**確認できたこと:**
+
+- 同じLlama-3.1-8B(NF4)を、レジデントでは**実測8.3 GB**使う(4GBのGPUには載らない)のに対し、
+  Layer Streamingでは**実測1.4 GB**まで圧縮して実際にファインチューニングを完走できた。ベース重み
+  5.70 GBはVRAMではなくRAMに常駐(`pinned`)し、VRAMには層バッファ(約1.3 GB)だけが乗る。
+  READMEの「RTX 3050 Laptop(4GB)でLlama-3.1-8Bを学習可能」という主張の**中核機構**(ベース重みを
+  VRAMから追い出してVRAM使用量を大幅削減する)は、別のGPU上ではあるが実機で再現できた。
+- 代償として学習は約1.8倍遅い(同一18サンプル・1エポックで11.48秒 vs 6.348秒)。CPU環境で見られた
+  約4.2倍ほどではないが、層を1枚ずつ流す往復コストが乗る傾向は一致した。
+- soupが起動時に表示する`peak VRAM`(streaming ~5.99 GB / resident 29.9 GB)は**seq 2048前提の理論上限
+  見積もり**であり、今回の短いseqの実データでは実測がそれぞれ1.4 GB / 8.3 GBと大きく下回った。
+  CPU検証で「peak VRAMは理論見積もり」と記録した点を、GPU実機でも裏付けた。
+- 学習前後の`eval_mean_token_accuracy`はstreaming/resident両方とも0.7508で一致し、ストリーミングが
+  学習結果を劣化させていないことも確認できた。
+- **READMEの「119.6 tok/s」という具体的な数値そのものは、GPUが異なる(RTX 5060 Ti ≠ RTX 3050 Laptop)
+  ため同値では再現していない。** 検証できたのは速度の絶対値ではなく、VRAM削減機構が実際に成立し、
+  4GB級カードでは載らない8Bモデルを載せられるようになる、という主張の骨子である。
+- なお`training.max_seq_length`というキーは`unknown config key`として拒否された(本検証のYAMLでは未使用)。
+
 ## 6. ライセンス確認
 
 ```
@@ -255,10 +345,14 @@ README記載の通りApache-2.0であり、商用・改変を含め利用制限�
 | DPO(自作12件の選好データ) | 実際に完走、train_loss 0.6914 |
 | GRPO(検証可能報酬、自作8件の算数問題) | 実際に完走、ツール自身の「experimental」警告にもかかわらずエラー無し |
 | Layer Streaming(CPU環境での機構そのもの) | 動作した(tier ram)が通常学習の約4.2倍遅い |
-| Layer Streaming(RTX 3050で119.6 tok/sというREADME本来の主張) | GPUが無いため未検証 |
+| 4bit量子化の有効化(ローカルGPU) | GPUでは`none`へ切り替わらず実際に4bitロードして完走 |
+| Layer Streaming + Llama-3.1-8B(ローカルGPU RTX 5060 Ti) | 実測VRAMを8.3GB→1.4GBに圧縮して8Bを学習完走、約1.8倍遅い |
+| README「RTX 3050で119.6 tok/s」という具体値 | GPUが異なるため同値では未再現(VRAM削減機構の成立は確認) |
 | Apache-2.0ライセンス | LICENSEファイルで確認済み |
 
-有料APIキー・GPUともに不要な範囲で、「単一YAMLでSFT/DPO/GRPOを切り替えて学習できる」という
-中核の主張は実際のログをもって確認できた。ツールの目玉機能であるLayer Streamingの「4GB GPUで
-8Bモデル」という主張そのものはGPUが無い今回の環境では検証できなかったが、CPU環境でも機構自体は
-動作することと、VRAM制約が無い環境では恩恵が無くオーバーヘッドだけが乗ることを確認できた。
+有料APIキー・GPU不要の範囲で、「単一YAMLでSFT/DPO/GRPOを切り替えて学習できる」という中核の主張は
+実際のログをもって確認できた。ツールの目玉機能であるLayer Streamingは、CPU環境では機構が動くこと
+(とVRAM制約の無い環境ではオーバーヘッドだけが乗ること)を確認し、ローカルのRTX 5060 Ti(16GB)では
+同じLlama-3.1-8B(NF4)の実測VRAMを8.3GB(resident)から1.4GB(streaming)へ圧縮して学習を完走できた。
+「4GB GPUで8Bモデル」という主張の中核機構は実機で再現できた(ただし「119.6 tok/s」という具体的な
+数値そのものはGPUが異なるため同値では再現していない)。

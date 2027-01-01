@@ -157,32 +157,33 @@
   </div>
 
   <div class="heading">
-    <h1>単一YAMLでSFT/DPO/GRPOを回すCLI「Soup」を<br>GPU無しで動かした</h1>
-    <p><span class="src">MakazhanAlpamys/Soup</span>(Apache-2.0)をCPUのみ・有料APIキー無しで検証。TinyLlama-1.1BでSFT→DPO→GRPOへのタスク切り替えが実際に完走した。</p>
+    <h1>単一YAMLでLLMを微調整するCLI「Soup」を<br>CPUとローカルGPUで検証した</h1>
+    <p><span class="src">MakazhanAlpamys/Soup</span>(Apache-2.0)を検証。CPUのみでSFT→DPO→GRPOが完走し、目玉のLayer StreamingはローカルGPU(RTX 5060 Ti)でLlama-3.1-8Bを使い実測した。</p>
   </div>
 
   <div class="stat-row">
-    <div class="stat-number">4.2×</div>
-    <div class="stat-caption">GPU専用の目玉機能「Layer Streaming」をCPUで有効にすると<strong>通常学習より4.2倍遅い</strong>(27.94秒 vs 6.3〜6.67秒、同一5ステップ)</div>
+    <div class="stat-number">8.3 → 1.4 GB</div>
+    <div class="stat-caption">同じ<strong>Llama-3.1-8B(NF4)</strong>の学習VRAM実測。通常学習(resident)の8.3GBを、Layer Streamingは<strong>1.4GB</strong>まで圧縮し、4GB級GPUでも載る計算に(代償は速度、約1.8倍遅い)。</div>
   </div>
 
   <section class="block compare">
-    <div class="block-label">training.stream_layers: CPU環境での挙動</div>
+    <div class="block-label">Llama-3.1-8B(NF4)/ RTX 5060 Ti 16GB での実測VRAM</div>
     <div class="compare-grid">
       <div class="compare-panel bad">
-        <div class="compare-title">✗ Layer Streaming ON(tier ram)</div>
-        <pre class="compare-output">peak VRAM ~1.89 GB at batch 1 x seq 2048
-(理論見積もり、実機計測ではない)
+        <div class="compare-title">resident(stream OFF)</div>
+        <pre class="compare-output">GPU peak: 8.3 GB(実測)
+→ 4GBのGPUには載らない
 
-train_runtime: 27.94
-train_loss: 2.54</pre>
+train_runtime: 6.348
+train_loss: 1.915</pre>
       </div>
       <div class="compare-panel good">
-        <div class="compare-title">✓ Layer Streaming OFF(通常のCPU学習)</div>
-        <pre class="compare-output">Quant: none
+        <div class="compare-title">✓ Layer Streaming ON</div>
+        <pre class="compare-output">GPU peak: 1.4 GB(実測)
+base store 5.70 GB はRAM常駐
 
-train_runtime: 6.67
-train_loss: 2.559</pre>
+train_runtime: 11.48
+train_loss: 1.909</pre>
       </div>
     </div>
   </section>
@@ -208,13 +209,13 @@ train_loss: 2.559</pre>
 
   <div class="caveat">
     <span class="mark">⚠</span>
-    <p>README本来の主張「RTX 3050 Laptop(4GB)でLlama-3.1-8Bを119.6 tok/s」はGPUが無い今回の環境では検証していない。確認したのはCPU環境でLayer Streamingの機構自体が動くことと、そのオーバーヘッドのみ。</p>
+    <p>README記載の「RTX 3050 Laptop(4GB)で119.6 tok/s」という数値そのものは別GPU(RTX 5060 Ti)のため同値では再現していない。確認できたのは、VRAMを8.3→1.4GBに削減してLlama-3.1-8Bの学習を完走させる機構そのもの。soup表示の`peak VRAM`はseq2048前提の理論上限で、実測はそれを下回る。</p>
   </div>
 
   <footer>
     <div class="sources">
       <a href="https://github.com/MakazhanAlpamys/Soup" target="_blank" rel="noopener">→ github.com/MakazhanAlpamys/Soup</a>
-      <a href="https://huggingface.co/TinyLlama/TinyLlama-1.1B-Chat-v1.0" target="_blank" rel="noopener">→ huggingface.co/TinyLlama</a>
+      <a href="https://huggingface.co/NousResearch/Meta-Llama-3.1-8B-Instruct" target="_blank" rel="noopener">→ huggingface.co/NousResearch/Meta-Llama-3.1-8B-Instruct</a>
     </div>
     <div class="progress">
       <span class="num"><b>095</b> / 100 days</span>

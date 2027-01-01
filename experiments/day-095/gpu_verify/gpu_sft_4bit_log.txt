@@ -1,0 +1,73 @@
+Loading config from gpu_verify/gpu_sft_4bit.yaml...
+╭─────────────────────────────── Training Setup ───────────────────────────────╮
+│ Device:  NVIDIA GeForce RTX 5060 Ti                                          │
+│ Memory:  15.9 GB                                                             │
+│ Model:   TinyLlama/TinyLlama-1.1B-Chat-v1.0                                  │
+│ Task:    sft                                                                 │
+│ Backend: transformers                                                        │
+│ LoRA:    r=16, alpha=32                                                      │
+│ Quant:   4bit                                                                │
+│ Seed:    42 (unset default)                                                  │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Loading dataset...
+Loaded: 18 train samples
+Run ID: run_20270102_030702_bc4a73fc
+Setting up model + trainer...
+Loading tokenizer: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+Loading model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+LoRA applied: 2,252,800 trainable / 1,102,301,184 total (0.20%)
+Map:   0%|          | 0/18 [00:00<?, ? examples/s][transformers] return_assistant_tokens_mask==True but chat template does not contain `{% generation %}` keyword.
+Map: 100%|██████████| 18/18 [00:00<00:00, 696.46 examples/s]
+Map:   0%|          | 0/2 [00:00<?, ? examples/s]
+Map: 100%|██████████| 2/2 [00:00<00:00, 758.05 examples/s]
+Map:   0%|          | 0/18 [00:00<?, ? examples/s]
+Map: 100%|██████████| 18/18 [00:00<00:00, 11414.80 examples/s]
+Map:   0%|          | 0/2 [00:00<?, ? examples/s]
+Map: 100%|██████████| 2/2 [00:00<00:00, 1614.13 examples/s]
+Truncating train dataset:   0%|          | 0/18 [00:00<?, ? examples/s]
+Truncating train dataset: 100%|██████████| 18/18 [00:00<00:00, 5469.64 examples/s]
+Truncating eval dataset:   0%|          | 0/2 [00:00<?, ? examples/s]
+Truncating eval dataset: 100%|██████████| 2/2 [00:00<00:00, 1804.78 examples/s]
+Rewind log: 
+/tmp/claude-1000/-home-matsu-workspace-ai-100days/a5cdce37-2c76-5d20-99a7-1e9d25
+b37fee/scratchpad/pr334/experiments/day-095/gpu_verify/gpu_sft_4bit_output/rewin
+d.jsonl
+Base revision: fe8a4ea1ffedaf415f4da2f062534de366a451e6 (bound Hub commit)
+Training started!
+{'eval_loss': '2.457', 'eval_runtime': '0.1066', 'eval_samples_per_second': '18.75', 'eval_steps_per_second': '18.75', 'eval_entropy': '1.815', 'eval_num_tokens': '693', 'eval_mean_token_accuracy': '0.6433', 'epoch': '1'}
+{'train_runtime': '2.47', 'train_samples_per_second': '7.286', 'train_steps_per_second': '2.024', 'train_loss': '2.441', 'epoch': '1'}
+╭───────────── Soup Training: TinyLlama/TinyLlama-1.1B-Chat-v1.0 ──────────────╮
+│ Epoch 1.0/1   100%                                                           │
+│ Step:  5/5                                                                   │
+│ Loss:  -    LR: 0.00e+00                                                     │
+│ Val loss: 2.4567                                                             │
+│ Speed: 2.02 it/s                                                             │
+│ Remaining: 0s | Estimated finish (local): 2027-01-02 03:07:15                │
+│ GPU peak: 1.1/15.9 GB                                                        │
+╭───────────────────────────── Training Complete! ─────────────────────────────╮
+│ Loss: 2.4409                                                                 │
+│ Duration: 0m                                                                 │
+│ Output:                                                                      │
+│ /tmp/claude-1000/-home-matsu-workspace-ai-100days/a5cdce37-2c76-5d20-99a7-1e │
+│ 9d25b37fee/scratchpad/pr334/experiments/day-095/gpu_verify/gpu_sft_4bit_outp │
+│ ut                                                                           │
+│ Run ID: run_20270102_030702_bc4a73fc                                         │
+│                                                                              │
+│ Quick test:  soup chat --model                                               │
+│ /tmp/claude-1000/-home-matsu-workspace-ai-100days/a5cdce37-2c76-5d20-99a7-1e │
+│ 9d25b37fee/scratchpad/pr334/experiments/day-095/gpu_verify/gpu_sft_4bit_outp │
+│ ut                                                                           │
+│ Push to HF:  soup push --model                                               │
+│ /tmp/claude-1000/-home-matsu-workspace-ai-100days/a5cdce37-2c76-5d20-99a7-1e │
+│ 9d25b37fee/scratchpad/pr334/experiments/day-095/gpu_verify/gpu_sft_4bit_outp │
+│ ut                                                                           │
+│ Merge LoRA:  soup merge --adapter                                            │
+│ /tmp/claude-1000/-home-matsu-workspace-ai-100days/a5cdce37-2c76-5d20-99a7-1e │
+│ 9d25b37fee/scratchpad/pr334/experiments/day-095/gpu_verify/gpu_sft_4bit_outp │
+│ ut                                                                           │
+│ Export GGUF: soup export --model                                             │
+│ /tmp/claude-1000/-home-matsu-workspace-ai-100days/a5cdce37-2c76-5d20-99a7-1e │
+│ 9d25b37fee/scratchpad/pr334/experiments/day-095/gpu_verify/gpu_sft_4bit_outp │
+│ ut                                                                           │
+│ Run details: soup runs show run_20270102_030702_bc4a73fc                     │
+╰──────────────────────────────────────────────────────────────────────────────╯

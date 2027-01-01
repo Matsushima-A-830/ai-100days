@@ -1,0 +1,84 @@
+Loading config from gpu_verify/gpu_resident_8b.yaml...
+╭──────────────────────────── Hardware-fit warning ────────────────────────────╮
+│ Predicted peak VRAM 29.9 GB (+10% margin = 32.9 GB) exceeds 17.1 GB          │
+│ available.                                                                   │
+│ weights 5.8 | optim 0.1 | grads 0.0 | activations 18.3 | logits 3.7 |        │
+│ dequant 0.1 | overhead 1.9 GB                                                │
+│                                                                              │
+│ Warning only: launching anyway.                                              │
+│ This run is outside the calibrated range (dense models of 3B and below on    │
+│ one 6 GB card): 8.0B parameters; the estimate may overstate the peak.        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─────────────────────────────── Training Setup ───────────────────────────────╮
+│ Device:  NVIDIA GeForce RTX 5060 Ti                                          │
+│ Memory:  15.9 GB                                                             │
+│ Model:   NousResearch/Meta-Llama-3.1-8B-Instruct                             │
+│ Task:    sft                                                                 │
+│ Backend: transformers                                                        │
+│ LoRA:    r=16, alpha=32                                                      │
+│ Quant:   4bit                                                                │
+│ Seed:    42 (unset default)                                                  │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Loading dataset...
+Loaded: 18 train samples
+Run ID: run_20270101_124856_d7adc645
+Setting up model + trainer...
+Loading tokenizer: NousResearch/Meta-Llama-3.1-8B-Instruct
+Loading model: NousResearch/Meta-Llama-3.1-8B-Instruct
+LoRA applied: 6,815,744 trainable / 8,037,076,992 total (0.08%)
+Map:   0%|          | 0/18 [00:00<?, ? examples/s][transformers] return_assistant_tokens_mask==True but chat template does not contain `{% generation %}` keyword.
+Map: 100%|██████████| 18/18 [00:00<00:00, 1157.83 examples/s]
+Map:   0%|          | 0/2 [00:00<?, ? examples/s]
+Map: 100%|██████████| 2/2 [00:00<00:00, 749.18 examples/s]
+Map:   0%|          | 0/18 [00:00<?, ? examples/s]
+Map: 100%|██████████| 18/18 [00:00<00:00, 10733.22 examples/s]
+Map:   0%|          | 0/2 [00:00<?, ? examples/s]
+Map: 100%|██████████| 2/2 [00:00<00:00, 1413.65 examples/s]
+Truncating train dataset:   0%|          | 0/18 [00:00<?, ? examples/s]
+Truncating train dataset: 100%|██████████| 18/18 [00:00<00:00, 11392.41 examples/s]
+Truncating eval dataset:   0%|          | 0/2 [00:00<?, ? examples/s]
+Truncating eval dataset: 100%|██████████| 2/2 [00:00<00:00, 1897.02 examples/s]
+Rewind log: 
+/tmp/claude-1000/-home-matsu-workspace-ai-100days/a5cdce37-2c76-5d20-99a7-1e9d25
+b37fee/scratchpad/pr334/experiments/day-095/gpu_verify/gpu_resident_8b_output/re
+wind.jsonl
+Base revision: d10aef7999a2b5ba950ab3974312feeedbfe0b77 (bound Hub commit)
+Training started!
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'pad_token_id': 128009}.
+{'eval_loss': '1.828', 'eval_runtime': '0.1827', 'eval_samples_per_second': '10.95', 'eval_steps_per_second': '10.95', 'eval_entropy': '1.569', 'eval_num_tokens': '616', 'eval_mean_token_accuracy': '0.7508', 'epoch': '1'}
+{'train_runtime': '6.348', 'train_samples_per_second': '2.835', 'train_steps_per_second': '0.788', 'train_loss': '1.915', 'epoch': '1'}
+╭─────────── Soup Training: NousResearch/Meta-Llama-3.1-8B-Instruct ───────────╮
+│ Epoch 1.0/1   100%                                                           │
+│ Step:  5/5                                                                   │
+│ Loss:  -    LR: 0.00e+00                                                     │
+│ Val loss: 1.8279                                                             │
+│ Speed: 0.79 it/s                                                             │
+│ Remaining: 0s | Estimated finish (local): 2027-01-01 12:49:35                │
+│ GPU peak: 8.3/15.9 GB                                                        │
+╰───────────────────────── NVIDIA GeForce RTX 5060 Ti ─────────────────────────╯╭───────────────────────────── Training Complete! ─────────────────────────────╮
+│ Loss: 1.9153                                                                 │
+│ Duration: 0m                                                                 │
+│ Output:                                                                      │
+│ /tmp/claude-1000/-home-matsu-workspace-ai-100days/a5cdce37-2c76-5d20-99a7-1e │
+│ 9d25b37fee/scratchpad/pr334/experiments/day-095/gpu_verify/gpu_resident_8b_o │
+│ utput                                                                        │
+│ Run ID: run_20270101_124856_d7adc645                                         │
+│                                                                              │
+│ Quick test:  soup chat --model                                               │
+│ /tmp/claude-1000/-home-matsu-workspace-ai-100days/a5cdce37-2c76-5d20-99a7-1e │
+│ 9d25b37fee/scratchpad/pr334/experiments/day-095/gpu_verify/gpu_resident_8b_o │
+│ utput                                                                        │
+│ Push to HF:  soup push --model                                               │
+│ /tmp/claude-1000/-home-matsu-workspace-ai-100days/a5cdce37-2c76-5d20-99a7-1e │
+│ 9d25b37fee/scratchpad/pr334/experiments/day-095/gpu_verify/gpu_resident_8b_o │
+│ utput                                                                        │
+│ Merge LoRA:  soup merge --adapter                                            │
+│ /tmp/claude-1000/-home-matsu-workspace-ai-100days/a5cdce37-2c76-5d20-99a7-1e │
+│ 9d25b37fee/scratchpad/pr334/experiments/day-095/gpu_verify/gpu_resident_8b_o │
+│ utput                                                                        │
+│ Export GGUF: soup export --model                                             │
+│ /tmp/claude-1000/-home-matsu-workspace-ai-100days/a5cdce37-2c76-5d20-99a7-1e │
+│ 9d25b37fee/scratchpad/pr334/experiments/day-095/gpu_verify/gpu_resident_8b_o │
+│ utput                                                                        │
+│ Run details: soup runs show run_20270101_124856_d7adc645                     │
+╰──────────────────────────────────────────────────────────────────────────────╯

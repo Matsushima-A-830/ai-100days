@@ -1,0 +1,118 @@
+Loading config from gpu_verify/gpu_stream_8b.yaml...
+╭─────────────────────────────── Training Setup ───────────────────────────────╮
+│ Device:  NVIDIA GeForce RTX 5060 Ti                                          │
+│ Memory:  15.9 GB                                                             │
+│ Model:   NousResearch/Meta-Llama-3.1-8B-Instruct                             │
+│ Task:    sft                                                                 │
+│ Backend: transformers                                                        │
+│ LoRA:    r=16, alpha=32                                                      │
+│ Quant:   4bit                                                                │
+│ Seed:    42 (unset default)                                                  │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Loading dataset...
+Loaded: 18 train samples
+Run ID: run_20270101_124303_b69343e6
+Setting up model + trainer...
+Loading tokenizer: NousResearch/Meta-Llama-3.1-8B-Instruct
+╭────────────────────── Layer streaming disk pre-flight ───────────────────────╮
+│ HF/local source: 16.06 GB                                                    │
+│ Soup materialized copy: 16.06 GB (write required)                            │
+│ Layer-shard cache: 5.70 GB (write required)                                  │
+│ Projected total on disk: 37.82 GB                                            │
+│ Additional writes before training: 21.76 GB                                  │
+│ Other cache slots of this base: 1 (5.70 GB)                                  │
+│   NousResearch__Meta-Llama-3.1-8B-Instruct: 5.70 GB,                         │
+│ /home/matsu/.soup/layer-stream/NousResearch__Meta-Llama-3.1-8B-Instruct      │
+│ (kept: newest complete slot)                                                 │
+│ Reclaimable by pruning: 0.00 GB                                              │
+│ Remove unreferenced slots (opt-in): soup prune-layer-cache --model           │
+│ NousResearch/Meta-Llama-3.1-8B-Instruct --yes                                │
+│ Free on target volume (materialized weight copy + layer-shard cache): 620.40 │
+│ GB                                                                           │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Preparing layer shards -> 
+/home/matsu/.soup/layer-stream/NousResearch__Meta-Llama-3.1-8B-Instruct@d10aef79
+99a2b5ba950ab3974312feeedbfe0b77
+╭─────────────────────────── training.stream_layers ───────────────────────────╮
+│ Layer streaming BETA — arch llama, tier ram                                  │
+│   base store   5.70 GB across 32 layers (pinned)                             │
+│   VRAM buffers 2 x 113 MB + 1 x 1051 MB large-layer slot = 1276 MB           │
+│   resident     0 MB extras + adapters                                        │
+│   peak VRAM    ~5.99 GB at batch 1 x seq 2048 (logits 3.68 GB)               │
+│   cuBLAS       64.0 MiB PyTorch allocator workspace, included above          │
+│   free VRAM    15.87 GB                                                      │
+│   forecast     692-1018 tok/s — a compute-bound bound, not a promise         │
+│                (from 49.07 TFLOPS measured on this card now using bfloat16 @ │
+│ 2002 MHz)                                                                    │
+│   ! accumulating 4x at batch 1: the base is re-read once per micro-batch.    │
+│ Per token that is free, but reaching effective batch 4 by raising            │
+│ training.batch_size instead measured ~2.5x faster. Accumulation holds peak   │
+│ VRAM flat, so raise batch_size while the budget above allows, then           │
+│ accumulate for the rest.                                                     │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Layer streaming is BETA: slower than resident training, but this model may not 
+run resident on this card at all.
+Layer streaming ready: 32 layers, 5.70 GB pinned RAM store (6.44 GB 
+page-locked), 2 x 113 MB decoder buffers + 1 x 1051 MB large-layer slot
+LoRA applied: 6,815,744 trainable / 8,030,261,248 total (0.08%)
+Map:   0%|          | 0/18 [00:00<?, ? examples/s][transformers] return_assistant_tokens_mask==True but chat template does not contain `{% generation %}` keyword.
+Map: 100%|██████████| 18/18 [00:00<00:00, 515.20 examples/s]
+Map:   0%|          | 0/2 [00:00<?, ? examples/s]
+Map: 100%|██████████| 2/2 [00:00<00:00, 722.41 examples/s]
+Map:   0%|          | 0/18 [00:00<?, ? examples/s]
+Map: 100%|██████████| 18/18 [00:00<00:00, 8734.09 examples/s]
+Map:   0%|          | 0/2 [00:00<?, ? examples/s]
+Map: 100%|██████████| 2/2 [00:00<00:00, 1233.98 examples/s]
+Truncating train dataset:   0%|          | 0/18 [00:00<?, ? examples/s]
+Truncating train dataset: 100%|██████████| 18/18 [00:00<00:00, 552.10 examples/s]
+Truncating eval dataset:   0%|          | 0/2 [00:00<?, ? examples/s]
+Truncating eval dataset: 100%|██████████| 2/2 [00:00<00:00, 1680.75 examples/s]
+Rewind log: 
+/tmp/claude-1000/-home-matsu-workspace-ai-100days/a5cdce37-2c76-5d20-99a7-1e9d25
+b37fee/scratchpad/pr334/experiments/day-095/gpu_verify/gpu_stream_8b_output/rewi
+nd.jsonl
+Base revision: d10aef7999a2b5ba950ab3974312feeedbfe0b77 (bound Hub commit)
+Training started!
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'pad_token_id': 128009}.
+[A
+100%|██████████| 5/5 [00:11<00:00,  1.66s/it]
+                                             [A
+100%|██████████| 5/5 [00:11<00:00,  1.66s/it]
+100%|██████████| 5/5 [00:11<00:00,  2.30s/it]
+{'eval_loss': '1.819', 'eval_runtime': '0.4163', 'eval_samples_per_second': '4.804', 'eval_steps_per_second': '4.804', 'eval_entropy': '1.58', 'eval_num_tokens': '616', 'eval_mean_token_accuracy': '0.7508', 'epoch': '1'}
+{'train_runtime': '11.48', 'train_samples_per_second': '1.567', 'train_steps_per_second': '0.435', 'train_loss': '1.909', 'epoch': '1'}
+╭─────────── Soup Training: NousResearch/Meta-Llama-3.1-8B-Instruct ───────────╮
+│ Epoch 1.0/1   100%                                                           │
+│ Step:  5/5                                                                   │
+│ Loss:  -    LR: 0.00e+00                                                     │
+│ Val loss: 1.8193                                                             │
+│ Speed: 0.43 it/s                                                             │
+│ Remaining: 0s | Estimated finish (local): 2027-01-01 12:46:50                │
+│ GPU peak: 1.4/15.9 GB                                                        │
+╰───────────────────────── NVIDIA GeForce RTX 5060 Ti ─────────────────────────╯╭───────────────────────────── Training Complete! ─────────────────────────────╮
+│ Loss: 1.9091                                                                 │
+│ Duration: 0m                                                                 │
+│ Output:                                                                      │
+│ /tmp/claude-1000/-home-matsu-workspace-ai-100days/a5cdce37-2c76-5d20-99a7-1e │
+│ 9d25b37fee/scratchpad/pr334/experiments/day-095/gpu_verify/gpu_stream_8b_out │
+│ put                                                                          │
+│ Run ID: run_20270101_124303_b69343e6                                         │
+│                                                                              │
+│ Quick test:  soup chat --model                                               │
+│ /tmp/claude-1000/-home-matsu-workspace-ai-100days/a5cdce37-2c76-5d20-99a7-1e │
+│ 9d25b37fee/scratchpad/pr334/experiments/day-095/gpu_verify/gpu_stream_8b_out │
+│ put                                                                          │
+│ Push to HF:  soup push --model                                               │
+│ /tmp/claude-1000/-home-matsu-workspace-ai-100days/a5cdce37-2c76-5d20-99a7-1e │
+│ 9d25b37fee/scratchpad/pr334/experiments/day-095/gpu_verify/gpu_stream_8b_out │
+│ put                                                                          │
+│ Merge LoRA:  soup merge --adapter                                            │
+│ /tmp/claude-1000/-home-matsu-workspace-ai-100days/a5cdce37-2c76-5d20-99a7-1e │
+│ 9d25b37fee/scratchpad/pr334/experiments/day-095/gpu_verify/gpu_stream_8b_out │
+│ put                                                                          │
+│ Export GGUF: soup export --model                                             │
+│ /tmp/claude-1000/-home-matsu-workspace-ai-100days/a5cdce37-2c76-5d20-99a7-1e │
+│ 9d25b37fee/scratchpad/pr334/experiments/day-095/gpu_verify/gpu_stream_8b_out │
+│ put                                                                          │
+│ Run details: soup runs show run_20270101_124303_b69343e6                     │
+╰──────────────────────────────────────────────────────────────────────────────╯

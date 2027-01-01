@@ -1,71 +1,79 @@
 1
-00:00:00,000 --> 00:00:05,842
-Day 95: Soup, a CLI that fine-tunes LLMs from a single YAML
+00:00:00,000 --> 00:00:04,634
+Day 95: Soup fine-tunes LLMs from one YAML file.
 
 2
-00:00:05,842 --> 00:00:10,298
-file, tested with no GPU and no paid API key.
+00:00:04,634 --> 00:00:07,723
+We ran SFT, DPO and GRPO on CPU,
 
 3
-00:00:10,748 --> 00:00:15,210
-Soup trains SFT, DPO and GRPO from the same YAML and
+00:00:07,723 --> 00:00:12,260
+then tested its Layer Streaming on a local GPU.
 
 4
-00:00:15,210 --> 00:00:16,240
-CLI command.
+00:00:12,710 --> 00:00:17,231
+Soup trains SFT, DPO and GRPO from the same YAML and
 
 5
-00:00:16,240 --> 00:00:21,303
-Its headline feature streams a frozen model's layers into a
+00:00:17,231 --> 00:00:18,275
+CLI command.
 
 6
-00:00:21,303 --> 00:00:22,161
-small GPU.
+00:00:18,275 --> 00:00:23,404
+Its headline feature streams a frozen model's layers into a
 
 7
-00:00:22,611 --> 00:00:26,970
-One soup.yaml file picks the task, SFT, DPO or GRPO.
+00:00:23,404 --> 00:00:24,274
+small GPU.
 
 8
-00:00:26,970 --> 00:00:30,575
-The same soup train command runs all three.
+00:00:24,724 --> 00:00:29,102
+One soup.yaml file picks the task, SFT, DPO or GRPO.
 
 9
-00:00:31,025 --> 00:00:33,931
-We asked for 4-bit quantization on a CPU.
+00:00:29,102 --> 00:00:32,723
+The same soup train command runs all three.
 
 10
-00:00:33,931 --> 00:00:36,483
-Instead of crashing, Soup warned and
+00:00:33,173 --> 00:00:35,952
+We asked for 4-bit quantization on a CPU.
 
 11
-00:00:36,483 --> 00:00:38,467
-fell back to full precision.
+00:00:35,952 --> 00:00:38,392
+Instead of crashing, Soup warned and
 
 12
-00:00:38,917 --> 00:00:42,953
-Only a small LoRA adapter, 2.25 million parameters,
+00:00:38,392 --> 00:00:40,290
+fell back to full precision.
 
 13
-00:00:42,953 --> 00:00:46,673
-trains on the frozen base, for all three tasks.
+00:00:40,740 --> 00:00:44,975
+Only a small LoRA adapter, 2.25 million parameters,
 
 14
-00:00:47,123 --> 00:00:51,474
-Layer Streaming fits huge models into tiny GPUs.
+00:00:44,975 --> 00:00:48,878
+trains on the frozen base, for all three tasks.
 
 15
-00:00:51,474 --> 00:00:54,556
-With no GPU present, it still ran,
+00:00:49,328 --> 00:00:54,204
+On a real GPU, Layer Streaming trained the same eight-billion
 
 16
-00:00:54,556 --> 00:00:59,905
-but the same five steps took 27.94 seconds instead of 6.67.
+00:00:54,204 --> 00:00:57,881
+Llama in 1.4 gigabytes of VRAM, down from 8.3.
 
 17
-00:01:00,355 --> 00:01:04,116
-Full logs are in the Zenn article, in Japanese.
+00:00:57,881 --> 00:01:02,757
+The frozen weights stay in RAM, streamed one layer at a time,
 
 18
-00:01:04,116 --> 00:01:06,996
+00:01:02,757 --> 00:01:04,596
+about 1.8 times slower.
+
+19
+00:01:05,046 --> 00:01:08,892
+Full logs are in the Zenn article, in Japanese.
+
+20
+00:01:08,892 --> 00:01:11,837
 Apache-2.0 licensed, link on GitHub.
