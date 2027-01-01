@@ -1,0 +1,1 @@
+{"base_model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0", "base_revision": "fe8a4ea1ffedaf415f4da2f062534de366a451e6", "base_revision_source": "hub_commit", "run_id": "run_20270101_010523_98d01fdb", "schema_version": 1, "training_data_sha256": "38e39421f42fcca48caa6d6be2bbed2031817565ed5c175caff8aa9d395a6c8d"}

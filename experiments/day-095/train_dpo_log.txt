@@ -1,0 +1,75 @@
+Loading config from my_dpo.yaml...
+Warning: 4bit quantization is not supported on CPU. Switching to quantization: 
+none.
+╭─────────────────────────────── Training Setup ───────────────────────────────╮
+│ Device:  CPU (no GPU detected)                                               │
+│ Memory:  N/A (CPU mode)                                                      │
+│ Model:   TinyLlama/TinyLlama-1.1B-Chat-v1.0                                  │
+│ Task:    dpo                                                                 │
+│ Backend: transformers                                                        │
+│ LoRA:    r=16, alpha=32                                                      │
+│ Quant:   none                                                                │
+│ Seed:    42 (unset default)                                                  │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Loading dataset...
+Loaded: 10 train samples
+Run ID: run_20270101_010523_98d01fdb
+Setting up model + trainer...
+Loading tokenizer: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+Loading model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 4168.01it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2663.29it/s]
+LoRA applied: 2,252,800 trainable / 1,102,301,184 total (0.20%)
+Auto batch size (DPO): 1
+/home/user/ai-100days/experiments/day-095/.venv/lib/python3.13/site-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+Adding EOS to train dataset:   0%|          | 0/10 [00:00<?, ? examples/s]Adding EOS to train dataset: 100%|██████████| 10/10 [00:00<00:00, 5171.13 examples/s]
+Tokenizing train dataset:   0%|          | 0/10 [00:00<?, ? examples/s]Tokenizing train dataset: 100%|██████████| 10/10 [00:00<00:00, 1945.77 examples/s]
+Adding EOS to eval dataset:   0%|          | 0/2 [00:00<?, ? examples/s]Adding EOS to eval dataset: 100%|██████████| 2/2 [00:00<00:00, 1640.96 examples/s]
+Tokenizing eval dataset:   0%|          | 0/2 [00:00<?, ? examples/s]Tokenizing eval dataset: 100%|██████████| 2/2 [00:00<00:00, 694.65 examples/s]
+Map:   0%|          | 0/10 [00:00<?, ? examples/s]Map: 100%|██████████| 10/10 [00:00<00:00, 3906.77 examples/s]
+Map:   0%|          | 0/2 [00:00<?, ? examples/s]Map: 100%|██████████| 2/2 [00:00<00:00, 1038.71 examples/s]
+Base revision: fe8a4ea1ffedaf415f4da2f062534de366a451e6 (bound Hub commit)
+Training started!
+
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'pad_token_id': 2}.
+  0%|          | 0/3 [00:00<?, ?it/s]/home/user/ai-100days/experiments/day-095/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py:758: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+/home/user/ai-100days/experiments/day-095/.venv/lib/python3.13/site-packages/transformers/modeling_utils.py:3315: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+ 33%|███▎      | 1/3 [00:02<00:04,  2.40s/it] 67%|██████▋   | 2/3 [00:04<00:02,  2.32s/it]100%|██████████| 3/3 [00:05<00:00,  1.74s/it]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/user/ai-100days/experiments/day-095/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py:758: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+/home/user/ai-100days/experiments/day-095/.venv/lib/python3.13/site-packages/transformers/modeling_utils.py:3315: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+
+  0%|          | 0/2 [00:00<?, ?it/s][A
+100%|██████████| 2/2 [00:00<00:00,  6.21it/s][A                                             
+                                             [A{'eval_loss': '0.6855', 'eval_runtime': '0.6738', 'eval_samples_per_second': '2.968', 'eval_steps_per_second': '2.968', 'eval_entropy': '1.898', 'eval_num_tokens': '453', 'eval_logits/chosen': '-3.844', 'eval_logits/rejected': '-3.575', 'eval_mean_token_accuracy': '0.4635', 'eval_rewards/chosen': '0', 'eval_rewards/rejected': '-0.01251', 'eval_rewards/accuracies': '0.5', 'eval_rewards/margins': '0.01251', 'eval_logps/chosen': '-76.62', 'eval_logps/rejected': '-30.94', 'epoch': '1'}
+100%|██████████| 3/3 [00:06<00:00,  1.74s/it]
+100%|██████████| 2/2 [00:00<00:00,  6.21it/s][A
+                                             [A                                             {'train_runtime': '6.945', 'train_samples_per_second': '1.44', 'train_steps_per_second': '0.432', 'train_loss': '0.6914', 'epoch': '1'}
+100%|██████████| 3/3 [00:06<00:00,  1.74s/it]100%|██████████| 3/3 [00:06<00:00,  2.31s/it]
+╭───────────── Soup Training: TinyLlama/TinyLlama-1.1B-Chat-v1.0 ──────────────╮
+│ Epoch 1.0/1   100%                                                           │
+│ Step:  3/3                                                                   │
+│ Loss:  -    LR: 0.00e+00                                                     │
+│ Val loss: 0.6855                                                             │
+│ Speed: 0.43 it/s                                                             │
+│ Remaining: 0s | Estimated finish (local): 2027-01-01 01:05:35                │
+╰─────────────────────────── CPU (no GPU detected) ────────────────────────────╯╭───────────────────────────── Training Complete! ─────────────────────────────╮
+│ Loss: 0.6914                                                                 │
+│ Duration: 0m                                                                 │
+│ Output: /home/user/ai-100days/experiments/day-095/my_dpo_output              │
+│ Run ID: run_20270101_010523_98d01fdb                                         │
+│                                                                              │
+│ Quick test:  soup chat --model                                               │
+│ /home/user/ai-100days/experiments/day-095/my_dpo_output                      │
+│ Push to HF:  soup push --model                                               │
+│ /home/user/ai-100days/experiments/day-095/my_dpo_output                      │
+│ Merge LoRA:  soup merge --adapter                                            │
+│ /home/user/ai-100days/experiments/day-095/my_dpo_output                      │
+│ Export GGUF: soup export --model                                             │
+│ /home/user/ai-100days/experiments/day-095/my_dpo_output                      │
+│ Run details: soup runs show run_20270101_010523_98d01fdb                     │
+╰──────────────────────────────────────────────────────────────────────────────╯

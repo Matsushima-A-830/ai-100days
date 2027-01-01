@@ -1,0 +1,68 @@
+{
+  "day": 95,
+  "project": "Soup",
+  "slug": "soup-cli-finetune",
+  "tagline": "A CLI that runs LLM fine-tuning from a single YAML file",
+  "source_url": "github.com/MakazhanAlpamys/Soup",
+  "license": "Apache-2.0",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 95: Soup, a CLI that fine-tunes LLMs from a single YAML file, tested with no GPU and no paid API key."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "One YAML config picks the training task",
+        "Same CLI command for SFT, DPO and GRPO",
+        "Layer Streaming: train models too big for your GPU's VRAM"
+      ],
+      "narration": "Soup trains SFT, DPO and GRPO from the same YAML and CLI command. Its headline feature streams a frozen model's layers into a small GPU."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {"id": "config", "label": "soup.yaml", "sub": "task: sft / dpo / grpo", "pos": [0, 0], "span": 2},
+        {"id": "cli", "label": "soup train", "sub": "same CLI command", "pos": [0, 1]},
+        {"id": "quant", "label": "Quant gate", "sub": "4bit request on CPU", "pos": [1, 1]},
+        {"id": "base", "label": "Base model", "sub": "TinyLlama-1.1B (frozen)", "pos": [0, 2]},
+        {"id": "lora", "label": "LoRA adapter", "sub": "r=16, 2.25M params", "pos": [0, 3]},
+        {"id": "output", "label": "Trained run", "sub": "SFT / DPO / GRPO output", "pos": [0, 4], "span": 2}
+      ],
+      "edges": [
+        {"from": "config", "to": "cli", "label": "task"},
+        {"from": "cli", "to": "quant", "label": "quantization: 4bit"},
+        {"from": "cli", "to": "base", "label": "load"},
+        {"from": "base", "to": "lora", "label": "attach"},
+        {"from": "quant", "to": "lora", "label": "falls back to none"},
+        {"from": "lora", "to": "output", "label": "train loop"}
+      ],
+      "steps": [
+        {"focus": ["config", "cli"],
+         "narration": "One soup.yaml file picks the task, SFT, DPO or GRPO. The same soup train command runs all three."},
+        {"focus": ["quant", "base"],
+         "narration": "We asked for 4-bit quantization on a CPU. Instead of crashing, Soup warned and fell back to full precision."},
+        {"focus": ["lora", "output"],
+         "narration": "Only a small LoRA adapter, 2.25 million parameters, trains on the frozen base, for all three tasks."}
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "4.2x",
+      "caption": "Slower, not faster: 6.67s -> 27.94s for the same 5 steps with Layer Streaming on, no GPU.",
+      "lines": [
+        "stream_layers: false   train_runtime 6.67s",
+        "stream_layers: true    train_runtime 27.94s",
+        "peak VRAM shown: ~1.89 GB (estimate, no GPU present)"
+      ],
+      "narration": "Layer Streaming fits huge models into tiny GPUs. With no GPU present, it still ran, but the same five steps took 27.94 seconds instead of 6.67."
+    },
+    {
+      "type": "outro",
+      "narration": "Full logs are in the Zenn article, in Japanese. Apache-2.0 licensed, link on GitHub."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+base: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+task: sft
+data:
+  train: /home/user/ai-100days/experiments/day-095/quickstart_run/quickstart_data.jsonl
+  format: alpaca
+  val_split: 0.1
+training:
+  epochs: 1
+  lr: 2e-4
+  batch_size: 1
+  lora:
+    r: 16
+    alpha: 32
+  quantization: "none"
+  stream_layers: true
+output: /home/user/ai-100days/experiments/day-095/stream_test_output

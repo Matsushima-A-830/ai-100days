@@ -1,0 +1,8 @@
+{"conversations": [{"from": "human", "value": "What is 2+2?"}, {"from": "gpt", "value": "#### 4"}]}
+{"conversations": [{"from": "human", "value": "What is 3+5?"}, {"from": "gpt", "value": "#### 8"}]}
+{"conversations": [{"from": "human", "value": "What is 10-4?"}, {"from": "gpt", "value": "#### 6"}]}
+{"conversations": [{"from": "human", "value": "What is 6*2?"}, {"from": "gpt", "value": "#### 12"}]}
+{"conversations": [{"from": "human", "value": "What is 9-3?"}, {"from": "gpt", "value": "#### 6"}]}
+{"conversations": [{"from": "human", "value": "What is 7+1?"}, {"from": "gpt", "value": "#### 8"}]}
+{"conversations": [{"from": "human", "value": "What is 2*5?"}, {"from": "gpt", "value": "#### 10"}]}
+{"conversations": [{"from": "human", "value": "What is 12/4?"}, {"from": "gpt", "value": "#### 3"}]}
