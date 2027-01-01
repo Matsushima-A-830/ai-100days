@@ -3689,3 +3689,39 @@
 - 検証難易度: 高。Apache-2.0。ビルドにはRustツールチェーン+Node.js/pnpmが必要(Cargo.toml/Cargo.lock/package.json/pnpm-lock.yaml混在)。Antumi(2026-12-30分backlog)と同様にネイティブデスクトップGUIアプリが本体のため、クラウドRoutine環境(ディスプレイ無し)ではGUI起動・操作感の確認ができない可能性が高い。採用する場合はまずソースからのビルド(`cargo build`等)が通るかまでをRoutine環境で確認し、実際のGUI操作・複数エージェント並列運用のデモは人間のローカルPCでの検証にエスカレーションする前提で進める必要がある。API keyは明記されておらず、並列運用する対象としてClaude Code自身を使えば追加の有料APIキーは不要と見込まれる。GPU不要。
 - 見栄え: 中〜高。「複数のコーディングエージェントを1つのIDEから並列運用する」というテーマは、本チャレンジ自身がClaude Code Routineで日々運用している体制と直接つながる自己言及的な切り口になる。ただしGUIデスクトップアプリという性質上、クラウドRoutine環境での検証範囲は限定的になりやすい点に注意(2026-12-30分のantumiと同じ制約)。
 - 状態: 未選択
+
+### [2027-01-01] NVIDIA/SkillEvaluator — Agent Skillの品質を3階層で検査するNVIDIA製評価フレームワーク(day-094で検証したSkillSpectorの上位互換的ポジション)
+
+- 出典: https://github.com/NVIDIA/SkillEvaluator (Apache-2.0。本日2027-01-01時点のGitHub Trending Pythonで5,747star・本日+153star)
+- 概要: Claude Code/Codex/Copilot CLI等で使う「Agent Skill」を、Tier1(フォーマット・安全性・品質の静的チェック)→Tier2(他スキルとの重複検出)→Tier3(実際にエージェントを走らせ導入前後の効果差分「Skill Lift」を測定)の3階層で評価するNVIDIA製フレームワーク。day-094で検証したNVIDIA/SkillSpectorはTier1内で呼び出されるセキュリティスキャナの一つという位置付けで、本ツールはより広いスコープの品質・効果測定を担う。
+- 日本語記事件数: Zenn 0件 / Qiita 0件(GitHubトレンド日報での言及はあるが単体記事ではない) / note 1件(「AI Agent Skills Are Not Quality Just by Being Placed—Three Things Measured by NVIDIA's 'SkillEvaluator'」〈のぶさん〉がTier1〜3の概要を紹介)。単体ツールとしての一次検証記事はほぼ未開拓。
+- 検証難易度: 低(APIキー不要の範囲に限定すれば)。`pip install skillevaluator`で導入、`skillevaluator quality-check ./my-skill`や`skillevaluator tier1 --no-llm`はAPIキー・GPU・Docker不要で静的チェックが完結する(Tier1が呼ぶSkillSpector・Gitleaks・Bandit等は全て無料OSS)。Tier3(エージェントを実走させる効果測定)はNVIDIA Build等のモデルプロバイダキーが必要になるため、6時間以内に収めるならTier1〜2(静的チェック・重複検出)までに検証範囲を絞るのが安全。GPU不要。
+- 見栄え: 中〜高。day-094のSkillSpectorと対にして「スキャンする側(SkillSpector)とそれを内包して品質スコア化する側(SkillEvaluator)」という関係性を実際に動かして見せられる。day-094で使った自作ダミーSkillをそのままquality-checkにかければ、スコア・グレード・改善提案の実例を示せる。
+- 状態: 未選択
+
+### [2027-01-01] 0x0funky/agent-sprite-forge — Claude Code/Codex向け、2Dドット絵キャラ・アニメ・プレイ可能ブラウザゲームまで作るAgent Skill
+
+- 出典: https://github.com/0x0funky/agent-sprite-forge (MIT。本日2027-01-01時点のGitHub Trending Pythonで16,639star・本日+916star、短期間で急伸中)
+- 概要: Claude Code/Codex/Grok/Antigravityに追加するAgent Skillパッケージ。ドット絵キャラクターのスプライトシート・待機/走行/攻撃等のアニメーション・タイルマップ・エフェクトを生成し、Godot/Unity/Tiled形式でエクスポートできる。指示だけでプレイ可能な簡易ブラウザゲームまで組み立てられる点が特徴。
+- 日本語記事件数: Zenn 0件 / Qiita 0件(GitHubトレンド日報での言及のみ) / note 5件程度(npaka氏・wataruman氏・miya氏〈2本〉・HS48Games等、実際に試した一次体験記事が既に複数ある)。ゲームアセット生成という切り口は日本語圏でも話題になりつつあるため優先度はやや下げるが、動画解説向け題材としての新規性はまだ高い。
+- 検証難易度: 低。リポジトリ自体はMIT(生成される画像・動画自体は利用するAIプロバイダの規約に従う点に注意)。`npx skills add 0x0funky/agent-sprite-forge -g --skill "*" -a claude-code`で導入でき、README記載の通り「追加のAPIキーは不要、AIツールのサブスクリプション(Claude Codeなど)があれば良い」ため、本Routine/人間のClaude Code契約の範囲内で検証できる。Python(numpy/Pillow/scipy)とffmpeg 5.1+が必要、Blender 4.2+はHD-2D演出を使う場合のみ。GPU不要。
+- 見栄え: 高。ドット絵キャラのスプライトシート・アニメーションGIFという視覚的に分かりやすい成果物をシェアカードにそのまま使える。「Claude Code自身にゲーム素材を作らせてみた」という自己言及的な切り口も作りやすい。
+- 状態: 未選択
+
+### [2027-01-01] OpenBMB/VoxCPM2 — トークナイザー不要・48kHz出力の多言語音声合成/ボイスクローンモデル(2Bパラメータ)
+
+- 出典: https://github.com/OpenBMB/VoxCPM (Apache-2.0。本日2027-01-01時点のGitHub Trending Pythonで47,241star・本日+113star)
+- 概要: OpenBMB・ModelBest・清華大学AI産業研究院によるトークナイザー不要の2Bパラメータ音声合成モデル。30言語対応・48kHz出力で、テキストによる声質デザイン、短い参照音声からのボイスクローン、参照音声+書き起こしから続きを生成する「ultimate cloning」を備える。
+- 日本語記事件数: Zenn 3件程度(kun432氏のscrap2本、fujinumagic氏の他モデルとの音響比較記事) / Qiita 0件 / note 7件程度(ゆいまる氏・masayuki_abe氏・shi3z氏・hottarita氏〈2本〉・ガクシ氏・AITuber OnAir等、一次体験記事が既に多数)。既に日本語圏で広く試されているテーマのため優先度は下げる(0件にはしない)。
+- 検証難易度: 中。Apache-2.0(コード・重み共に商用利用可と明記)。`pip install voxcpm`で導入、追加の有料APIキーは不要。公式はCUDA≥12.0・8GB VRAM目安のGPUを推奨しているが、Webデモ・llama.cpp-omniエンジンは`cpu`デバイス指定に対応しており速度は犠牲になるがCPUのみでも動作する。6時間以内に収めるなら短いテキスト1〜2本の音声合成、または自分の声の短い参照クリップでのボイスクローン1往復に検証範囲を絞るのが安全。
+- 見栄え: 中。生成した音声ファイルを実際に聞き比べられる(テキスト音声合成 vs ボイスクローン)点はSNSでの訴求力があるが、同テーマの日本語記事が既に多いため差別化の明記が必要。
+- 状態: 未選択
+
+### [2027-01-01] KeygraphHQ/shannon — ソースコードを読んで実際にエクスプロイトを実行する自律型AIペンテスター(有料APIキー前提につき見送り推奨)
+
+- 出典: https://github.com/KeygraphHQ/shannon (AGPL-3.0、商用ライセンスも別途あり。本日2027-01-01時点のGitHub Trending TypeScriptで56,387star・本日+450star)
+- 概要: 対象Webアプリ/APIのソースコードを解析して攻撃方針を立て、稼働中のアプリに対して実際にInjection/XSS/Authentication/Authorization/SSRFの5カテゴリでエクスプロイトを試み、実際に再現できた脆弱性のみをPoC付きでレポートする自律型AIペンテストツール(「No exploit, no report」)。認可された検証・防御目的でのみ使う前提のツール。
+- 日本語記事件数: Zenn 1件(coji氏、ChatGPT Pro検証記事内でShannonに言及) / Qiita 1件(Adacchi3氏、実際に試した一次検証記事) / note 1〜2件(AIタロウ氏の一次体験記事、類似の自己診断ツールへの言及が別途1件)。一次検証記事はまだ少ない部類。
+- 検証難易度: 高・**有料APIキー前提につき本リポジトリの方針(当面は有料APIキー必須の候補を選ばない)に抵触するため今回は見送り推奨**。Docker必須、Node.js 22+推奨。LLMは自分のAPIキー(Anthropic/OpenAI/AWS Bedrock等)を使うbring-your-own-key方式で、実例では1回のフルスキャンに約$25〜170程度のAPI費用がかかったと報告されている(Claude Pro/Max等のサブスクリプションでの代替も示唆されているが未確認)。フルスキャンも1〜1.5時間程度かかるとの記載があり6時間枠の大半を使う可能性がある。GPU不要。
+- 見栄え: 高。「自律型AIが実際にコードを読んで脆弱性を見つけ攻撃する」様子はログ・PoC・レポート(PDF/Markdown/SARIF)として示しやすく、本番ではなく意図的に脆弱なテストアプリ(例: OWASP Juice Shop等)に対して実行すれば安全かつ説得力のあるデモになる。ただし有料APIキー必須のため当面は採用対象外。
+- 状態: 未選択(有料APIキー必須のため当面の方針では非選択)
