@@ -1,0 +1,71 @@
+1
+00:00:00,000 --> 00:00:05,842
+Day 95: Soup, a CLI that fine-tunes LLMs from a single YAML
+
+2
+00:00:05,842 --> 00:00:10,298
+file, tested with no GPU and no paid API key.
+
+3
+00:00:10,748 --> 00:00:15,210
+Soup trains SFT, DPO and GRPO from the same YAML and
+
+4
+00:00:15,210 --> 00:00:16,240
+CLI command.
+
+5
+00:00:16,240 --> 00:00:21,303
+Its headline feature streams a frozen model's layers into a
+
+6
+00:00:21,303 --> 00:00:22,161
+small GPU.
+
+7
+00:00:22,611 --> 00:00:26,970
+One soup.yaml file picks the task, SFT, DPO or GRPO.
+
+8
+00:00:26,970 --> 00:00:30,575
+The same soup train command runs all three.
+
+9
+00:00:31,025 --> 00:00:33,931
+We asked for 4-bit quantization on a CPU.
+
+10
+00:00:33,931 --> 00:00:36,483
+Instead of crashing, Soup warned and
+
+11
+00:00:36,483 --> 00:00:38,467
+fell back to full precision.
+
+12
+00:00:38,917 --> 00:00:42,953
+Only a small LoRA adapter, 2.25 million parameters,
+
+13
+00:00:42,953 --> 00:00:46,673
+trains on the frozen base, for all three tasks.
+
+14
+00:00:47,123 --> 00:00:51,474
+Layer Streaming fits huge models into tiny GPUs.
+
+15
+00:00:51,474 --> 00:00:54,556
+With no GPU present, it still ran,
+
+16
+00:00:54,556 --> 00:00:59,905
+but the same five steps took 27.94 seconds instead of 6.67.
+
+17
+00:01:00,355 --> 00:01:04,116
+Full logs are in the Zenn article, in Japanese.
+
+18
+00:01:04,116 --> 00:01:06,996
+Apache-2.0 licensed, link on GitHub.

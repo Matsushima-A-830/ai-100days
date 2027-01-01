@@ -1,0 +1,94 @@
+╭────────────────────────────── Soup Quickstart ───────────────────────────────╮
+│ This will:                                                                   │
+│   1. Create                                                                  │
+│ /home/user/ai-100days/experiments/day-095/quickstart_run/quickstart_data.jso │
+│ nl (20 examples)                                                             │
+│   2. Create                                                                  │
+│ /home/user/ai-100days/experiments/day-095/quickstart_run/quickstart_soup.yam │
+│ l config                                                                     │
+│   3. Train a tiny LoRA adapter (~1 min on GPU)                               │
+│                                                                              │
+│ Model: TinyLlama/TinyLlama-1.1B-Chat-v1.0                                    │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Created: 
+/home/user/ai-100days/experiments/day-095/quickstart_run/quickstart_data.jsonl 
+(20 examples)
+Created: 
+/home/user/ai-100days/experiments/day-095/quickstart_run/quickstart_soup.yaml
+
+Starting training...
+
+Loading config from 
+/home/user/ai-100days/experiments/day-095/quickstart_run/quickstart_soup.yaml...
+╭─────────────────────────────── Training Setup ───────────────────────────────╮
+│ Device:  CPU (no GPU detected)                                               │
+│ Memory:  N/A (CPU mode)                                                      │
+│ Model:   TinyLlama/TinyLlama-1.1B-Chat-v1.0                                  │
+│ Task:    sft                                                                 │
+│ Backend: transformers                                                        │
+│ LoRA:    r=16, alpha=32                                                      │
+│ Quant:   none                                                                │
+│ Seed:    42 (unset default)                                                  │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Loading dataset...
+Loaded: 18 train samples
+Run ID: run_20270101_010357_3523fa09
+Setting up model + trainer...
+Loading tokenizer: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 4634.56it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2586.80it/s]
+LoRA applied: 2,252,800 trainable / 1,102,301,184 total (0.20%)
+Auto batch size: 1
+Map:   0%|          | 0/18 [00:00<?, ? examples/s][transformers] return_assistant_tokens_mask==True but chat template does not contain `{% generation %}` keyword.
+Map: 100%|██████████| 18/18 [00:00<00:00, 1277.17 examples/s]
+Map:   0%|          | 0/2 [00:00<?, ? examples/s]Map: 100%|██████████| 2/2 [00:00<00:00, 583.51 examples/s]
+Map:   0%|          | 0/18 [00:00<?, ? examples/s]Map: 100%|██████████| 18/18 [00:00<00:00, 8259.21 examples/s]
+Map:   0%|          | 0/2 [00:00<?, ? examples/s]Map: 100%|██████████| 2/2 [00:00<00:00, 1202.67 examples/s]
+Truncating train dataset:   0%|          | 0/18 [00:00<?, ? examples/s]Truncating train dataset: 100%|██████████| 18/18 [00:00<00:00, 8928.27 examples/s]
+Truncating eval dataset:   0%|          | 0/2 [00:00<?, ? examples/s]Truncating eval dataset: 100%|██████████| 2/2 [00:00<00:00, 1365.33 examples/s]
+Rewind log: 
+/home/user/ai-100days/experiments/day-095/quickstart_run/quickstart_output/rewin
+d.jsonl
+Base revision: fe8a4ea1ffedaf415f4da2f062534de366a451e6 (bound Hub commit)
+Training started!
+
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'pad_token_id': 2}.
+  0%|          | 0/5 [00:00<?, ?it/s]/home/user/ai-100days/experiments/day-095/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py:758: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+ 20%|██        | 1/5 [00:01<00:05,  1.29s/it] 40%|████      | 2/5 [00:02<00:03,  1.29s/it] 60%|██████    | 3/5 [00:03<00:02,  1.30s/it] 80%|████████  | 4/5 [00:05<00:01,  1.29s/it]100%|██████████| 5/5 [00:05<00:00,  1.05s/it]/home/user/ai-100days/experiments/day-095/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py:758: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+
+  0%|          | 0/2 [00:00<?, ?it/s][A
+100%|██████████| 2/2 [00:00<00:00, 18.79it/s][A                                             
+                                             [A{'eval_loss': '2.629', 'eval_runtime': '0.2268', 'eval_samples_per_second': '8.82', 'eval_steps_per_second': '8.82', 'eval_entropy': '1.551', 'eval_num_tokens': '693', 'eval_mean_token_accuracy': '0.6215', 'epoch': '1'}
+100%|██████████| 5/5 [00:06<00:00,  1.05s/it]
+100%|██████████| 2/2 [00:00<00:00, 18.79it/s][A
+                                             [A                                             {'train_runtime': '6.343', 'train_samples_per_second': '2.838', 'train_steps_per_second': '0.788', 'train_loss': '2.559', 'epoch': '1'}
+100%|██████████| 5/5 [00:06<00:00,  1.05s/it]100%|██████████| 5/5 [00:06<00:00,  1.27s/it]
+╭───────────── Soup Training: TinyLlama/TinyLlama-1.1B-Chat-v1.0 ──────────────╮
+│ Epoch 1.0/1   100%                                                           │
+│ Step:  5/5                                                                   │
+│ Loss:  -    LR: 0.00e+00                                                     │
+│ Val loss: 2.6294                                                             │
+│ Speed: 0.79 it/s                                                             │
+│ Remaining: 0s | Estimated finish (local): 2027-01-01 01:04:16                │
+╰─────────────────────────── CPU (no GPU detected) ────────────────────────────╯╭───────────────────────────── Training Complete! ─────────────────────────────╮
+│ Loss: 2.5593                                                                 │
+│ Duration: 0m                                                                 │
+│ Output:                                                                      │
+│ /home/user/ai-100days/experiments/day-095/quickstart_run/quickstart_output   │
+│ Run ID: run_20270101_010357_3523fa09                                         │
+│                                                                              │
+│ Quick test:  soup chat --model                                               │
+│ /home/user/ai-100days/experiments/day-095/quickstart_run/quickstart_output   │
+│ Push to HF:  soup push --model                                               │
+│ /home/user/ai-100days/experiments/day-095/quickstart_run/quickstart_output   │
+│ Merge LoRA:  soup merge --adapter                                            │
+│ /home/user/ai-100days/experiments/day-095/quickstart_run/quickstart_output   │
+│ Export GGUF: soup export --model                                             │
+│ /home/user/ai-100days/experiments/day-095/quickstart_run/quickstart_output   │
+│ Run details: soup runs show run_20270101_010357_3523fa09                     │
+╰──────────────────────────────────────────────────────────────────────────────╯

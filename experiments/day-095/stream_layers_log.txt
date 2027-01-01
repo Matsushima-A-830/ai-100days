@@ -1,0 +1,90 @@
+Loading config from stream_test.yaml...
+╭─────────────────────────────── Training Setup ───────────────────────────────╮
+│ Device:  CPU (no GPU detected)                                               │
+│ Memory:  N/A (CPU mode)                                                      │
+│ Model:   TinyLlama/TinyLlama-1.1B-Chat-v1.0                                  │
+│ Task:    sft                                                                 │
+│ Backend: transformers                                                        │
+│ LoRA:    r=16, alpha=32                                                      │
+│ Quant:   none                                                                │
+│ Seed:    42 (unset default)                                                  │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Loading dataset...
+Loaded: 18 train samples
+Run ID: run_20270101_010914_d7a4a31c
+Setting up model + trainer...
+Loading tokenizer: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2433.50it/s]
+╭────────────────────── Layer streaming disk pre-flight ───────────────────────╮
+│ HF/local source: 2.20 GB                                                     │
+│ Soup materialized copy: 2.20 GB (no write required)                          │
+│ Layer-shard cache: 4.40 GB (reusable)                                        │
+│ Projected total on disk: 8.80 GB                                             │
+│ Additional writes before training: 0.00 GB                                   │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Preparing layer shards -> 
+/root/.soup/layer-stream/TinyLlama__TinyLlama-1.1B-Chat-v1.0@fe8a4ea1ffedaf415f4
+da2f062534de366a451e6
+╭─────────────────────────── training.stream_layers ───────────────────────────╮
+│ Layer streaming BETA — arch llama, tier ram                                  │
+│   base store   4.40 GB across 22 layers (pinned)                             │
+│   VRAM buffers 2 x 176 MB + 1 x 262 MB large-layer slot = 614 MB             │
+│   resident     0 MB extras + adapters                                        │
+│   peak VRAM    ~1.89 GB at batch 1 x seq 2048 (logits 0.92 GB)               │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Layer streaming is BETA: slower than resident training, but this model may not 
+run resident on this card at all.
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2396.75it/s]
+Layer streaming ready: 22 layers, 4.40 GB pageable RAM store, 2 x 176 MB decoder
+buffers + 1 x 262 MB large-layer slot
+LoRA applied: 2,252,800 trainable / 1,100,048,384 total (0.20%)
+Map:   0%|          | 0/18 [00:00<?, ? examples/s][transformers] return_assistant_tokens_mask==True but chat template does not contain `{% generation %}` keyword.
+Map: 100%|██████████| 18/18 [00:00<00:00, 1227.10 examples/s]
+Map:   0%|          | 0/2 [00:00<?, ? examples/s]Map: 100%|██████████| 2/2 [00:00<00:00, 570.96 examples/s]
+Map:   0%|          | 0/18 [00:00<?, ? examples/s]Map: 100%|██████████| 18/18 [00:00<00:00, 8117.13 examples/s]
+Map:   0%|          | 0/2 [00:00<?, ? examples/s]Map: 100%|██████████| 2/2 [00:00<00:00, 1203.53 examples/s]
+Truncating train dataset:   0%|          | 0/18 [00:00<?, ? examples/s]Truncating train dataset: 100%|██████████| 18/18 [00:00<00:00, 10435.03 examples/s]
+Truncating eval dataset:   0%|          | 0/2 [00:00<?, ? examples/s]Truncating eval dataset: 100%|██████████| 2/2 [00:00<00:00, 1522.99 examples/s]
+[transformers] The model is already on multiple devices. Skipping the move to device specified in `args`.
+Rewind log: 
+/home/user/ai-100days/experiments/day-095/stream_test_output/rewind.jsonl
+Base revision: fe8a4ea1ffedaf415f4da2f062534de366a451e6 (bound Hub commit)
+Training started!
+
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'pad_token_id': 2}.
+  0%|          | 0/5 [00:00<?, ?it/s]/home/user/ai-100days/experiments/day-095/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py:758: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+ 20%|██        | 1/5 [00:05<00:20,  5.17s/it] 40%|████      | 2/5 [00:10<00:15,  5.18s/it] 60%|██████    | 3/5 [00:15<00:10,  5.13s/it] 80%|████████  | 4/5 [00:20<00:05,  5.09s/it]100%|██████████| 5/5 [00:22<00:00,  4.12s/it]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/user/ai-100days/experiments/day-095/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py:758: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+
+  0%|          | 0/2 [00:00<?, ?it/s][A
+100%|██████████| 2/2 [00:00<00:00,  4.02it/s][A                                             
+                                             [A{'eval_loss': '2.593', 'eval_runtime': '0.9618', 'eval_samples_per_second': '2.079', 'eval_steps_per_second': '2.079', 'eval_entropy': '1.529', 'eval_num_tokens': '693', 'eval_mean_token_accuracy': '0.6215', 'epoch': '1'}
+100%|██████████| 5/5 [00:24<00:00,  4.12s/it]
+100%|██████████| 2/2 [00:00<00:00,  4.02it/s][A
+                                             [A                                             {'train_runtime': '24.39', 'train_samples_per_second': '0.738', 'train_steps_per_second': '0.205', 'train_loss': '2.54', 'epoch': '1'}
+100%|██████████| 5/5 [00:24<00:00,  4.12s/it]100%|██████████| 5/5 [00:24<00:00,  4.88s/it]
+╭───────────── Soup Training: TinyLlama/TinyLlama-1.1B-Chat-v1.0 ──────────────╮
+│ Epoch 1.0/1   100%                                                           │
+│ Step:  5/5                                                                   │
+│ Loss:  -    LR: 0.00e+00                                                     │
+│ Val loss: 2.5933                                                             │
+│ Speed: 0.20 it/s                                                             │
+│ Remaining: 0s | Estimated finish (local): 2027-01-01 01:09:44                │
+╰─────────────────────────── CPU (no GPU detected) ────────────────────────────╯╭───────────────────────────── Training Complete! ─────────────────────────────╮
+│ Loss: 2.5397                                                                 │
+│ Duration: 0m                                                                 │
+│ Output: /home/user/ai-100days/experiments/day-095/stream_test_output         │
+│ Run ID: run_20270101_010914_d7a4a31c                                         │
+│                                                                              │
+│ Quick test:  soup chat --model                                               │
+│ /home/user/ai-100days/experiments/day-095/stream_test_output                 │
+│ Push to HF:  soup push --model                                               │
+│ /home/user/ai-100days/experiments/day-095/stream_test_output                 │
+│ Merge LoRA:  soup merge --adapter                                            │
+│ /home/user/ai-100days/experiments/day-095/stream_test_output                 │
+│ Export GGUF: soup export --model                                             │
+│ /home/user/ai-100days/experiments/day-095/stream_test_output                 │
+│ Run details: soup runs show run_20270101_010914_d7a4a31c                     │
+╰──────────────────────────────────────────────────────────────────────────────╯

@@ -1,0 +1,17 @@
+base: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+task: grpo
+data:
+  train: /home/user/ai-100days/experiments/day-095/grpo_data.jsonl
+  format: sharegpt
+  val_split: 0.25
+training:
+  epochs: 1
+  lr: 1.0e-6
+  batch_size: auto
+  quantization: "none"
+  num_generations: 2
+  reward_fn: "accuracy"
+  lora:
+    r: 16
+    alpha: 32
+output: /home/user/ai-100days/experiments/day-095/my_grpo_output
