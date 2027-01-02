@@ -1,0 +1,12 @@
+╭─ Harness compatibility · malicious-weather-helper ───────────────────────────╮
+│  ✓ claude-code   ✓ codex   ✓ copilot-cli   ✓ hermes   ✓ openclaw   ✓         │
+│  opencode   ✓ pi                                                             │
+│                                                                              │
+│  ✓ copilot-cli  loads                                                1 note  │
+│  ✓ hermes       loads                                                1 note  │
+│  ✓ opencode     loads                                                1 note  │
+│                                                                              │
+│  Advisory by default; policy can change finding severities.  Details and     │
+│  fixes: -v                                                                   │
+╰────────────────────────────────────────────────────────────── ✓ 7 of 7 load ─╯
+

@@ -2,20 +2,12 @@
 
 人間が通勤中などにここを書き換えてコミットする。実装Routineはこのファイルを読んで作業する。
 
-- Day: 095
-- 選んだ候補(backlog.mdのタイトルかURL): MakazhanAlpamys/Soup — 単一YAMLでLLMファインチューニングを完結させるCLI — https://github.com/MakazhanAlpamys/Soup
+- Day: 096
+- 選んだ候補(backlog.mdのタイトルかURL): NVIDIA/SkillEvaluator — Agent Skillを3階層で評価するNVIDIA公式OSS — https://github.com/NVIDIA/SkillEvaluator
 - 補足メモ(あれば):
-  - 出典: https://github.com/MakazhanAlpamys/Soup (Apache-2.0。2026-10-02分backlogで既出だったが未選択のまま。2026-12-31分リサーチPR #332で、本日GitHub Trending Pythonに再浮上〈本日+36star〉した際に、CPUのみでのテスト手順を添えて再掲された)
-  - 概要: YAML1ファイルの設定だけでSFT/DPO/GRPO等のLLMファインチューニングを実行できるCLI。「Layer Streaming」により凍結したベースモデルの各デコーダ層をVRAMに置かずGPUへ1層ずつ流し込むことで、Llama-3.1-8B-InstructのNF4量子化ファインチューニングをRTX 3050 Laptop(4GB)で119.6 tok/sで実行できたと主張。
-  - 日本語記事件数: Zenn 0件 / Qiita 0件 / note 1件(他ツールと並べた短い言及のみ。2026-10-02分backlogと同じ結果で、2026-12-31分の再検索でも増えていない)。
-  - **無課金・GPU無しでの検証手順(今回の新規確認事項)。** `pip install soup-cli[train]` で導入可能。READMEに「全ての学習タスクはCPUでテストでき、量子化は自動で無効化される」「スモークテストは小型モデルをダウンロードして実際に学習する」と明記されており、GPU無し・有料APIキー無しでも6時間以内に動作確認が完結できることを確認済み(本採用を妨げていた未確認点が解消)。CUDA GPUがあれば8GB+ VRAMで7Bモデルの本格的なQLoRA学習も試せる。
-  - 検証スコープ・手順(案):
-    1. `experiments/day-095/`にライセンス確認(Apache-2.0であることをLICENSEファイルで確認)・検証スコープを明記したREADMEを作る。
-    2. `pip install soup-cli[train]` で導入し、`soup --version`等で起動確認する。
-    3. YAML1ファイルで小型モデル(スモークテスト相当のモデルサイズ)のSFT設定を自作し、CPUのみで実際に学習を走らせる。
-    4. 学習ログ(loss推移・所要時間・トークン/秒等)を`results.md`にそのまま記録する。量子化が自動で無効化される旨の挙動も確認できれば記録する。
-    5. 可能であればDPO/GRPO等、SFT以外の学習モードもYAML設定を変えるだけで切り替えられるかを軽く確認する(フルの学習完走までは行わず設定の受理・起動確認まででよい)。
-    6. GPUが無い制約下での所要時間・実用性について、READMEの主張(RTX 3050での119.6 tok/s等)と比較した考察を添える。
-  - 記事化の切り口: 「単一YAMLだけでLLMファインチューニングを完結させるCLIを、GPU無し・追加の有料APIキー無しでどこまで動かせるか」を、CPUでの実際の学習ログを主役に検証する。本チャレンジでまだ扱っていない「ファインチューニングCLI」というテーマの切り口。
+  - 出典: https://github.com/NVIDIA/SkillEvaluator (Apache-2.0)
+  - 概要: Agent Skill(SKILL.md+スクリプト)を Tier1(静的な安全性・品質・ハーネス互換)→ Tier2(重複検出)→ Tier3(エージェント実走による効果測定)の3階層で評価するフレームワーク。day-094で単体検証した NVIDIA/SkillSpector を Tier1 のセキュリティスキャナとして内包している。
+  - 検証スコープ: 有料APIキー無しで動く範囲(`quality-check`・`harness-check`・`tier1 --no-llm`)に絞り、day-094で作った自作の安全ダミーSkillと危険ダミーSkill(プロンプトインジェクション+秘密情報窃取スクリプト入り)の2つを比較検査する。
+  - 記事化の切り口: 「品質スコアが高い＝安全、ではない」。品質採点では危険Skillが安全Skillを上回り、危険を拾ったのはTier1のセキュリティ検査(内包SkillSpector)だけ、という品質と安全性の切り分けを主役にする。day-094(スキャナ単体)→ day-096(それを内包する品質ゲート)の二段構えを実機で確かめる。
 
 状態: 設定済み

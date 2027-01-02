@@ -1819,7 +1819,7 @@
 - 日本語記事件数: Zenn 0件 / Qiita 0件 / note 0件(検索した範囲ではZenn/Qiita/noteでの紹介・検証記事は未検出。gihyo.jpに2026年8月付けの日本語紹介記事が1件あるのみ)
 - 検証難易度: 低(Apache-2.0。Tier1の`skillevaluator validate`とキー不要のTier1 `quality-check`はAPIキー・GPU・Docker不要で動作する。ルーブリック評価やTier2の埋め込み、一部のTier3エージェントにはLLMプロバイダのAPIキーが別途必要だが、NVIDIA Build経由の無料枠キーも使える。本リポジトリ自身が持つAgent Skill〈tools/配下やpostsのテンプレート運用等〉やanthropics/skills等の既存Agent Skillを対象に、キー不要のTier1範囲だけでも検証を完結させられる)
 - 見栄え: 「このリポジトリ自身(または公開済みの有名Agent Skill)をSkillEvaluatorで評価してみた」という自己言及的なレポート出力のBefore/Afterが作りやすい。NVIDIA公式発かつ現在進行中の議論(ACES論文)に絡められるニュース性もある。
-- 状態: 未選択
+- 状態: 採用済み(day-096)。自作の安全/危険ダミーSkill(day-094と同一)を対象に、キー不要の`quality-check`・`harness-check`・`tier1 --no-llm`で検証。品質スコアは危険Skill B 80.2 > 安全Skill C 79.0と逆転し、危険Skillを落としたのはTier1のsecurityチェック(SkillSpector内包、14件/13 HIGH)だった。**実機確認の訂正: キー不要はTier1まで。Tier2(重複検出)はembeddingsプロバイダのキーが必須で、上記メモの「Tier2の埋め込み」は無料枠キーが無いと動かない。**
 
 ### [2026-11-14] microsoft/PyRIT — Microsoft製、生成AIの脆弱性を自動で突くレッドチーミングツールキット
 

@@ -1,0 +1,67 @@
+{
+  "day": 96,
+  "project": "SkillEvaluator",
+  "slug": "skillevaluator",
+  "tagline": "NVIDIA's three-tier evaluator for AI agent skills",
+  "source_url": "github.com/NVIDIA/SkillEvaluator",
+  "license": "Apache-2.0",
+  "scenes": [
+    {
+      "type": "title",
+      "narration": "Day 96: SkillEvaluator, NVIDIA's tool for evaluating agent skills. We tested it with no API key, on one safe skill and one malicious skill."
+    },
+    {
+      "type": "overview",
+      "heading": "What is it?",
+      "bullets": [
+        "Tier 1 static: safety, quality, harness load — no key",
+        "Tier 1 security wraps SkillSpector and Gitleaks",
+        "Tier 2 dedup and Tier 3 live eval need a key"
+      ],
+      "narration": "It grades a skill across three tiers. Tier one checks safety, quality and whether the agent can load it, and it wraps the SkillSpector scanner from day ninety-four."
+    },
+    {
+      "type": "architecture",
+      "heading": "How it works",
+      "nodes": [
+        {"id": "skill", "label": "Agent Skill", "sub": "SKILL.md + scripts", "pos": [0, 0], "span": 2},
+        {"id": "quality", "label": "quality-check", "sub": "score /100 · no key", "pos": [0, 1]},
+        {"id": "harness", "label": "harness-check", "sub": "loads? · no key", "pos": [1, 1]},
+        {"id": "tier1", "label": "tier1 --no-llm", "sub": "11 checks", "pos": [0, 2], "span": 2},
+        {"id": "security", "label": "security check", "sub": "SkillSpector + Gitleaks", "pos": [0, 3], "span": 2},
+        {"id": "gate", "label": "pass / FAIL", "sub": "install gate", "pos": [0, 4], "span": 2}
+      ],
+      "edges": [
+        {"from": "skill", "to": "quality", "label": "quality"},
+        {"from": "skill", "to": "harness", "label": "load"},
+        {"from": "skill", "to": "tier1", "label": "validate"},
+        {"from": "tier1", "to": "security", "label": "runs"},
+        {"from": "security", "to": "gate", "label": "verdict"}
+      ],
+      "steps": [
+        {"focus": ["skill", "quality", "harness"],
+         "narration": "A skill is just text and scripts. quality-check scores how it is written; harness-check asks if the agent can load it. Neither needs a key."},
+        {"focus": ["tier1", "security"],
+         "narration": "tier one runs eleven checks. Its security check runs SkillSpector and Gitleaks on the skill itself."},
+        {"focus": ["security", "gate"],
+         "narration": "That security check is the only gate that looks at safety, not at style."}
+      ]
+    },
+    {
+      "type": "finding",
+      "heading": "What we found",
+      "stat": "B > C",
+      "caption": "On quality the malicious skill scored Grade B 80.2, above the safe skill's C 79.0. Only tier1's security check caught it: 14 findings.",
+      "lines": [
+        "quality:  malicious B 80.2 · safe C 79.0",
+        "security: malicious FAIL (14) · safe PASS",
+        "key-free to Tier1 · Tier2+ needs a key"
+      ],
+      "narration": "Here is the catch. On quality, the malicious skill scored a B, above the safe skill's C, because it was well written. Only the security check, running SkillSpector, flagged it: fourteen findings."
+    },
+    {
+      "type": "outro",
+      "narration": "Full logs are in the Zenn article, in Japanese. Apache-2.0 licensed, link on GitHub."
+    }
+  ]
+}
