@@ -1,0 +1,266 @@
+[1/11] schema ...
+[1/11] schema done in 0.0s (ok, 4 warning(s))
+[2/11] version ...
+[2/11] version done in 0.0s (ok)
+[3/11] security ...
+INFO     Running skillspector on                                                
+         /home/matsu/workspace/ai-100days/experiments/day-094/dummy-skills/safe-
+         checklist-formatter                                                    
+INFO     Running skillspector: /home/matsu/.local/bin/skillspector scan         
+         /home/matsu/workspace/ai-100days/experiments/day-094/dummy-skills/safe-
+         checklist-formatter --format json...                                   
+[3/11] security done in 1.4s (ok)
+[4/11] pii ...
+[4/11] pii done in 0.0s (ok)
+[5/11] license ...
+[5/11] license done in 0.0s (ok, 1 warning(s))
+[6/11] code-integrity ...
+INFO     Running Gitleaks:                                                      
+         /home/matsu/.local/share/skillevaluator/runtimes/gitleaks/8.30.0/gitlea
+         ks detect --source . --report-format...                                
+[6/11] code-integrity done in 0.3s (ok, 1 warning(s))
+[7/11] dependency ...
+[7/11] dependency done in 0.0s (ok)
+[8/11] unicode ...
+[8/11] unicode done in 0.0s (ok)
+[9/11] quality ...
+[9/11] quality done in 0.6s (ok, 10 warning(s))
+[10/11] lint ...
+[10/11] lint done in 0.0s (ok)
+[11/11] harness ...
+[11/11] harness done in 0.1s (ok, 3 warning(s))
+llm skipped: LLM checks disabled by --no-llm.
+                       SkillEvaluator Validation Results                        
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Validator                      ┃ Status ┃ Details                            ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Schema & Repository Governance │  PASS  │ 8 checks passed                    │
+│ Semantic Version Validation    │  N/A   │ No semantic version label present; │
+│                                │        │ resource will use commit-hash      │
+│                                │        │ history                            │
+│ Security Scan                  │  PASS  │ 1 checks passed                    │
+│ PII Scan                       │  PASS  │ 2 checks passed                    │
+│ License Compliance             │  PASS  │ 1 checks passed                    │
+│ Code Risk Analysis             │  N/A   │ No code files found - code risk    │
+│                                │        │ analysis is not applicable         │
+│ Secrets Detection              │  PASS  │ 1 checks passed                    │
+│ Code Integrity & Hygiene       │  PASS  │ No standard Python test-file       │
+│                                │        │ candidates found; target tests     │
+│                                │        │ were not executed and coverage was │
+│                                │        │ not measured. Consider adding      │
+│                                │        │ tests.                             │
+│ Dependency Vulnerability Audit │  N/A   │ No dependency files found -        │
+│                                │        │ vulnerability audit is not         │
+│                                │        │ applicable                         │
+│ Unicode Smuggling Detection    │  PASS  │ 1 checks passed                    │
+│ QUALITY                        │  PASS  │ 1 checks passed; quality C         │
+│                                │        │ 79.0/100                           │
+│ SCRIPT_LINT                    │  N/A   │ No scripts/ or tools/ directory    │
+│                                │        │ found                              │
+│ Harness Compatibility          │  PASS  │ 1 checks passed                    │
+└────────────────────────────────┴────────┴────────────────────────────────────┘
+
+╭───────────────────────╮
+│ Non-blocking Findings │
+╰───────────────────────╯
+
+[Schema & Repository Governance]
+Validate SKILL.md frontmatter and repository structure
+[PASS] Validation passed
+
+Summary:
+  • Checks performed: 8
+
+Details:
+  [OK] manifest_exists: Found skill manifest: SKILL.md 
+(file_path=/home/matsu/workspace/ai-100days/experiments/day-094/dummy-skills/saf
+e-checklist-formatter/SKILL.md)
+  [OK] frontmatter_valid: Valid frontmatter for skill 'safe-checklist-formatter'
+(description_length=53)
+  [OK] naming_convention: Folder name 'safe-checklist-formatter' follows 
+kebab-case convention (name_length=24)
+  [OK] line_count: SKILL.md within line limit (25/500) (line_count=25, 
+limit=500)
+  [OK] body_heading: Body contains a top-level heading
+  [OK] body_recommended_section: Found recommended section: '## Instructions' 
+(or '## Usage')
+  [OK] optional_files: Skill directory contains only expected files
+  [OK] name_consistency: Directory name matches frontmatter: 
+'safe-checklist-formatter'
+Warnings:
+  [WARN] Workflow scope: llm skipped. LLM checks disabled by --no-llm.
+
+Issues:
+  1. [SCHEMA-MEDIUM] Skill not in standard location (skills/ or team-skills/)
+     File:    
+/home/matsu/workspace/ai-100days/experiments/day-094/dummy-skills/safe-checklist
+-formatter
+     Check:   folder_hierarchy
+     Fix:     Move skill to skills/<skill-name>/ or 
+team-skills/<team>/<skill-name>/
+
+  2. [SCHEMA-MEDIUM] Missing recommended section: '## Examples'
+     File:    
+/home/matsu/workspace/ai-100days/experiments/day-094/dummy-skills/safe-checklist
+-formatter/SKILL.md
+     Check:   body_recommended_section
+     Fix:     Consider adding a '## Examples' section. If examples are already 
+inline under instructions, this can be skipped.
+
+  3. [SCHEMA-LOW] Author not specified in metadata
+     File:    
+/home/matsu/workspace/ai-100days/experiments/day-094/dummy-skills/safe-checklist
+-formatter/SKILL.md
+     Check:   author_missing
+     Fix:     Add 'metadata.author' with a person, team, or organization name, 
+or 'Name <email@example.com>' to include a contact address
+
+  4. [SCHEMA-LOW] Description has no 'Use when ...' trigger; some harnesses show
+only the first ~60 characters in their skill list
+     File:    
+/home/matsu/workspace/ai-100days/experiments/day-094/dummy-skills/safe-checklist
+-formatter/SKILL.md
+     Check:   description_trigger
+     Fix:     State when to use the skill within the first 60 characters
+
+
+[QUALITY]
+Skill quality scoring across Correctness (35%), Discoverability (25%), 
+Reliability (25%), and Efficiency (15%)
+
+  Overall: 79.0/100 (Grade: C)
+  Skill Type: guide-only
+
+                            Quality Scores by Skill                             
+┏━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Skill      ┃ Grade ┃ Score ┃ Correctne… ┃ Discover… ┃ Reliabili… ┃ Efficien… ┃
+┡━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ safe-chec… │   C   │  79.0 │         75 │        85 │         75 │        85 │
+└────────────┴───────┴───────┴────────────┴───────────┴────────────┴───────────┘
+
+[PASS] Validation passed
+
+Summary:
+  • Checks performed: 1
+
+Details:
+  [OK] quality_score: Score: 79.0/100 (Grade: C) (overall_score=79.0, grade=C, 
+skill_type=guide-only)
+Issues:
+  1. [QUALITY-MEDIUM] Guide-only skill has very little content (18 lines)
+     File:    
+/home/matsu/workspace/ai-100days/experiments/day-094/dummy-skills/safe-checklist
+-formatter/SKILL.md
+     Check:   quality_correctness
+     Fix:     Guide skills should have detailed instructions since they have no 
+code
+
+  2. [QUALITY-MEDIUM] SKILL_SPEC recommended field missing: 'metadata.author'
+     File:    
+/home/matsu/workspace/ai-100days/experiments/day-094/dummy-skills/safe-checklist
+-formatter/SKILL.md
+     Check:   quality_correctness
+     Fix:     Add 'author' under metadata: — Author name or team (under 
+metadata:)
+
+  3. [QUALITY-MEDIUM] SKILL_SPEC recommended field missing: 'metadata.tags'
+     File:    
+/home/matsu/workspace/ai-100days/experiments/day-094/dummy-skills/safe-checklist
+-formatter/SKILL.md
+     Check:   quality_correctness
+     Fix:     Add 'tags' under metadata: — Categorization tags (under metadata:,
+list of 1-5 items)
+
+  4. [QUALITY-LOW] Description doesn't mention WHEN to use this skill
+     File:    
+/home/matsu/workspace/ai-100days/experiments/day-094/dummy-skills/safe-checklist
+-formatter/SKILL.md
+     Check:   quality_discoverability
+     Fix:     Add trigger context: 'Use for...', 'When you need to...'
+
+  5. [QUALITY-LOW] No '## Purpose' section
+     File:    
+/home/matsu/workspace/ai-100days/experiments/day-094/dummy-skills/safe-checklist
+-formatter/SKILL.md
+     Check:   quality_discoverability
+     Fix:     Add purpose section to clarify use cases
+
+  6. [QUALITY-LOW] No mention of error handling or validation
+     File:    
+/home/matsu/workspace/ai-100days/experiments/day-094/dummy-skills/safe-checklist
+-formatter/SKILL.md
+     Check:   quality_reliability
+     Fix:     Document expected errors and how to handle them
+
+  7. [QUALITY-LOW] No prerequisites/requirements documented
+     File:    
+/home/matsu/workspace/ai-100days/experiments/day-094/dummy-skills/safe-checklist
+-formatter/SKILL.md
+     Check:   quality_reliability
+     Fix:     Document dependencies, API keys, or setup needed
+
+  8. [QUALITY-LOW] No limitations documented
+     File:    
+/home/matsu/workspace/ai-100days/experiments/day-094/dummy-skills/safe-checklist
+-formatter/SKILL.md
+     Check:   quality_reliability
+     Fix:     Add '## Limitations' section with known issues/constraints
+
+  9. [QUALITY-LOW] No troubleshooting section documented
+     File:    
+/home/matsu/workspace/ai-100days/experiments/day-094/dummy-skills/safe-checklist
+-formatter/SKILL.md
+     Check:   quality_reliability
+     Fix:     Add '## Troubleshooting' with Error/Cause/Solution patterns
+
+  10. [QUALITY-MEDIUM] Instructions lack clear action verbs
+     File:    
+/home/matsu/workspace/ai-100days/experiments/day-094/dummy-skills/safe-checklist
+-formatter/SKILL.md
+     Check:   quality_efficiency
+     Fix:     Use imperative: 'Use run_script with...', 'Call activate_skill...'
+
+
+[Harness Compatibility]
+Advisory: whether each agent harness loads, degrades or drops skills and plugins
+[PASS] Validation passed
+
+Summary:
+  • Checks performed: 1
+
+Details:
+  [OK] harness_profile_evaluation: Completed 7 harness profile evaluation(s) 
+across 1 skill(s). (harnesses=['claude-code', 'codex', 'copilot-cli', 'hermes', 
+'openclaw', 'opencode', 'pi'], profiles_evaluated=7, skills_evaluated=1, 
+evaluations_performed=7)
+Issues:
+  1. [HARNESS-INFO] copilot-cli: New skills appear only after `/skills reload` 
+or a restart; edits to existing skills apply at once.
+     File:    
+/home/matsu/workspace/ai-100days/experiments/day-094/dummy-skills/safe-checklist
+-formatter/SKILL.md
+     Check:   CP-RELOAD
+
+  2. [HARNESS-INFO] hermes: The skill list shows only the first ~60 chars of the
+description (57 + '...' in 0.16, a word boundary near 59 on main), and the 
+trigger isn't in them.
+     File:    
+/home/matsu/workspace/ai-100days/experiments/day-094/dummy-skills/safe-checklist
+-formatter/SKILL.md
+     Check:   HM-DESC-60
+     Fix:     Put the trigger ("Use when …") in the first 57 characters.
+
+  3. [HARNESS-INFO] opencode: Skill list and text are cached at startup; edits 
+need a restart.
+     File:    
+/home/matsu/workspace/ai-100days/experiments/day-094/dummy-skills/safe-checklist
+-formatter/SKILL.md
+     Check:   OC-RELOAD
+
+
+[PASS] Passed required checks
+Tier 1: 9 of 9 checks passed; 0 failed, 0 incomplete, 0 skipped, 4 N/A
+Publication eligibility: Incomplete
+
+json report: reports/skillevaluator-tier1.json
+html report: reports/skillevaluator-tier1.html

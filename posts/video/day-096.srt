@@ -1,0 +1,95 @@
+1
+00:00:00,000 --> 00:00:04,694
+Day 96: SkillEvaluator, NVIDIA's tool for evaluating agent
+
+2
+00:00:04,694 --> 00:00:05,260
+skills.
+
+3
+00:00:05,260 --> 00:00:09,388
+We tested it with no API key, on one safe skill and
+
+4
+00:00:09,388 --> 00:00:11,006
+one malicious skill.
+
+5
+00:00:11,456 --> 00:00:13,868
+It grades a skill across three tiers.
+
+6
+00:00:13,868 --> 00:00:16,150
+Tier one checks safety, quality and
+
+7
+00:00:16,150 --> 00:00:18,106
+whether the agent can load it,
+
+8
+00:00:18,106 --> 00:00:21,952
+and it wraps the SkillSpector scanner from day ninety-four.
+
+9
+00:00:22,402 --> 00:00:24,506
+A skill is just text and scripts.
+
+10
+00:00:24,506 --> 00:00:26,993
+quality-check scores how it is written;
+
+11
+00:00:26,993 --> 00:00:29,799
+harness-check asks if the agent can load it.
+
+12
+00:00:29,799 --> 00:00:31,074
+Neither needs a key.
+
+13
+00:00:31,524 --> 00:00:33,331
+tier one runs eleven checks.
+
+14
+00:00:33,331 --> 00:00:35,911
+Its security check runs SkillSpector and
+
+15
+00:00:35,911 --> 00:00:37,782
+Gitleaks on the skill itself.
+
+16
+00:00:38,232 --> 00:00:42,614
+That security check is the only gate that looks at safety,
+
+17
+00:00:42,614 --> 00:00:43,596
+not at style.
+
+18
+00:00:44,046 --> 00:00:45,288
+Here is the catch.
+
+19
+00:00:45,288 --> 00:00:48,254
+On quality, the malicious skill scored a B,
+
+20
+00:00:48,254 --> 00:00:51,980
+above the safe skill's C, because it was well written.
+
+21
+00:00:51,980 --> 00:00:55,981
+Only the security check, running SkillSpector, flagged it:
+
+22
+00:00:55,981 --> 00:00:57,223
+fourteen findings.
+
+23
+00:00:57,673 --> 00:01:01,598
+Full logs are in the Zenn article, in Japanese.
+
+24
+00:01:01,598 --> 00:01:04,604
+Apache-2.0 licensed, link on GitHub.
